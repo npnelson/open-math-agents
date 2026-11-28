@@ -2,6 +2,8 @@
 
 Independent research note by npnelson, 28 November 2026.
 
+Every sufficiently large full fibre of a fixed family of small-coefficient quadratic cuts contains a circle with $\exp(\Omega(\log m/\log\log m))$ points in the side-$m$ box, $m=2^D$. At the original pair density this circle can consist entirely of partners of one endpoint, even after discarding all unused vertices. [Prescribed levels, coefficient hypotheses and proof](QuadraticFibres.md)
+
 For Green's variant, a thinning of the Solymosi–Stojaković construction preserves $n^2\exp(-O(\sqrt{\log n}))$ four-point lines with $O(\sqrt{\log n})$ points on every cubic. Under generic projection irreducible cubics already have an absolute cap. The outstanding absolute bound for reducible cubics is equivalent in this construction to controlling circles on the original spheres. [Proof, linear cuts and counterexamples](SphericalThinning.md)
 
 A two-point estimate bounds the number of four-point lines with at least two points on one bounded-degree curve by $O_{d,\varepsilon}(n^{15/8+\varepsilon})$. The other two points are unrestricted. An earlier argument treats three points using the cubic group law. [Two-point proof](TwoPointSecants.md) · [Three-point proof](CubicTrisecants.md)
