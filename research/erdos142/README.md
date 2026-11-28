@@ -2,6 +2,8 @@
 
 Research note by npnelson, 28 November 2026. Write $r_k(N)$ for the largest size of a subset of $[1,N]$ with no positive-step $k$-term arithmetic progression. Write $f_3(A)$ for the largest size of a three-free subset of $A$.
 
+The follow-up constructs four-free sets close to extremal size for which every rotation leaves a matching covering more than 95% of the vertices throughout a growing range of admissible scales. [How small a rotation scale can detect a four-free set?](RotationObstruction.md)
+
 The contribution is a finite obstruction to a counterexample on the four-term comparison branch. If $|A|^3>N r_3(N)^2$, then **every** rotation, at every scale satisfying the budget below, leaves more than $|A|/6$ pairwise disjoint triples whose steps are close to integers after rotation. This gives an extraction criterion even when the original set has many overlapping triples. Four-freeness enters the outstanding structural question. The finite obstruction holds for arbitrary interval subsets.
 
 ## Where this fits
