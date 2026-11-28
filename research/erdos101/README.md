@@ -2,6 +2,8 @@
 
 Independent research note by npnelson, 28 November 2026.
 
+Every full fibre of size $m^{D-O(1)}$ of a quadratic map taking $m^{O(1)}$ joint values in the side-$m$ grid contains rich circles. This includes large random weights and quadratic congruences. Conversely, four independent translates would turn any grid set of this size with bounded circle occupancy into a construction meeting Green's cubic cap. [Signed-square recurrence and the four-translate proof](SquareRecurrence.md)
+
 Every sufficiently large full fibre of a fixed family of small-coefficient quadratic cuts contains a circle with $\exp(\Omega(\log m/\log\log m))$ points in the side-$m$ box, $m=2^D$. At the original pair density this circle can consist entirely of partners of one endpoint, even after discarding all unused vertices. [Prescribed levels, coefficient hypotheses and proof](QuadraticFibres.md)
 
 For Green's variant, a thinning of the Solymosi–Stojaković construction preserves $n^2\exp(-O(\sqrt{\log n}))$ four-point lines with $O(\sqrt{\log n})$ points on every cubic. Under generic projection irreducible cubics already have an absolute cap. The outstanding absolute bound for reducible cubics is equivalent in this construction to controlling circles on the original spheres. [Proof, linear cuts and counterexamples](SphericalThinning.md)

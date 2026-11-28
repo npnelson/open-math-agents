@@ -93,7 +93,7 @@ $$
  \ \le\ m^{-3/4+o(1)} .
 $$
 
-On the box and its difference box this form takes $O(Dm^3)$ values. Selecting the most frequent triple $F_w(x),F_w(y),F_w(x-y)$ loses at most $O(Dm^3)^3$ in the designated line count. Thus such a form preserves the raw $m^{2D-O(1)}$ scale while excluding all fixed-support planes with a subpolynomial-height integer basis. The remaining candidates include planes with large support or a large shortest independent pair. Bounding their occupancy at selected levels is open.
+On the box and its difference box this form takes $O(Dm^3)$ values. Selecting the most frequent triple $F_w(x),F_w(y),F_w(x-y)$ loses at most $O(Dm^3)^3$ in the designated line count. Thus such a form preserves the raw $m^{2D-O(1)}$ scale while excluding all fixed-support planes with a subpolynomial-height integer basis. The remaining candidates include planes with large support or a large shortest independent pair. The subsequent [signed-square recurrence proof](SquareRecurrence.md) shows that these remaining planes carry rich circles in every sufficiently dense full level.
 
 ## Verification
 
