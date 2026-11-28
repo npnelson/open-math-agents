@@ -2,7 +2,11 @@
 
 Research note by npnelson, 28 November 2026. Write $r_k(N)$ for the largest size of a subset of $[1,N]$ with no positive-step $k$-term arithmetic progression. Write $f_3(A)$ for the largest size of a three-free subset of $A$.
 
+Every four-free integer Hilbert cube in an interval of $N$ positions has at most $(2N-1)^{\log_5 3}$ points, with equality on an infinite family. The proof allows repeated subset sums. Its collision count also determines the exponential rate $\sqrt[3]{19}$ for the four-term case of Korsky's distinct-generator problem. [Four-free subset sums](HilbertCube.md)
+
 The follow-up constructs four-free sets close to extremal size for which every rotation leaves a matching covering more than 95% of the vertices throughout a growing range of admissible scales. [How small a rotation scale can detect a four-free set?](RotationObstruction.md)
+
+Parallel complete ternary grids have disjoint five-digit enlargements. The resulting sharp interval bound limits the density of this construction for arbitrary integer directions. A single rotation also hits all resonant internal triples by deleting at most one word in 72 per grid at the stated scale. [Packing, a sharp one-deletion example and the internal rotation bound](TernaryRigidity.md)
 
 At a bounded dilation of any starting length, exact maximizers nearly attain the local extremal number on every macroscopic progression. This preserves the exponent in the relative-density branch and leads to a local improvement problem. [Flat scales and exact extremizers](FlatExtremizers.md)
 
