@@ -1,0 +1,55 @@
+# Where a counterexample to the relative-density comparison must occur
+
+Write $r_k(N)$ for the largest size of a $k$-AP-free subset of $[1,N]$ and $\delta_k(N)=r_k(N)/N$. One open branch of the lower variant of Erdős 142 asks for $\delta_4(N)\le C\delta_3(N)^\theta$ eventually, for some $\theta>1/2$. The results below preserve any fixed exponent in this question. In particular they allow the search for counterexamples to be restricted to exact maximizers whose distribution is controlled on every macroscopic arithmetic progression. [Project first-crossing reduction](https://github.com/lefttosolve2/open-math-agents/pull/37344)
+
+## Simultaneous flatness within bounded distance of every input
+
+Put $L_k(N)=-\log\delta_k(N)$ and $G_\theta(N)=\theta L_3(N)-L_4(N)$. Fix an integer $q\ge2$ and $\epsilon>0$. Call $M$ flat if $L_k(qM)-L_k(M)\le\epsilon$ for both $k=3,4$. Choose any nonnegative integer $b$ for which
+
+$$
+2V<(b+1)\epsilon,\qquad V=\log q+4\sqrt{b\log q}.
+$$
+
+For every $N\ge1$ some $M=q^jN$, $0\le j\le b$, is flat. The same $M$ satisfies $G_\theta(M)\ge G_\theta(N)-V$ for **every** $\theta\ge0$. For $0<\epsilon\le1$ one may take $b=\lceil256\log(q)/\epsilon^2\rceil$, since $8\sqrt{b\log q}\le b\epsilon/2$ and $2\log q\le b\epsilon/128$.
+
+Here is the uniform estimate that makes the arbitrary starting length possible. A three-free low digit $x\in[1,s]$ and a $k$-free high digit $y\in[1,N]$ give the integer $x+2s(y-1)$. In a progression of length $k\ge3$, the first midpoint equation forces an exact midpoint equation on the low digits by their range. Three-freeness makes these low digits equal, hence the common difference is divisible by $2s$. The high digits would form a nonconstant $k$-term progression. Thus $r_k(2sN)\ge r_3(s)r_k(N)$. Applying this at $s=q^b$ and using Behrend's bound $L_3(s)\le4\sqrt{\log s}$ gives
+
+$$
+0\le L_k(q^{b+1}N)-L_k(N)\le V.
+$$
+
+Each loss is nondecreasing along the multiples $q^jN$ by interval subdivision. If none of the $b+1$ steps were flat, their two accumulated losses would exceed $(b+1)\epsilon$. The transport bound for $G_\theta$ then uses the nonnegative drift of $L_3$ and the upper bound for $L_4$. Rounding an arbitrary $N$ down to the nearest power of $q$ costs at most $(1+\theta)\log q$ more in $G_\theta$. Consequently the eventual comparison at exponent $\theta$ is equivalent to testing it just at flat **powers** of $q$, with a possible change in the constant. [Lean statements and proofs](FlatScales.lean)
+
+## Every exact maximizer has large intersections on macroscopic progressions
+
+Suppose $A\subset[1,qM]$ is $k$-free, $q=dt$, and $P$ consists of $\ell$ consecutive points of one residue class modulo $d$ inside the interval. Write $H=|A\cap P|$ and $R=r_k(M)$. Then
+
+$$
+MH\le(\ell+M)R,\qquad \ell R+M|A|\le MH+(qM+2M)R.
+$$
+
+The other $d-1$ classes each contain at most $tR$ points of $A$. The prefix and suffix of the selected class each need at most one partial tile of length $M$. These two partial tiles account for the $2M$ in the bound. For an exact maximizer at a flat scale, $|A|\ge (1-\epsilon)qR$. Hence $H\ge(1-\eta)r_k(\ell)$ whenever $0\le\eta\le1$ and $3M+\epsilon qM\le\eta(\ell+M)$. This conclusion holds simultaneously for **every** maximizer, both lengths $k=3,4$, and every eligible progression.
+
+For example, fix a macroscopic fraction $0<\gamma\le1$ and a tolerance $0<\eta<1$. Take $\epsilon\le\eta\gamma/2$ and $q\ge6/(\eta\gamma)$ divisible by all positive integers up to $\lceil2/\gamma\rceil$. Once $qM\ge2/\gamma$, a progression of length $\ell\ge\gamma qM$ has step $d\le2/\gamma$, so the estimate applies to every such progression. Both the cost and the enlargement factor are independent of the initial $N$. [Discrete discrepancy and near-fullness proofs](ExtremalProgressions.lean)
+
+## A finite-grid obstruction for the first-crossing branch
+
+Partition $[1,Q^2M]$ into $Q$ equal consecutive blocks and divide each by residue modulo $Q$. There are $Q^2$ cells of length $M$. The deficit of each cell from $r_4(M)$ is bounded by the sum of the deficits, $Q^2r_4(M)-|A|$. Taking $q=Q^2$ and $\epsilon=1/(pQ^2)$ gives the following result for **every** choice of integers $Q,p\ge2$ and every starting length $n$.
+
+There is an exact four-free maximizer $A$ at a multiple $N$ of $n$, with $n\le N\le B(Q,p)n$ and $\delta_3(N)\le\delta_3(n)$, for which **every cell** contains at least $(1-1/p)r_4(M)$ points. In particular every cell contains at least $(1-1/p)|A|/Q^2$ points. Also $|A|=r_4(N)\ge r_4(n)$. Thus an unbounded failure of the relative comparison survives any fixed choice of grid and tolerance. The exact distribution of the maximizer used to start the search is immaterial.
+
+The remaining question asks whether there exist integers $Q,p\ge2$, an exponent $\theta>1/2$, and $C>0$ with the following property. For every four-free $A$ larger than $CN\delta_3(N)^\theta$, one can find a grid cell $P$ and a four-free competitor $T\subset[1,M]$ with $|A\cap P|<(1-1/p)|T|$. An affirmative answer gives the original first-crossing estimate with the same exponent and at most the extra factor $B(Q,p)$. This question asks for a concrete finite improvement and uses $r_3$ for its size threshold. The competitor may be sought without knowing any extremal number.
+
+Equal cell counts alone can be manufactured from any four-free $S\subset[1,n]$. For example let $D=2^{Q^2+2}$, $W=4Q(n+1)$ and $t_{ij}=2^{iQ+j}$ for $0\le i,j<Q$. Put the points $W(iD+t_{ij})+Q(x-1)+j+1$, $x\in S$, in cell $(i,j)$ of $[1,QWD]$. All cells contain exactly $|S|$ points. In a midpoint relation the low summands are in $[1,Qn]$, so the relation first descends to the centres $iD+t_{ij}$. Reducing modulo $D$ forces a midpoint identity on the tags. Powers of two have only constant three-term progressions, and each tag occurs once. Applying this to the two adjacent triples in a putative four-term progression confines it to one copy of $S$. This construction explains why the local **competitor** in the remaining question matters. It gives no near-optimality guarantee for its cells.
+
+There is a sharper warning about extension arguments. Take $q=4$, $\epsilon=1/400$ and any exact four-free maximizer at $4M$ above a flat $M$. Each consecutive length-$M$ block has occupancy at least $0.99r_4(M)$, since all four occupancy deficits sum to at most $0.01r_4(M)$. Yet the four fibres $B_i=\{x\in[1,M]:iM+x\in A\}$ admit **no** choice $x_i\in B_i$ with $x_0+x_2=2x_1$ and $x_1+x_3=2x_2$. Such a choice would lift to a strictly increasing progression in $A$, including when the low step vanishes or is negative. The bounded-window theorem supplies arbitrarily large such examples. [Grid transport and quartet obstruction](ExtremalProgressions.lean)
+
+## Approaches checked and scope
+
+* A single translated block can be isolated from an extremizer by a gap. This construction pays a fixed density factor and allows an exact maximizer at the new length to rearrange its mass. The partition deficit works for every maximizer at the selected length.
+* Summing nonnegative density drops from the origin suggests regular scales. By itself this gives no bound for the gap after an arbitrary exceptional input. The mixed-digit product bounds the accumulated loss starting at that input.
+* Trying to force an arithmetic transversal out of four nearly optimal fibres fails even at 99 percent and at arbitrarily large scales, by the quartet construction. A transversal argument still needs quantitative information relative to $r_3$, or higher-order relations between the fibres.
+
+Product constructions and regular-scale selection are established techniques. Morris, Ortega and Rué prove a related smoothness result for a single extremal function along a subsequence under a stronger lower-bound hypothesis (Lemma 4.2). Their Lemma 5.1 credits Ruzsa for the supermultiplicative construction. The results here use fixed dilation, simultaneous control, and a bounded distance from every starting input to transport a *ratio* of two extremal functions. I found no prior statement of this combination in the sources consulted. Historical priority remains unverified. [Morris, Ortega and Rué, §§4–5](https://arxiv.org/html/2607.17746v1)
+
+The independent enumeration in `check_flat_scales.py` checks every maximizer for $1\le N\le16$. For $k=3$ it checked 132 sets, 76,589 progression bounds and 524 grid-cell bounds. For $k=4$ it checked 146 sets, 130,296 progression bounds and 1,078 grid-cell bounds. Empty and single-point slices are included. These finite checks exercise the indexing conventions. The general assertions follow from the Lean proofs. [Reproduction script](check_flat_scales.py)

@@ -270,11 +270,11 @@ theorem separated_steps (A : Finset ℕ) {m : ℕ} (hm : 0 < m) (α : ℝ)
 
 /-- Product lower bound for comparing the palette density at K and at K log K.
 The low digits lie in a half-interval, so their midpoint equation has no carry. -/
-theorem palette_product {k t m : ℕ} (hk : 0 < k) (space : 2*k*t ≤ m) :
-    r 3 k * r 3 t ≤ r 3 m := by
+theorem mixed_palette_product {k t m ℓ : ℕ} (length : 3 ≤ ℓ) (hk : 0 < k)
+    (space : 2*k*t ≤ m) : r 3 k * r ℓ t ≤ r ℓ m := by
   classical
   obtain ⟨B,hB,hb,bs⟩ := extremizer (by decide : 1 < 3) k
-  obtain ⟨T,hT,ht,ts⟩ := extremizer (by decide : 1 < 3) t
+  obtain ⟨T,hT,ht,ts⟩ := extremizer (show 1 < ℓ by omega) t
   let code (p : ℕ × ℕ) := p.1 + 2*k*(p.2-1)
   let U := (B ×ˢ T).image code
   have bounds {p : ℕ × ℕ} (hp : p ∈ B ×ˢ T) :
@@ -299,12 +299,15 @@ theorem palette_product {k t m : ℕ} (hk : 0 < k) (space : 2*k*t ≤ m) :
       rw [← Nat.mul_succ, show (p.2-1).succ = p.2 by omega]
     have := Nat.mul_le_mul_left (2*k) j₂
     exact mem_Icc.mpr ⟨by dsimp [code]; omega,by dsimp [code]; omega⟩
-  have free : (U : Set ℕ).IsAPOfLengthFree 3 := by
-    apply free_of_no_step (by decide : 1 < 3)
+  have quo {p : ℕ × ℕ} (hp : p ∈ B ×ˢ T) : code p / (2*k) = p.2-1 := by
+    have := (mem_Icc.mp (bounds hp).1).2
+    simp [code,Nat.add_mul_div_left _ _ (by omega : 0<2*k),Nat.div_eq_of_lt (by omega : p.1<2*k)]
+  have free : (U : Set ℕ).IsAPOfLengthFree ℓ := by
+    apply free_of_no_step (by omega)
     rintro ⟨x,d,hd,h⟩
-    obtain ⟨p,hp,hx⟩ := mem_image.mp (by simpa using h 0 (by decide) : x ∈ U)
-    obtain ⟨q,hq,hy⟩ := mem_image.mp (by simpa using h 1 (by decide) : x+d ∈ U)
-    obtain ⟨s,hs,hz⟩ := mem_image.mp (h 2 (by decide))
+    obtain ⟨p,hp,hx⟩ := mem_image.mp (by simpa using h 0 (by omega) : x ∈ U)
+    obtain ⟨q,hq,hy⟩ := mem_image.mp (by simpa using h 1 (by omega) : x+d ∈ U)
+    obtain ⟨s,hs,hz⟩ := mem_image.mp (h 2 (by omega))
     have mid : code p + code s = code q + code q := by omega
     have castMid : (p.1:ℤ) + (2*k:ℤ)*(p.2-1:ℕ) + ((s.1:ℤ)+(2*k:ℤ)*(s.2-1:ℕ)) =
         (q.1:ℤ)+(2*k:ℤ)*(q.2-1:ℕ) + ((q.1:ℤ)+(2*k:ℤ)*(q.2-1:ℕ)) := by
@@ -318,19 +321,30 @@ theorem palette_product {k t m : ℕ} (hk : 0 < k) (space : 2*k*t ≤ m) :
     have low := Int.eq_zero_of_abs_lt_dvd dvd (abs_lt.mpr ⟨by omega,by omega⟩)
     have low' := midpoint hb (mem_product.mp hp).1 (mem_product.mp hq).1
       (mem_product.mp hs).1 (by omega)
-    have jm := mem_Icc.mp (bounds hp).2
-    have jn := mem_Icc.mp (bounds hq).2
-    have jr := mem_Icc.mp (bounds hs).2
-    have high : 2*k*((p.2-1)+(s.2-1)) = 2*k*((q.2-1)+(q.2-1)) := by
-      dsimp [code] at mid
-      simp only [Nat.mul_add]
+    have diff : (2*k)*(q.2-1) = (2*k)*(p.2-1)+d := by
+      dsimp only [code] at hx hy
       omega
-    have high' := Nat.eq_of_mul_eq_mul_left (by omega : 0 < 2*k) high
-    have same := midpoint ht (mem_product.mp hp).2 (mem_product.mp hq).2
-      (mem_product.mp hs).2 (by omega)
-    have eqpq := Prod.ext low' same
-    rw [eqpq,hy] at hx
-    omega
+    have divs : (2*k:ℕ) ∣ d := by
+      have both : (2*k) ∣ (2*k)*(p.2-1)+d := diff ▸ dvd_mul_right _ _
+      exact (Nat.dvd_add_right (dvd_mul_right _ _)).mp both
+    obtain ⟨step,rfl⟩ := divs
+    have pos : 0 < step := by by_contra! e; simp [Nat.eq_zero_of_le_zero e] at hd
+    apply no_positive_step (by omega : 1<ℓ) ht ⟨p.2,step,pos,?_⟩
+    intro i hi
+    obtain ⟨v,hv,eq⟩ := mem_image.mp (h i hi)
+    rw [←hx,Nat.mul_left_comm i (2*k) step] at eq
+    have high := congrArg (· / (2*k)) eq
+    change code v / (2*k) = (code p + (2*k)*(i*step)) / (2*k) at high
+    rw [quo hv,Nat.add_mul_div_left _ _ (by omega),quo hp] at high
+    have := (mem_Icc.mp (bounds hp).2).1
+    have := (mem_Icc.mp (bounds hv).2).1
+    change p.2+i*step ∈ T
+    rw [show p.2+i*step = v.2 by omega]
+    exact (mem_product.mp hv).2
   simpa [U,card_image_of_injOn inj,bs,ts] using card_le_r inRange free
+
+theorem palette_product {k t m : ℕ} (hk : 0 < k) (space : 2*k*t ≤ m) :
+    r 3 k * r 3 t ≤ r 3 m :=
+  mixed_palette_product (by decide) hk space
 
 end Erdos142.PhaseExtraction
