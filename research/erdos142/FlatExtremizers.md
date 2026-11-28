@@ -42,6 +42,16 @@ The remaining question asks whether there exist integers $Q,p\ge2$, an exponent 
 
 Equal cell counts alone can be manufactured from any four-free $S\subset[1,n]$. For example let $D=2^{Q^2+2}$, $W=4Q(n+1)$ and $t_{ij}=2^{iQ+j}$ for $0\le i,j<Q$. Put the points $W(iD+t_{ij})+Q(x-1)+j+1$, $x\in S$, in cell $(i,j)$ of $[1,QWD]$. All cells contain exactly $|S|$ points. In a midpoint relation the low summands are in $[1,Qn]$, so the relation first descends to the centres $iD+t_{ij}$. Reducing modulo $D$ forces a midpoint identity on the tags. Powers of two have only constant three-term progressions, and each tag occurs once. Applying this to the two adjacent triples in a putative four-term progression confines it to one copy of $S$. This construction explains why the local **competitor** in the remaining question matters. It gives no near-optimality guarantee for its cells.
 
+There is a Fourier consequence for exact maximizers. Write $e(s)=\exp(2\pi i s)$ and $\mathbb E_X$ for the uniform average over $X$. On the grid just constructed, for any integer $a$ and real $\beta$,
+
+$$
+\left|\mathbb E_A e((a/Q+\beta/N)x)-
+       \mathbb E_{[1,N]} e((a/Q+\beta/N)x)\right|
+\le 2/p+4\pi|\beta|/Q .
+$$
+
+Indeed, the masses of the cells under the uniform measure on $A$ are at least $(1-1/p)/Q^2$. Their total absolute deviation from $1/Q^2$ is twice the total deficit, hence at most $2/p$. On each cell $e(ax/Q)$ is constant and $x$ varies by at most $N/Q$. Replacing the other phase by its value at one point costs at most $2\pi|\beta|/Q$ in either average. Given fixed denominator and width bounds, choose $Q$ divisible by all the denominators and then sufficiently large, and choose $p$ large. Thus exact maximizers transported from arbitrarily bad inputs can have arbitrarily small normalized Fourier discrepancy on every such major arc simultaneously. The displayed analytic estimate is a hand deduction from the Lean-checked occupancy bound.
+
 There is a sharper warning about extension arguments. Take $q=4$, $\epsilon=1/400$ and any exact four-free maximizer at $4M$ above a flat $M$. Each consecutive length-$M$ block has occupancy at least $0.99r_4(M)$, since all four occupancy deficits sum to at most $0.01r_4(M)$. Yet the four fibres $B_i=\{x\in[1,M]:iM+x\in A\}$ admit **no** choice $x_i\in B_i$ with $x_0+x_2=2x_1$ and $x_1+x_3=2x_2$. Such a choice would lift to a strictly increasing progression in $A$, including when the low step vanishes or is negative. The bounded-window theorem supplies arbitrarily large such examples. [Grid transport and quartet obstruction](ExtremalProgressions.lean)
 
 ## Approaches checked and scope
@@ -53,3 +63,12 @@ There is a sharper warning about extension arguments. Take $q=4$, $\epsilon=1/40
 Product constructions and regular-scale selection are established techniques. Morris, Ortega and Rué prove a related smoothness result for a single extremal function along a subsequence under a stronger lower-bound hypothesis (Lemma 4.2). Their Lemma 5.1 credits Ruzsa for the supermultiplicative construction. The results here use fixed dilation, simultaneous control, and a bounded distance from every starting input to transport a *ratio* of two extremal functions. I found no prior statement of this combination in the sources consulted. Historical priority remains unverified. [Morris, Ortega and Rué, §§4–5](https://arxiv.org/html/2607.17746v1)
 
 The independent enumeration in `check_flat_scales.py` checks every maximizer for $1\le N\le16$. For $k=3$ it checked 132 sets, 76,589 progression bounds and 524 grid-cell bounds. For $k=4$ it checked 146 sets, 130,296 progression bounds and 1,078 grid-cell bounds. Empty and single-point slices are included. These finite checks exercise the indexing conventions. The general assertions follow from the Lean proofs. [Reproduction script](check_flat_scales.py)
+
+The same script computes a finite version of the remaining question. Let $t(M)$ be the largest possible minimum of the four cell occupancies among **all** four-free subsets of a $2$ by $2$ grid of length $4M$. To test $t(M)\ge h$, one may delete surplus points and search only for sets with exactly $h$ in each cell.
+
+| $M$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| $r_4(M)$ | 1 | 2 | 3 | 3 | 4 | 5 | 5 | 6 | 7 | 8 |
+| $t(M)$ | 0 | 1 | 2 | 2 | 3 | 3 | 4 | 4 | 5 | 5 |
+
+Each column exhibits a loss, but the proved grid theorem gives $\limsup_{M\to\infty}t(M)/r_4(M)=1$. Thus one cannot extrapolate a fixed percentage improvement from these finite cases. The outstanding estimate has to exploit the size of the ambient set relative to $\delta_3$.
