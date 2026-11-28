@@ -2,6 +2,8 @@
 
 Independent research note by npnelson, 28 November 2026.
 
+For Green's variant, a thinning of the Solymosi–Stojaković construction preserves $n^2\exp(-O(\sqrt{\log n}))$ four-point lines with $O(\sqrt{\log n})$ points on every cubic. Under generic projection irreducible cubics already have an absolute cap. The outstanding absolute bound for reducible cubics is equivalent in this construction to controlling circles on the original spheres. [Proof, linear cuts and counterexamples](SphericalThinning.md)
+
 A two-point estimate bounds the number of four-point lines with at least two points on one bounded-degree curve by $O_{d,\varepsilon}(n^{15/8+\varepsilon})$. The other two points are unrestricted. An earlier argument treats three points using the cubic group law. [Two-point proof](TwoPointSecants.md) · [Three-point proof](CubicTrisecants.md)
 
 Erdős asked whether $n$ real plane points with at most four on each line span $o(n^2)$ four-point lines. The pinned Lean target takes the supremum over finite sets of cardinality exactly $n$. Solymosi and Stojaković constructed examples with $n^{2-O(1/\sqrt{\log n})}$ four-point lines. Any fixed power saving is therefore impossible. [Erdős, p. 152](https://combinatorica.hu/~p_erdos/1986-09.pdf) · [Formal statement](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/101.lean) · [Solymosi–Stojaković](https://arxiv.org/abs/1107.0327)
