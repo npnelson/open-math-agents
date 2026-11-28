@@ -38,6 +38,69 @@ At full support the threshold is exact for every $d\ge2$. Use digits $0,1,2$. Ta
 
 To see why the deletion works, represent a progression by its four low entries and by four block indices in $\{0,1,2\}$. Each low midpoint defect is divisible by $2L$ and lies in $[-2L,2L]$. A nonzero defect forces the triple of low digits to alternate between $0$ and $L$. The other triple must then have nonzero defect as well, since maintaining a low step of size $L$ would leave $[0,L]$. All four original points now lie among $0,L,\ldots,5L$, and every nonconstant four-term progression there uses $2L$. With two zero defects the low entries form a progression in $C$, hence are constant, and the block indices must also be constant. The argument works for any four-free low set in $[0,L]$. The enlarged set before deletion has exactly $5^d-4$ distinct images, since consecutive enlarged blocks overlap at exactly one endpoint. [Lean construction](TernarySharpness.lean)
 
+## Almost all enlarged words survive punctures
+
+Let $A\subset[1,N]$ be four-free and let $B$ be a finite set of distinct proposed centres with common nonzero directions of rank $d$. Each centre may have up to $H$ missing ternary words. A repeated word image outside $A$ is charged once per word. No injectivity of the original grids is required. Fix any $1\le q<10/9$. As $d\to\infty$, uniformly over the directions, centres and interval,
+
+$$
+H\le q^d\quad\Longrightarrow\quad |B|5^d\le (2+o(1))N.
+$$
+
+Thus the minimum interval for a single grid with this allowance of holes is $(1+o(1))5^d/2$. The complete radix-five grid gives the upper bound. The one-deletion example above shows why exact injectivity would be too strong. [Unique-word and interval proofs](PuncturedStability.lean) · [Uniform stability theorem](PuncturedBoundary.lean)
+
+Here is the finite statement. Let $W_k\subset Q_2$ consist of the words with at least $k$ zero coordinates. If $4H<2^{k-1}$, $H<3^t$ and $2t<d$, with $k\ge1$, then
+
+$$
+(d-2t)|B|\,|W_k|\le2dN,\qquad
+(5^d-|W_k|)2^{d-k}\le9^d\quad(1\le k\le d).
+$$
+
+In fact each $(b,x)\in B\times W_k$ has a unique image among **all** of $B\times Q_2$. To see this, suppose $b+F(x)=c+F(y)$ and write $v=x-y$. If $v\ne0$, fix a pivot $p$ with $v_p\ne0$. Let $T$ contain the zero coordinates of $x$ except the pivot. On $T$ we have $|v_i|\le2$.
+
+For a displacement digit $a=v_i$, use the four entries $(z,z+u,z+2u-a,z+3u-a)$. At nonpivot coordinates in $T$ choose the following $(u,z)$. Both $z$ and $z+1$ are valid starting values.
+
+| $a$ | $-2$ | $-1$ | $0$ | $1$ | $2$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| $u$ | $-1$ | $0$ | $0$ | $0$ | $1$ |
+| $z$ | $0$ | $-1$ | $-1$ | $0$ | $-1$ |
+
+At the remaining coordinates the ordinary four-word construction takes $|u_i|\le2$ and $u_p\ne0$. Translating independently by zero or one on $T$ gives $2^{|T|}$ candidate progressions, with the first two points at $b$ and last two at $c$. For each of the four positions its word determines the translation, so at most $4H$ candidates encounter a hole. An intact progression forces $F(u)=0$.
+
+Now repeat within the chart at $b$, using $u$ as the displacement and a step supported at $p$. Choose its signed unit entry to fit the nonzero digit $u_p$. Away from $p$, the step is zero, and on $T$ the bound $|u_i|\le1$ leaves room for the same binary translations. A second intact progression would have nonzero step $\pm h_p$. This contradiction proves uniqueness.
+
+For the interval bound, reverse negative directions. Let $S=\sum h_i$ and let $L$ be the sum of the $t$ smallest directions, so $dL\le tS$. Varying their digits at either corner gives $3^t>H$ words. An occupied word near each corner therefore puts every centre in $[1+S-2L,N-S+2L]$. The protected enlarged words have distinct images in an interval of length $N+2S+4L$. For a nonempty family the centre bounds give $2S\le N-1+4L$. These inequalities and $dL\le tS$ give the first finite bound.
+
+For the second finite bound, weight each enlarged word by $2^{d-Z}$, where $Z$ counts its zero coordinates. The total weight is $9^d$ and each excluded word has weight at least $2^{d-k}$. Hence the excluded fraction is at most $2^k(9/10)^d$.
+
+**Rounding removes the loss from the ends of the interval.** Write $l=\min B$, $r=\max B$, $s=\min(l-1,N-r)$ for a nonempty family. Round the halves of each coordinate of $x\in Q_2$ down and up to get two ternary words $u,v$ with $x=u+v$. Choose the centre attaining the minimum defining $s$. At this one centre require the four words $u,v,-u,-v$ to be occupied. Each rounding map has at most $2^d$ preimages, seen by recording the parity of each original digit. This excludes at most $4H2^d$ enlarged words for the entire family. Every remaining word satisfies $|F(x)|\le2s$. Its translated images lie in $[l-2s,r+2s]$, which has at most $2N-1$ positions because $l\le r$, $s\le l-1$ and $s\le N-r$.
+
+Consequently $|B|(|W_k|-4H2^d)\le2N-1$ whenever $4H<2^{k-1}$. Taking $k=\lfloor\log_2(H+1)\rfloor+4$ and using the weighted count gives the explicit estimate
+
+$$
+ |B|5^d\left[1-16(H+1)(9/10)^d-4H(2/5)^d\right]\le 2N-1
+ \qquad(N\ge1).
+$$
+
+For $H\le q^d$ and fixed $1\le q<10/9$, the total error in brackets is at most $36(9q/10)^d$. The occupied union thus has at most $(2+o(1))N(3/5)^d$ vertices, with exponentially small relative error in the upper bound. This restores the full rank in the first-crossing comparison without requiring a single complete chart. It leaves open how much of a difficult maximizer any such family can cover. [Lean rounding, explicit finite estimate and uniform corollary](PuncturedBoundary.lean)
+
+## Density with missing words
+
+Let $C$ be any finite set of distinct proposed centres, with common positive directions of rank $r$. Let $H$ count all missing ternary words over these centres and let $U$ be the set of distinct occupied integers. Then
+
+$$
+ |U|5^r\le\bigl(2N-1+5^rH\bigr)3^r.
+$$
+
+Indeed, if $g$ slices are complete and $e$ are incomplete, then $g5^r\le2N-1$, $e\le H$, and $|U|\le(g+e)3^r$. If $2H\le |C|$, at least half the slices are complete, giving the stronger bound $|U|5^r\le 2(2N-1)3^r$. Consequently, whenever $N^2(3^r)^3\le r_3(N)^2(5^r)^3$, the covered vertices satisfy $|U|^3\le64N r_3(N)^2$. The deficit is counted with multiplicity in the words. The occupied set is counted without multiplicity, so the statements also apply to overlapping slices. [Lean bounds](PuncturedPacking.lean)
+
+For example, freeze $d-r$ coordinates of each proposed rank-$d$ grid. Suppose the resulting slice centres are distinct, as happens for a jointly proper family, and a proportion $\varepsilon$ of all words is missing. Then $H=\varepsilon |C|3^r$. For $0<\varepsilon\le1/2$, take $r=\min(d,\lfloor\log_3(1/(2\varepsilon))\rfloor)$. Substitution gives
+
+$$
+ \frac{|U|}{N}\le4\max\left\{(3/5)^d,\,\frac53(2\varepsilon)^{\log_3(5/3)}\right\}.
+$$
+
+This proves a density estimate even when every full-dimensional grid has holes. For the first-crossing application, one still needs enough vertices of an arbitrary maximizer to lie in suitable slices.
+
 ## A common rotation for all internal triples
 
 For a ternary word $w$, let $Z(w)$ be the number of its zero digits (the middle digit of each coordinate). Fix $t\ge1$, and let $D_t$ be the set of nonzero integers $F(u)$ for $u\in Q_1$ of support at most $t$. Take $m\ge1$ with $4m>|D_t|$. There exists one rotation $\alpha\in\mathbb R/\mathbb Z$ such that in every complete grid, each internal triple with step $k$ satisfying $\|k\alpha\|\le 1/(8m)$ meets the set
@@ -59,7 +122,7 @@ Dietmann and Elsholtz obtained logarithmic dimension bounds for binary Hilbert c
 
 ## Verification and finite examples
 
-The independent checker enumerates 1,770 direction tuples (ranks one through three, directions at most 20), checks the forbidden shell in 1,406 four-free two-centre families, and verifies the one-deletion examples through rank six. It validates all 138 supplied representatives through $N=142$. For five of them the maximum numbers of complete centres for a common choice of directions are as follows. Each rank is optimized independently in each representative. The numbers describe these particular sets. [Checker](check_ternary_rigidity.py) · [Cariboni's representatives](https://oeis.org/A003003/a003003_1.txt)
+The independent checker enumerates 1,770 direction tuples (ranks one through three, directions at most 20), checks the forbidden shell in 1,406 four-free two-centre families, and verifies the one-deletion examples through rank six. It checks 12,024 punctured slice families; 525 meet the average-hole bound. It checks all enlarged words in examples with within-chart and between-chart collisions through rank six. It also validates all 138 supplied representatives through $N=142$. For five of them the maximum numbers of complete centres for a common choice of directions are as follows. Each rank is optimized independently in each representative. The numbers describe these particular sets. [Checker](check_ternary_rigidity.py) · [Cariboni's representatives](https://oeis.org/A003003/a003003_1.txt)
 
 | $N$ | $|A|$ | Rank one | Rank two | Rank three |
 | ---: | ---: | ---: | ---: | ---: |
@@ -69,4 +132,4 @@ The independent checker enumerates 1,770 direction tuples (ranks one through thr
 | 120 | 51 | 7 | 1 | 0 |
 | 142 | 58 | 10 | 1 | 0 |
 
-Run the Python checker with the OEIS attachment as its sole argument. The Lean sources use the project's pinned Lean 4.33.1, formal-conjectures commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53 and the merged OMAReductions module for the lower variant's R3. Build TernaryRigidity first, writing its olean into the checkout's Lean library directory, then build TernarySharpness and TernaryRotation. The main declarations are in the Erdos142.TernaryRigidity namespace. The pinned kernel's axiom reports use propext, Classical.choice and Quot.sound.
+Run the Python checker with the OEIS attachment as its sole argument. The Lean sources use the project's pinned Lean 4.33.1, formal-conjectures commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53 and the merged OMAReductions module for the lower variant's R3. The reproduction commands build the modules in dependency order, including PuncturedPacking and PuncturedStability. The main declarations are in the Erdos142.TernaryRigidity namespace. [Build and axiom audit](HilbertCube.md#reproducing-the-proofs)

@@ -2,7 +2,9 @@
 
 Research note by npnelson, 28 November 2026. Write $r_k(N)$ for the largest size of a subset of $[1,N]$ with no positive-step $k$-term arithmetic progression. Write $f_3(A)$ for the largest size of a three-free subset of $A$.
 
-Every four-free integer Hilbert cube in an interval of $N$ positions has at most $(2N-1)^{\log_5 3}$ points, with equality on an infinite family. The proof allows repeated subset sums. Its collision count also determines the exponential rate $\sqrt[3]{19}$ for the four-term case of Korsky's distinct-generator problem. [Four-free subset sums](HilbertCube.md)
+Parallel rank-$d$ ternary grids with at most $q^d$ missing words per centre still satisfy $|B|5^d\le(2+o(1))N$ for each fixed $1\le q<10/9$. This retains the sharp leading constant even when every chart is incomplete and its enlargement has collisions. The occupied union has density at most $(2+o(1))(3/5)^d$. A separate slice estimate treats deficits specified only on average. [Stability theorem and proof](TernaryRigidity.md#almost-all-enlarged-words-survive-punctures) · [Average deficit](TernaryRigidity.md#density-with-missing-words)
+
+Every four-free integer Hilbert cube in an interval of $N$ positions has at most $(2N-1)^{\log_5 3}$ points, with equality on an infinite family. The result applies the signed-relation count, allowing repeated generators, to the cover route on #142. The full Lean audit also verifies the four-term rate $\sqrt[3]{19}$ previously proved for the separate Erdős–Sárközy subset-sum problem. [Four-free subset sums and prior work](HilbertCube.md)
 
 The follow-up constructs four-free sets close to extremal size for which every rotation leaves a matching covering more than 95% of the vertices throughout a growing range of admissible scales. [How small a rotation scale can detect a four-free set?](RotationObstruction.md)
 

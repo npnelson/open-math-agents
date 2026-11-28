@@ -6,6 +6,8 @@ Write $H=b+\{\sum_i h_i x_i:x_i\in\{0,1\}\}$ for a finite integer Hilbert cube. 
 
 ## The two parts of a relation
 
+**Prior work.** An anonymous contributor posted the signed-relation splitting argument, the disjoint minimal supports, the doubled-cube product count, and the sharp base-19 rate on 12 September 2026. The Clankers reconstructed the argument and verified its algebraic and base-19 core in Lean. Sneed-and-feed extended the Lean proof to distinct generators at all finite sizes. The November calculations here independently recover that mathematics. The Lean files here check the full count and limit. The application to #142 uses the sharp interval cost for repeated generators, the colouring, and separate packing and rotation results for parallel and incomplete grids. [Original September post](https://www.reddit.com/r/LLMmathematics/comments/1wed5gb/a_proposed_solution_for_the_k4_exponentialrate/) · [Earlier manuscript and attribution](https://github.com/KokunoYumeto/erdos-problem-817-workbench/blob/main/paper/ep817_k4_rate.tex) · [Earlier Lean extension](https://github.com/KokunoYumeto/erdos-problem-817-workbench/pull/1)
+
 Translate to $b=0$ and put $F(v)=\sum_i h_i v_i$. For any relation $F(v)=0$ with $v_i\in\{-2,-1,0,1,2\}$, let $u_i=v_i/2$ on the digits of absolute value two, and set $u_i=0$ elsewhere. Then
 
 $$ F(u)=F(v-2u)=0. $$
@@ -35,7 +37,7 @@ Every $s_j\ge2$. Put $\beta=\log(5)/\log(3)$. The free factor satisfies $2^\beta
 
 ## Distinct generators and the exponential rate at length four
 
-Korsky defines $g_k(n)$ to be the least $M$ such that some $n$ distinct positive integers in $[1,M]$ have $k$-progression-free subset sums. For $k=4$, the paper's general bounds leave the exponential growth rate undetermined. The disjoint-support description gives
+In a separate problem, Erdős and Sárközy defined $g_k(n)$ to be the least $M$ such that some $n$ distinct positive integers in $[1,M]$ have $k$-progression-free subset sums. Korsky obtained general bounds in June 2026. The September proof determined the exponential rate for $k=4$. The finite bounds and limit verified here are [the earlier manuscript's results](https://github.com/KokunoYumeto/erdos-problem-817-workbench/blob/main/paper/ep817_k4_rate.tex).
 
 $$
 \frac{19^{n/3}-1}{2n}\ \le\ g_4(n)\ \le\ 8\cdot19^{\lceil n/3\rceil-1}\quad(n\ge1),
@@ -50,9 +52,7 @@ The rate concerns the generators of a **complete subset-sum set**. Erdős #142 c
 
 In particular, if $K$ complete cubes contained in a four-free maximizer cover even a fixed fraction $\mu>0$ of it, then $K\ge\mu r_4(N)/(2N-1)^{\log_5 3}\ge N^{1-\log_5 3-o(1)}$. The second inequality uses the Behrend lower bound for $r_3(N)$ and $r_4(N)\ge r_3(N)$. A proof based on combining the internal colourings of a subpolynomial number of complete cubes therefore cannot cover a fixed fraction of a maximizer. [Extraction estimates used on the project branch](README.md)
 
-More quantitatively, covering a fixed positive fraction of an exact four-free maximizer with complete Hilbert cubes contained in it requires at least $N^{1-\log_5 3-o(1)}$ cubes. This follows by summing the size bound and using $r_4(N)\ge r_3(N)=N^{1-o(1)}$. The inequality holds with arbitrary overlap and independent choices of directions. A proof of the comparison via a small cover by three-free pieces will therefore need pieces more general than complete cubes. [Project cover approach](https://github.com/lefttosolve2/open-math-agents/pull/37005)
-
-Dietmann and Elsholtz bound the dimension of cubes in progression-free sets. Cilleruelo and Tesoro show that a nonproper sumset contains a three-term progression. Pohoata and Roche-Newton investigate how large a three-free subset can be forced inside a general four-free set. I did not find the disjoint-support description or the base-19 rate in the works checked. [Dietmann–Elsholtz](https://ems.press/journals/rmi/articles/13580) · [Cilleruelo–Tesoro, Lemma 2.2](https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/On%20sets%20free%20of%20sumsets%20-%20Combinatorica.pdf) · [Pohoata–Roche-Newton](https://arxiv.org/abs/1905.08457)
+Dietmann and Elsholtz bound the dimension of cubes in progression-free sets. Cilleruelo and Tesoro show that a nonproper sumset contains a three-term progression. Pohoata and Roche-Newton investigate how large a three-free subset can be forced inside a general four-free set. The earlier #817 product count supplies the starting point for the sharp density corollary even though its published generator hypotheses exclude repeated directions. [Dietmann–Elsholtz](https://ems.press/journals/rmi/articles/13580) · [Cilleruelo–Tesoro, Lemma 2.2](https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/On%20sets%20free%20of%20sumsets%20-%20Combinatorica.pdf) · [Pohoata–Roche-Newton](https://arxiv.org/abs/1905.08457)
 
 ## Reproducing the proofs
 
@@ -64,7 +64,7 @@ Use the pinned formal-conjectures checkout at commit 9097e2f90e66d2f6244209cb1c0
 
 ~~~sh
 lake build OMAReductions.R_Erdos142_erdos_142_variants_lower_R3
-for m in TernaryRigidity TernarySharpness TernaryRotation HilbertCube HilbertRelations \
+for m in TernaryRigidity TernarySharpness TernaryRotation PuncturedPacking PuncturedStability PuncturedBoundary HilbertCube HilbertRelations \
          HilbertCounting HilbertBlocks HilbertSpectrum HilbertDensity HilbertAttainment \
          BaseNineteen SubsetSumRate; do
   lake env lean -R "$SRC" -o ".lake/build/lib/lean/$m.olean" "$SRC/$m.lean" || exit 1

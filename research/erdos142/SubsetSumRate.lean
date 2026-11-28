@@ -1,7 +1,8 @@
 import HilbertSpectrum
 import BaseNineteen
 
-/-! Exponential rate of Korsky's function for four-term progressions. -/
+/-! The four-term rate in the Erdős–Sárközy subset-sum problem, proved in the
+September 2026 manuscript linked in HilbertCube.md. -/
 
 namespace Erdos142.HilbertCube
 open Erdos142.TernaryRigidity Filter

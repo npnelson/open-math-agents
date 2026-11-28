@@ -234,15 +234,15 @@ theorem grid_free_iff {b : ℤ} {h : Fin n → ℤ} (nz : ∀ i, h i≠0) :
     rw [same] at ew
     omega
 
-private def digits (x : Fin n → Fin 5) (i : Fin n) : ℤ := (x i).val-2
+def digits (x : Fin n → Fin 5) (i : Fin n) : ℤ := (x i).val-2
 
-private lemma digits_box (x : Fin n → Fin 5) : Box 2 (digits x) := by
+lemma digits_box (x : Fin n → Fin 5) : Box 2 (digits x) := by
   intro i
   dsimp [digits]
   have := (x i).isLt
   omega
 
-private lemma digits_inj : Function.Injective (digits (n:=n)) := by
+lemma digits_inj : Function.Injective (digits (n:=n)) := by
   intro x y eq
   funext i
   apply Fin.ext
@@ -250,7 +250,7 @@ private lemma digits_inj : Function.Injective (digits (n:=n)) := by
   dsimp [digits] at h
   omega
 
-private lemma value_le {h v : Fin n → ℤ} (hp : ∀ i, 0≤h i) (hv : Box 2 v) :
+lemma value_le {h v : Fin n → ℤ} (hp : ∀ i, 0≤h i) (hv : Box 2 v) :
     -(2*∑ i, h i) ≤ value h v ∧ value h v ≤ 2*∑ i, h i := by
   change _ ≤ ∑ i, v i*h i ∧ (∑ i, v i*h i) ≤ _
   rw [mul_sum,← Finset.sum_neg_distrib]
@@ -332,7 +332,7 @@ noncomputable def holes (A : Set ℤ) (h : Fin n → ℤ) (c : ℤ) : ℕ := by
   classical
   exact (univ.filter (fun w : Fin n → Fin 3 => c+value h (ternary w) ∉ A)).card
 
-private lemma complete_of_zero_holes {A : Set ℤ} {h : Fin n → ℤ} {b : ℤ}
+lemma complete_of_zero_holes {A : Set ℤ} {h : Fin n → ℤ} {b : ℤ}
     (empty : holes A h b=0) : Complete A h b := by
   classical
   intro v hv
