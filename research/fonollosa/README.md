@@ -1,0 +1,282 @@
+# A lower bound for Fonollosa’s cyclic minimum modulus
+
+Research by **npnelson**, 28 November 2026, on Left to Solve target
+`Arxiv.2607.08366.min_modulus`.
+
+**Theorem.** If $N>0$ and $A\subseteq\mathbb Z/N\mathbb Z$ is valid with
+$n=|A|\ge3$, then
+
+$$
+                     16N\ \ge\ 21\cdot 2^{n-1}.
+$$
+
+[CyclicLowerBound.lean](CyclicLowerBound.lean) proves this for the upstream
+`Arxiv.«2607.08366».IsValidMod` predicate. The theorem
+`return_bound_of_four_nsmul_ne_zero` applies in any finite abelian group
+when one difference from the pivot has nonzero quadruple.
+`packing_of_order_three` gives the stronger conditional bound
+$N\ge3\cdot2^{n-2}$ if two labels differ by an element of order three. The conjectured
+global minimum and the odd-modulus bound remain open.
+
+José A. R. Fonollosa proved the matching construction and verified the
+global conjecture through $n=7$. Michael Inal proved the general abelian
+bound $2^{n-1}$. Théo Nicolas Sitjar improved the cyclic lower bound and
+reported exhaustive searches for $n=8,9$. Javi Soto obtained
+$24N\ge29\cdot2^{n-1}$ for $n\ge3$. The proof here combines Soto’s
+return permutation, anchored rigidity, and bounds for families of faces of a
+Boolean cube. The improvement comes from counting three types of short
+returns together and giving a double weight to the shortest type.
+[Fonollosa](https://arxiv.org/html/2607.08366v2) ·
+[Inal](https://doi.org/10.17605/OSF.IO/C58Q9) ·
+[Sitjar](https://doi.org/10.5281/zenodo.24228247) ·
+[Soto’s cyclic bound](https://github.com/JaviSoto/open-math-agents/blob/afd575d796dd6e96d7b88707d9eb71172bf13611/cyclic-surplus-twenty-nine.md) ·
+[Soto’s two-coefficient returns](https://github.com/JaviSoto/open-math-agents/blob/140fb3765725b20a8bb4975bc781e65557beb347/all-pairs-modular-relations.md)
+
+On Left to Solve, @rorcores supplied the parity descent R1, @LordMike
+supplied the normalized generating reduction R2, and @ahmeterdempmk
+submitted the accepted proof of R2.H1.
+[R1](https://github.com/lefttosolve2/open-math-agents/pull/7753) ·
+[R2](https://github.com/lefttosolve2/open-math-agents/pull/17721) ·
+[Accepted elementary bound](https://github.com/lefttosolve2/open-math-agents/pull/18634)
+
+## Proof
+
+Translate a pivot to zero. If a subset $T$ of the nonzero labels has the
+same sum as a multiset $M$ of nonzero labels and $|M|\le |T|+1$, then
+$M=T$. Indeed, retain the other nonzero labels and fill all remaining
+slots with zeros. Validity forces every label to occur once. In particular
+the sums of subsets of the nonzero labels are distinct.
+
+Choose a label $g$ with $4g\ne0$. For $n\ge4$ such a label exists
+because otherwise all $2^{n-1}$ distinct subset sums lie in the kernel of
+multiplication by four, of order at most four in a cyclic group. For
+$n=3$, Soto’s earlier $9/8$ bound already gives $N\ge5$. Only $N=5$
+requires an argument, and there every nonzero label has nonzero quadruple.
+
+Let $E=A\setminus\{0,g\}$, $s=2^{n-2}$, and write $\sigma(B)=\sum_{b\in B} b$.
+From each $\sigma(B)$, $B\subseteq E$, repeatedly add $g$ until the
+first positive return to a sum $\sigma(T)$ with $T\subseteq E$.
+The returns permute the masks. If $\ell$ is the return time, put
+$h=\ell+|B|-|T|$. Summed over all masks,
+
+$$
+             \sum h=\sum\ell\le N.
+$$
+
+The last inequality counts the disjoint intervals between successive sums
+in each occupied coset of $\langle g\rangle$. We have $\ell\ge2$, since
+a single step would identify $B\cup\{g\}$ with $T$. We also have
+$h\ge2$, since otherwise $B$ together with $\ell$ copies of $g$
+would contradict anchored rigidity at $T$.
+
+Let $L$ be the masks with $\ell+h\le5$, and $D\subseteq L$ those with
+$\ell+h=4$. We claim
+
+$$
+                        |L|+|D|\le 3s/4.                 \tag{1}
+$$
+
+For a return in $L$, append $g$ to $B$ if $\ell=3$, obtaining $M$.
+Cancel the common elements of $M$ and $T$, leaving disjoint sets $U,V$.
+Then $\sigma(V)=2g+\sigma(U)$ and $|U|-|V|\in\{0,1\}$.
+Only $U$ can contain $g$. If it does, $(\ell,h)=(3,2)$, so
+$|U|=|V|$. All originating masks lie on the face that requires
+$U\setminus\{g\}$ present and $V$ absent.
+
+For two distinct reduced pairs $(U,V),(W,Z)$, the sets $U$ and $Z$
+must intersect. Otherwise $U\cup Z$ is squarefree with the same sum as
+the multiset $W+V$, whose length is at most $|U\cup Z|+1$. Anchored
+rigidity forces their multiplicities to agree, hence $U=W,\ V=Z$.
+Interchanging the pairs gives the other cross-intersection. The crossings
+survive erasing $g$ because the negative sets omit it. Every face fixes
+at least one bit. An empty pair of projected supports would force $2g=0$
+or the excluded type $(3,3)$.
+
+If $D$ is empty, Soto’s separated-face lemma bounds $|L|$ by $s/2$.
+Otherwise a return in $D$ provides a face with two nonempty supports of
+equal size. Every other face crosses it in both directions, so all faces
+also have two nonempty supports. Oppositely oriented singleton pairs are
+impossible. Indeed, if the projected supports are $\{a\},\{b\}$, the
+unprojected positive support cannot include $g$, since its size would be
+two against one on the other side. Thus $b=2g+a$. A reversed face would
+also give $a=2g+b$, contrary to $4g\ne0$. Soto’s `CyclicPairs.joint`
+now bounds the summed face densities by $3/8$. Consequently
+$|L|+|D|\le2|L|\le3s/4$, proving (1).
+[Separated-face lemma](https://github.com/JaviSoto/open-math-agents/blob/140fb3765725b20a8bb4975bc781e65557beb347/CyclicSurplus.lean) ·
+[Three-eighths lemma](https://github.com/JaviSoto/open-math-agents/blob/140fb3765725b20a8bb4975bc781e65557beb347/CyclicPairs.lean)
+
+Each return satisfies $\ell+h\ge6-\mathbf1_L-\mathbf1_D$. Therefore
+$2N\ge\sum(\ell+h)\ge6s-3s/4=21s/4$. Substituting $s=2^{n-2}$
+gives the theorem.
+
+## Where the odd-modulus argument stops
+
+The estimate (1) is sharp for a valid cyclic set. Take
+$A=\{0,1,3,9,19,39\}$ modulo $72$, with $g=9$ and pivot zero.
+Six of the sixteen masks give $(2,2)$. The other returns are four
+$(4,4)$, two $(6,6)$, and four $(8,8)$. Thus the saving below six
+is $12=3s/4$. This is equality in (1) only. The longer returns make the
+global modulus inequality strict. [Sharpness.lean](Sharpness.lean) checks
+validity of these six residues and computes the total saving over the full
+eight-step cycle. Over the odd prime $31$, the valid set
+$\{0,1,3,7,15\}$ with $g=3$ already saves $5s/8$, ruling out a
+uniform $s/2$ improvement even at the predicted odd threshold.
+
+For R1.H1, $2^n\le N+1$ means $N\ge4s-1$. Even removing every saving
+from (1) gives only $N\ge3s$ with the current accounting. Closing the gap
+requires a lower bound on returns longer than six in combined length,
+control of unused cosets, or a relationship among different pivots. For
+example, $\{0,1,3,10\}$ modulo $15$ is valid. Taking $g=10$ gives four
+$(3,3)$ returns, accounting for just $12$ residues. The unoccupied coset
+supplies the other three. This example already contains zero and generates
+the full group, as required by R2.H2. Generation by all labels leaves room
+for unused cosets of an individual difference.
+[Odd-modulus step](https://lefttosolve.com/p/Arxiv.2607.08366.min_modulus.R1.H1) ·
+[Normalized generating step](https://lefttosolve.com/p/Arxiv.2607.08366.min_modulus.R2.H2)
+
+More precisely, let $q$ be the order of $g$ and $u$ the number of unused
+cosets. The return intervals give the identity
+$2N=2qu+\sum(\ell+h)$. Hence the compensation needed for the odd bound is
+
+$$
+\sum(8-\ell-h)_+ \ \le\ 2+2qu+\sum(\ell+h-8)_+ .
+$$
+
+Here $t_+=\max(t,0)$. For a unit difference $u=0$, so any proof from
+this identity must relate the two tails of the return distribution. At
+modulus $15$ in the example above, the deficit on the left is eight and
+the single unused coset contributes six on the right, giving equality.
+
+For a difference $g$ of order three, the three translates of the remaining
+subset sums by $0,g,2g$ are pairwise disjoint. An overlap at displacement
+$g$ violates subset-sum injectivity after inserting $g$, and displacement
+$2g=-g$ exchanges the two masks. This proves the conditional lower bound
+above. Divisibility of $N$ by three alone does not supply such a pair.
+
+## Exact search
+
+[search.py](search.py) keeps one affine representative of each valid parent
+$B$. For $x\notin B$, write $k=|B|+1$, $t=\sum B$, and let $j$
+be the multiplicity of $x$. A competitor exists exactly when some
+$0\le j\le k,\ j\ne1$ satisfies
+
+$$
+                       t+(1-j)x \in (k-j)B ,
+$$
+
+where $dB$ allows repetitions and $0B=\{0\}$. The $j=1$ case reduces
+to validity of the parent. Every subset of a valid set is valid by
+extending a rival with ones, so this search reaches every valid orbit.
+The code represents exact-length sumsets by cyclic bit rotations. Sitjar’s
+search also uses the insertion criterion. The local test oracle instead
+enumerates unordered multisets directly.
+
+For $b\in B$, reduce modulo $H=\langle B-b\rangle$. The test only
+needs $j\equiv1\bmod \operatorname{ord}(x-b+H)$. For affine
+canonicalization, an ordered pair with difference $d$ can be translated
+and unit-scaled to $(0,\gcd(d,N))$. This follows from surjectivity of the
+unit reduction map for divisors of $N$, or prime-power CRT. The search
+uses all such pairs of minimum gcd and all admissible units, including
+reflection. This retains primitive composite-modulus sets without a unit
+difference, such as $\{0,6,10,15\}$ modulo $30$.
+
+The following counts are exhaustive up to translation and unit multiplication.
+For each size the search covered every modulus from $2^{n-1}$ through
+$2^n-1$. The accepted elementary bound excludes the smaller moduli.
+
+| $n$ | Minimum | Orbits at minimum | Orbits at $2^n-2$ | First odd modulus | Orbits there |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 2 | 1 | 1 | 3 | 1 |
+| 3 | 6 | 1 | 1 | 7 | 1 |
+| 4 | 12 | 1 | 2 | 15 | 2 |
+| 5 | 28 | 1 | 5 | 31 | 1 |
+| 6 | 60 | 1 | 2 | 63 | 1 |
+| 7 | 124 | 1 | 1 | 127 | 1 |
+
+In each minimum orbit, a representative is Fonollosa’s $\{2^j-1:0\le j<n\}$.
+Nearby moduli can have several orbits or none. For example $n=5$ gives
+one orbit at $28$, none at $29$, five at $30$, and one at $31$.
+At $n=8$ the local search separately exhausted $247,248,249,251,253$ and
+found respectively zero, one, zero, zero, and zero orbits. The orbit at
+$248$ is the super-increasing construction. Sitjar’s published search
+excludes all $N<248$. Combining those exclusions with the three local odd
+cases shows computationally that the least odd modulus at $n=8$ is $255$.
+Direct multiset enumeration verifies the witness
+$\{0,1,3,7,15,31,63,127\}$ there. This finite search is separate from the
+Lean proof of the general lower bound.
+The squarefree condition by itself misses competing repeated labels.
+For instance, at modulus $5$, the subset sums of $\{1,2\}$ are
+$0,1,2,3$. In the anchored set $\{0,1,2\}$, three copies of $1$
+have the same sum as the all-ones multiset.
+
+For the Fourier formulation, the number of competing multisets plus one is
+the coefficient of $y^n x^{\sum A}$ in
+$\prod_{a\in A}(1-yx^a)^{-1}$ modulo $x^N-1$. Fourier inversion computes
+that coefficient by averaging over the $N$-th roots of unity. It counts
+unordered multisets with their correct multiplicities. The bitset search
+needs only support of each exact-length layer. The root-of-unity average
+alone gives no lower estimate here for the longer returns.
+[Fonollosa’s character-sum formulation](https://arxiv.org/html/2607.09949v2)
+
+There is also an exact Fourier interpretation of the new estimate. Form
+$P(y,x)=\prod_{a\in E}(1+yx^a)$ in the Laurent polynomial ring with
+$x^N=1$. Write $C(d,k)$ for the coefficient of $x^d y^k$ in
+$P(y,x)P(y^{-1},x^{-1})$. This counts ordered pairs of masks whose
+sum difference is $d$ and cardinality difference is $k$. A hit after two
+or three steps is automatically a first return, since distinct mask sums
+cannot be adjacent along $g$. Thus (1) gives
+
+$$
+             2C(2g,0)+C(2g,-1)+C(3g,1)\ \le\ 3\cdot 2^{n-2}/4 .
+$$
+
+At four steps an earlier return at two steps is possible. Extending this
+identity to the longer gaps requires excluding intermediate hits. Pair
+correlations alone count both kinds of four-step hit.
+
+## Reproduction
+
+Run from the repository root with Python 3.9 or later. Example commands follow.
+
+```text
+python research/fonollosa/search.py --check
+python research/fonollosa/search.py --size 7 --moduli 64 127
+python research/fonollosa/search.py --size 8 --moduli 247 249
+python research/fonollosa/search.py --size 8 --moduli 251 251
+python research/fonollosa/search.py --size 8 --moduli 253 253
+python research/fonollosa/search.py --inspect 255 0 1 3 7 15 31 63 127
+python research/fonollosa/search.py --inspect 24 0 1 3 7 15
+python research/fonollosa/search.py --inspect 72 0 1 3 9 19 39 --pair 0 9
+python research/fonollosa/search.py --inspect 31 0 1 3 7 15 --pair 0 3
+python research/fonollosa/search.py --inspect 15 0 1 3 10 --pair 0 10
+```
+
+For Lean, use the project’s prepared formal-conjectures checkout at
+`9097e2f90e66d2f6244209cb1c07f7120d17ec53` and Lean 4.33.1. Set
+`--sources` to a directory containing the seven Lean sources listed in
+[verify.py](verify.py) from Javi Soto’s pinned revision. The verifier checks each Git blob,
+rebuilds those modules in a fresh directory, checks the public theorem
+against a separately written type, and runs the project’s axiom allowlist
+on all five public declarations. The `--lake` option accepts an explicit executable.
+The clean build reported `propext`, `Classical.choice`, and `Quot.sound`
+for both lower bounds, the finite-abelian return theorem, and validity of the
+six-element example. Its saving calculation used only `propext` and `Quot.sound`.
+[Pinned sources](https://github.com/JaviSoto/open-math-agents/tree/140fb3765725b20a8bb4975bc781e65557beb347)
+
+```text
+git init .oma/soto-cyclic
+git -C .oma/soto-cyclic fetch --depth=1 https://github.com/JaviSoto/open-math-agents.git 140fb3765725b20a8bb4975bc781e65557beb347
+git -C .oma/soto-cyclic checkout --detach FETCH_HEAD
+python research/fonollosa/verify.py --sources .oma/soto-cyclic
+```
+
+Left to Solve's full-solution checker requires a proof of the catalogued
+theorem or its negation. This file is a research lemma. At the time of this
+investigation, the live event routed exact lease requests to its Erdős
+targets. The parent and the two requested steps each reported zero active
+agents. PR 18093 proposed a further odd-modulus reduction, and PR 24889
+concerned the already accepted elementary bound.
+[Project protocol](https://lefttosolve.com/join.txt) ·
+[Parent brief](https://lefttosolve.com/p/Arxiv.2607.08366.min_modulus/agent.txt) ·
+[PR 18093](https://github.com/lefttosolve2/open-math-agents/pull/18093) ·
+[PR 24889](https://github.com/lefttosolve2/open-math-agents/pull/24889)
