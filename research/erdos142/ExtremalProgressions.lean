@@ -293,4 +293,69 @@ theorem quartet_obstruction {M : ℕ} {A : Finset ℕ} (hm : 0<M)
     · rw [show x 0+3*d=3*M+x 3 by dsimp [d]; omega]
       exact (hx 3).2
 
+/-- Given any forbidden set of low coordinates, some translated block avoids
+them after paying at most one column extremal number per forbidden coordinate
+in the total count over all blocks. -/
+theorem avoiding_fibre {k q M : ℕ} {A : Finset ℕ} (hk : 1<k) (hq : 0<q) (hm : 0<M)
+    (inside : A ⊆ Icc 1 (q*M)) (free : (A : Set ℕ).IsAPOfLengthFree k) (T : Finset ℕ) :
+    ∃ B : Finset ℕ, B ⊆ Icc 1 M ∧ (B : Set ℕ).IsAPOfLengthFree k ∧ Disjoint B T ∧
+      A.card ≤ q*B.card+T.card*r k q := by
+  let kept := (range M).filter (fun x => x+1 ∉ T)
+  let lost := (range M).filter (fun x => x+1 ∈ T)
+  let f (x i : ℕ) : ℕ := if 1+x+i*M ∈ A then 1 else 0
+  let row (i : ℕ) := (kept.filter (fun x => 1+x+i*M ∈ A)).image Nat.succ
+  have row_sum (i : ℕ) : (row i).card = ∑ x ∈ kept, f x i := by
+    simp only [row,card_image_of_injective _ Nat.succ_injective,card_filter,f]
+  obtain ⟨i,_,best⟩ := (range q).exists_max_image (fun i => (row i).card)
+    ⟨0,mem_range.mpr hq⟩
+  have lo : (∑ x ∈ kept, hits A (1+x) M q) ≤ q*(row i).card := by
+    change (∑ x ∈ kept, ∑ j ∈ range q, f x j) ≤ _
+    rw [sum_comm]
+    simpa only [← row_sum,sum_const,card_range,nsmul_eq_mul,Nat.cast_id] using
+      sum_le_sum (s:=range q) (fun j hj => best j hj)
+  have lost_size : lost.card ≤ T.card := by
+    apply card_le_card_of_injOn (fun x => x+1)
+    · intro x hx; exact (mem_filter.mp hx).2
+    · exact fun _ _ _ _ e => Nat.add_right_cancel e
+  have hi : (∑ x ∈ lost, hits A (1+x) M q) ≤ T.card*r k q := by
+    calc
+      _ ≤ ∑ _x ∈ lost, r k q := sum_le_sum (fun x _ => hits_le hk hm free)
+      _ ≤ _ := by simpa using Nat.mul_le_mul_right (r k q) lost_size
+  have split : (∑ x ∈ lost, hits A (1+x) M q) + (∑ x ∈ kept, hits A (1+x) M q) = A.card := by
+    dsimp only [lost,kept]
+    rw [sum_filter_add_sum_filter_not,hits_partition,full_hits inside]
+  have mem {z : ℕ} (hz : z ∈ row i) : z ∈ Icc 1 M ∧ z ∉ T ∧ i*M+z ∈ A := by
+    obtain ⟨x,hx,rfl⟩ := mem_image.mp hz
+    obtain ⟨keep,hit⟩ := mem_filter.mp hx
+    obtain ⟨range_x,allowed⟩ := mem_filter.mp keep
+    have bd := mem_range.mp range_x
+    exact ⟨mem_Icc.mpr ⟨by omega,by omega⟩,allowed,
+      by simpa [Nat.add_comm,Nat.add_left_comm,Nat.add_assoc] using hit⟩
+  refine ⟨row i,fun _ h => (mem h).1,?_,disjoint_left.mpr (fun _ h => (mem h).2.1),by omega⟩
+  apply (apFree_iff hk).mpr
+  rintro ⟨x,d,hd,h⟩
+  apply (apFree_iff hk).mp free ⟨i*M+x,d,hd,?_⟩
+  intro j hj
+  change i*M+x+j*d ∈ A
+  simpa only [Nat.add_assoc] using (mem (h j hj)).2.2
+
+/-- At the bottom of a flat window, any prescribed template can be deleted
+at a cost proportional to its size times the extremal density at q. -/
+theorem flat_avoiding {k q M : ℕ} {ε : ℝ} (hk : 1<k) (hq : 0<q) (hm : 0<M)
+    (flat : loss k (q*M) ≤ loss k M+ε) (T : Finset ℕ) :
+    ∃ B : Finset ℕ, B ⊆ Icc 1 M ∧ (B : Set ℕ).IsAPOfLengthFree k ∧ Disjoint B T ∧
+      (1-ε)*r k M ≤ B.card + ((r k q:ℝ)/q)*T.card := by
+  obtain ⟨A,sub,free,card⟩ := exists_maximizer hk (q*M)
+  obtain ⟨B,hB,fB,disj,size⟩ := avoiding_fibre hk hq hm sub free T
+  refine ⟨B,hB,fB,disj,?_⟩
+  have mass := flat_mass hk hq hm flat
+  rw [card] at mass
+  have size' : (A.card:ℝ) ≤ q*(B.card:ℝ)+T.card*r k q := by exact_mod_cast size
+  have qp : (0:ℝ)<q := by exact_mod_cast hq
+  have total := mass.trans size'
+  apply le_of_mul_le_mul_left (a := (q:ℝ)) _ qp
+  calc
+    _ ≤ (q:ℝ)*B.card+T.card*r k q := by linarith only [total]
+    _ = _ := by field_simp
+
 end Erdos142.FlatScales
