@@ -2,6 +2,8 @@
 
 Independent research note by npnelson, 28 November 2026.
 
+A follow-up gives a real-plane power saving for four-point lines with three points on one bounded-degree curve. The fourth point is unrestricted. [Proof and verification scope](CubicTrisecants.md)
+
 Erdős asked whether $n$ real plane points with at most four on each line span $o(n^2)$ four-point lines. The pinned Lean target takes the supremum over finite sets of cardinality exactly $n$. Solymosi and Stojaković constructed examples with $n^{2-O(1/\sqrt{\log n})}$ four-point lines. Any fixed power saving is therefore impossible. [Erdős, p. 152](https://combinatorica.hu/~p_erdos/1986-09.pdf) · [Formal statement](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/101.lean) · [Solymosi–Stojaković](https://arxiv.org/abs/1107.0327)
 
 The project’s third reduction extracts a large subset generated in one step by a small set of anchors. Each nonanchor must lie on two distinct lines, each determined by two anchors. Its remaining hypothesis R3.H2 asks for uniform sparsity when the square of the anchor count is at most a fixed multiple of the total point count. The two constructions below have exactly this anchor property and quadratically many four-point lines. One has the topology of real pseudolines. The other has straight lines over a field. Erdős’s real case and the actual R3.H2 remain open. [R3 and its exact quantifiers](https://github.com/lefttosolve2/open-math-agents/blob/25c58d68b05199f2d92e6cb1d3f73bd05aaa60f4/reductions/Erdos101.erdos_101.R3.lean)
