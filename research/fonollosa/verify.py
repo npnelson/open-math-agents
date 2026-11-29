@@ -86,6 +86,11 @@ example {m : ℕ} (hm : 0 < m) (S : Finset (ZMod m))
                                         "triple_successor_no_two", "nonextending_successor_charge"]),
             "PathPacking.lean": (path_guard, ["PathPacking.modulus"]),
             "UniformIncidence.lean": ("", ["UniformIncidence.three_faces_table"]),
+            "ExchangeClosure.lean": ("", ["ExchangeClosure.mixed_table", "ExchangeClosure.one_table",
+                                         "ExchangeClosure.second_profiles", "ExchangeClosure.two_table",
+                                         "ExchangeClosure.fifty_offsets", "ExchangeClosure.forced_sum"]),
+            "ComplementaryLayers.lean": ("", ["ComplementaryLayers.through_forty",
+                                             "ComplementaryLayers.endpoints"]),
         }
         for name, (type_check, declarations) in audits.items():
             source = Path(__file__).with_name(name).read_text(encoding="utf8")

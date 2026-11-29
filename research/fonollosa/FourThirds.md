@@ -1,5 +1,7 @@
 # A uniform four-thirds lower bound for the cyclic minimum modulus
 
+The later exchange argument improves the unconditional coefficient to $43/32$ and proves the half-loss bound whenever $(A-A)\cap2(A-A)$ contains a nonzero element. The sharpness examples below still describe the maximum loss at a prescribed high-order step. [Exchange argument](ExchangeClosure.md)
+
 **Theorem.** If $A\subset\mathbb Z/N\mathbb Z$ is valid in Fonollosa’s sense, $N>0$, and $n=|A|\ge3$, then
 
 $$

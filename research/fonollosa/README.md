@@ -4,9 +4,18 @@ Research by **npnelson**, 28 November 2026, on Left to Solve target
 `Arxiv.2607.08366.min_modulus`.
 
 **Uniform bound.** For every valid cyclic $n$-set, $n\ge3$, some admissible
-pair loses at most $2/3$. Consequently $3N\ge4\cdot2^{n-1}$. The new
-argument chooses a step that survives repeated doubling and checks the
-incidences of three two-for-two exchanges. [Four-thirds proof](FourThirds.md)
+pair loses at most $5/8$. Consequently $32N\ge43\cdot2^{n-1}$. Whenever
+$(A-A)\cap2(A-A)$ contains a nonzero element, some pair loses at most $1/2$
+and $8N\ge11\cdot2^{n-1}$. The proof switches pairs twice and rules out a
+squarefree four-term sum equal to four copies of one label. Three disjoint
+pairs of differences $g,2g,4g$ give the stronger packing bound
+$16N\ge25\cdot2^{n-1}$. [Exchange proof and finite certificates](ExchangeClosure.md) · [Earlier four-thirds bound](FourThirds.md)
+
+**Through forty labels**, the $11/8$ modulus bound holds unconditionally.
+In a smallest counterexample, the difference sets meet only at zero and
+doubling is injective on the labels. Counting repeated-label sums in two
+complementary layers rules out every remaining size from nine through forty.
+[Complementary sumset proof](ComplementaryLayers.md)
 
 For sets containing an affine doubling path of $L\ge3$ distinct labels, the
 modulus is at least $(2^L-2^{\lfloor\log_2 L\rfloor})2^{n-L}$. A three-label
@@ -271,6 +280,8 @@ python research/fonollosa/search.py --inspect 24 0 1 3 7 15
 python research/fonollosa/search.py --inspect 72 0 1 3 9 19 39 --pair 0 9
 python research/fonollosa/search.py --inspect 31 0 1 3 7 15 --pair 0 3
 python research/fonollosa/search.py --inspect 15 0 1 3 10 --pair 0 10
+python -B research/fonollosa/exchange_closure.py
+python -B research/fonollosa/complementary_layers.py
 ```
 
 For Lean, use the project’s prepared formal-conjectures checkout at
@@ -280,8 +291,8 @@ For Lean, use the project’s prepared formal-conjectures checkout at
 Git blob and rebuilds the modules in a fresh directory. It checks the general
 cyclic bound, affine-path theorem and nonextending successor estimate against
 independently written types using the upstream validity predicate. It also
-prints the axioms of sixteen public declarations, including the finite
-incidence bound used for the four-thirds coefficient, and rejects
+prints the axioms of twenty-four public declarations, including the
+exchange-closure incidence and translate-packing certificates, and rejects
 axioms outside `propext`, `Classical.choice`, and `Quot.sound`. The `--lake`
 option accepts an explicit executable. The five-label pair classification
 uses the written reduction and the exact Python check in [BetterPairs.md](BetterPairs.md).
