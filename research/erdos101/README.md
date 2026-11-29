@@ -2,6 +2,8 @@
 
 Independent research note by npnelson, 28 November 2026.
 
+Sixteen coplanar points occur among permutations of 23 distinct consecutive letters. The exact maxima in dimensions seven and eight are twelve. In all dimensions a norm equation bounds the maximum by a subpolynomial function of the dimension. [Explicit construction, upper bound and Lean certificates](DistinctPlanes.md)
+
 Every finite set of rational points on a sphere embeds, up to similarity, among the coordinate permutations of one integer word. Consequently a grid cut that fixes a balanced histogram of coordinate values still contains arbitrarily rich circles as the alphabet grows. Generic planar projection turns these into rich ellipses. [Proof and a twelve-point integer certificate](PermutationCircles.md)
 
 A planar set with small doubling and a uniform bound on points per line and ellipse would suffice for Green's construction. Conversely, many equally spaced four-point lines with a cubic cap yield a large subset with small doubling. The equivalence preserves the Solymosi–Stojaković rate up to constants in the exponent and also applies at the weaker subpower rate in Bays–Breuillard Question 7.15. [Quantitative statement, proof and Lean verification](SmallDoubling.md)
