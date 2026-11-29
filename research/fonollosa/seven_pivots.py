@@ -132,9 +132,11 @@ def impose_all(rows, state=(ZERO, 1, BASIS)):
 def echelon(rows):
     """Integer row reduction using unimodular operations, retaining divisibility."""
     matrix = list(rows)
+    if not matrix:
+        return []
     pivots = []
     rank = 0
-    for j in range(N):
+    for j in range(len(matrix[0])):
         nonzero = next((i for i in range(rank, len(matrix)) if matrix[i][j]), None)
         if nonzero is None:
             continue
@@ -157,7 +159,7 @@ def implied(pivots, row):
             return False
         if q:
             row = tuple(a-q*b for a,b in zip(row,base))
-    return row == ZERO
+    return not any(row)
 
 
 def local_check():

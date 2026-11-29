@@ -3,18 +3,26 @@
 Research by **npnelson**, 28 November 2026, on Left to Solve target
 `Arxiv.2607.08366.min_modulus`.
 
+**Uniform bound.** For every valid cyclic $n$-set, $n\ge3$, some admissible
+pair loses at most $2/3$. Consequently $3N\ge4\cdot2^{n-1}$. The new
+argument chooses a step that survives repeated doubling and checks the
+incidences of three two-for-two exchanges. [Four-thirds proof](FourThirds.md)
+
 For sets containing an affine doubling path of $L\ge3$ distinct labels, the
 modulus is at least $(2^L-2^{\lfloor\log_2 L\rfloor})2^{n-L}$. A three-label
 path gives a coefficient of $3/2$ relative to $2^{n-1}$, and a five-label
-path gives $7/4$. The proposed best-pair return bound holds through seven
+path gives $7/4$. The proposed best-pair return bound holds through eight
 labels over every cyclic modulus. At six labels exactly 173 affine classes
 force positive loss at every pair. All contain the three-label pattern and
 only five attain the threshold of one half. At seven labels exactly four
 classes attain one half, all binary paths, in subgroup orders 124, 126, 127
 and 128. A seven-label set without the three-label pattern has a pair of
-loss at most one quarter. In any dimension, a three-label path with an
+loss at most one quarter. At eight labels exactly six classes attain one
+half. Five are full binary paths, and the sixth is a member of Soto’s
+isolated-involution family, which attains one half at every even size
+$n\ge4$. In any dimension, a three-label path with an
 admissible successor pair must extend if the best loss exceeds $5/16$.
-[Three to five labels](BetterPairs.md) · [Six labels](SixLabels.md) · [Seven labels and path extension](SevenLabels.md)
+[Three to five labels](BetterPairs.md) · [Six labels](SixLabels.md) · [Seven labels and path extension](SevenLabels.md) · [Eight labels and one-label cycle extensions](EightLabels.md)
 
 **Theorem.** If $N>0$ and $A\subseteq\mathbb Z/N\mathbb Z$ is valid with
 $n=|A|\ge3$, then
@@ -272,7 +280,8 @@ For Lean, use the project’s prepared formal-conjectures checkout at
 Git blob and rebuilds the modules in a fresh directory. It checks the general
 cyclic bound, affine-path theorem and nonextending successor estimate against
 independently written types using the upstream validity predicate. It also
-prints the axioms of fifteen public declarations and rejects
+prints the axioms of sixteen public declarations, including the finite
+incidence bound used for the four-thirds coefficient, and rejects
 axioms outside `propext`, `Classical.choice`, and `Quot.sound`. The `--lake`
 option accepts an explicit executable. The five-label pair classification
 uses the written reduction and the exact Python check in [BetterPairs.md](BetterPairs.md).
