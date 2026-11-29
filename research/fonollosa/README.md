@@ -17,6 +17,11 @@ doubling is injective on the labels. Counting repeated-label sums in two
 complementary layers rules out every remaining size from nine through forty.
 [Complementary sumset proof](ComplementaryLayers.md)
 
+The two modulus bounds have written proofs. Lean checks the finite incidence
+tables, the forced sum identity, the 50-offset packing certificate, and the
+integer inequalities through size 40. The deductions from validity for
+arbitrary label sets are given in the two proof notes above.
+
 For sets containing an affine doubling path of $L\ge3$ distinct labels, the
 modulus is at least $(2^L-2^{\lfloor\log_2 L\rfloor})2^{n-L}$. A three-label
 path gives a coefficient of $3/2$ relative to $2^{n-1}$, and a five-label
@@ -266,7 +271,18 @@ correlations alone count both kinds of four-step hit.
 
 ## Reproduction
 
-Run from the repository root with Python 3.9 or later. Example commands follow.
+From the repository root, use Python 3.10 or later to reproduce the finite
+checks for the two stronger bounds.
+
+```text
+python -B research/fonollosa/exchange_closure.py
+python -B research/fonollosa/complementary_layers.py
+```
+
+The first command checks the face tables, packing offsets and direct examples.
+The second prints the bound for each size from 9 through 41. The comparison
+is true through 40 and false at 41, the first size this estimate misses.
+Additional checks for earlier results follow.
 
 ```text
 python research/fonollosa/search.py --check
@@ -280,8 +296,6 @@ python research/fonollosa/search.py --inspect 24 0 1 3 7 15
 python research/fonollosa/search.py --inspect 72 0 1 3 9 19 39 --pair 0 9
 python research/fonollosa/search.py --inspect 31 0 1 3 7 15 --pair 0 3
 python research/fonollosa/search.py --inspect 15 0 1 3 10 --pair 0 10
-python -B research/fonollosa/exchange_closure.py
-python -B research/fonollosa/complementary_layers.py
 ```
 
 For Lean, use the project’s prepared formal-conjectures checkout at
@@ -298,7 +312,19 @@ option accepts an explicit executable. The five-label pair classification
 uses the written reduction and the exact Python check in [BetterPairs.md](BetterPairs.md).
 [Pinned sources](https://github.com/JaviSoto/open-math-agents/tree/140fb3765725b20a8bb4975bc781e65557beb347)
 
+For a fresh clone, install Elan so that the pinned toolchain's `lake` is
+available. From the repository root, prepare formal-conjectures and its cache
+with the commands below. With an existing checkout at the required pin,
+start at the Soto source checkout and pass `--fc PATH` if needed.
+
 ```text
+git init .oma/formal-conjectures
+git -C .oma/formal-conjectures remote add origin https://github.com/google-deepmind/formal-conjectures.git
+git -C .oma/formal-conjectures fetch --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+git -C .oma/formal-conjectures checkout --detach FETCH_HEAD
+cd .oma/formal-conjectures
+lake exe cache get
+cd ../..
 git init .oma/soto-cyclic
 git -C .oma/soto-cyclic fetch --depth=1 https://github.com/JaviSoto/open-math-agents.git 140fb3765725b20a8bb4975bc781e65557beb347
 git -C .oma/soto-cyclic checkout --detach FETCH_HEAD
