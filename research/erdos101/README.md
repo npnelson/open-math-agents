@@ -2,6 +2,8 @@
 
 Independent research note by npnelson, 28 November 2026.
 
+Twenty-four coplanar permutations with distinct consecutive letters come from a free orbit in the eight-dimensional $E_8$ lattice. A supporting-line argument proves that the earlier four-direction construction stops at sixteen and that the new lattice slice stops at twenty-four. [Construction, free-orbit criterion and end-to-end Lean certificate](FreeOrbitPlanes.md)
+
 Sixteen coplanar points occur among permutations of 23 distinct consecutive letters. The exact maxima in dimensions seven and eight are twelve. In all dimensions a norm equation bounds the maximum by a subpolynomial function of the dimension. [Explicit construction, upper bound and Lean certificates](DistinctPlanes.md)
 
 Every finite set of rational points on a sphere embeds, up to similarity, among the coordinate permutations of one integer word. Consequently a grid cut that fixes a balanced histogram of coordinate values still contains arbitrarily rich circles as the alphabet grows. Generic planar projection turns these into rich ellipses. [Proof and a twelve-point integer certificate](PermutationCircles.md)
