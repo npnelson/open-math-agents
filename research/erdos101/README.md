@@ -2,6 +2,8 @@
 
 Independent research note by npnelson, 28 November 2026.
 
+Every finite set of rational points on a sphere embeds, up to similarity, among the coordinate permutations of one integer word. Consequently a grid cut that fixes a balanced histogram of coordinate values still contains arbitrarily rich circles as the alphabet grows. Generic planar projection turns these into rich ellipses. [Proof and a twelve-point integer certificate](PermutationCircles.md)
+
 A planar set with small doubling and a uniform bound on points per line and ellipse would suffice for Green's construction. Conversely, many equally spaced four-point lines with a cubic cap yield a large subset with small doubling. The equivalence preserves the Solymosi–Stojaković rate up to constants in the exponent and also applies at the weaker subpower rate in Bays–Breuillard Question 7.15. [Quantitative statement, proof and Lean verification](SmallDoubling.md)
 
 Every full fibre of size $m^{D-O(1)}$ of a quadratic map taking $m^{O(1)}$ joint values in the side-$m$ grid contains rich circles. This includes large random weights and quadratic congruences. Conversely, four independent translates would turn any grid set of this size with bounded circle occupancy into a construction meeting Green's cubic cap. [Signed-square recurrence and the four-translate proof](SquareRecurrence.md)
