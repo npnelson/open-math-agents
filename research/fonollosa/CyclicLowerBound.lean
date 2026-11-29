@@ -208,6 +208,91 @@ private lemma short_count (g : α → G) (valid : OMA.WeightedModulus.Valid 1 (f
   have := card_le_card subHeavy
   omega
 
+/-- If a step-three hit has reverse length two, the target has one more
+label than its source. Without a single label at distance three, these
+hits occupy at most three eighths of the exterior cube. -/
+theorem three_add_one_bound (g : α → G) (valid : OMA.WeightedModulus.Valid 1 (fun _ => 1) g)
+    (step : G) (S : Finset α) (absent : ∀ x ∈ S, g x ≠ 3 • step)
+    (boxes : Finset (Finset α))
+    (hits : ∀ B ∈ boxes, B ⊆ S ∧ ∃ T ⊆ S, T.card = B.card + 1 ∧
+      (∑ x ∈ T, g x) = (∑ x ∈ B, g x) + 3 • step) :
+    8 * boxes.card ≤ 3 * 2^S.card := by
+  classical
+  let ok (p : Finset α × Finset α) := p.1 ⊆ S ∧ p.2 ⊆ S ∧ Disjoint p.1 p.2 ∧
+    p.2.card = p.1.card + 1 ∧ value g p.2 = value g p.1 + 3 • step
+  let K := univ.filter ok
+  have info (p) : p ∈ K ↔ ok p := by simp [K]
+  have inside (p) (hp : p ∈ K) := And.intro ((info p).mp hp).1 ((info p).mp hp).2.1
+  have apart (p) (hp : p ∈ K) := ((info p).mp hp).2.2.1
+  have crosses (p) (hp : p ∈ K) (q) (hq : q ∈ K) (ne : p ≠ q) :
+      (p.1 ∩ q.2).Nonempty := by
+    obtain ⟨_,_,dp,cp,mp⟩ := (info p).mp hp
+    obtain ⟨_,_,dq,cq,mq⟩ := (info q).mp hq
+    exact crossing g valid p.1 p.2 q.1 q.2 dp dq (by omega) (by rw [mp,mq]; abel) ne
+  have both (p) (hp : p ∈ K) : p.1.Nonempty ∧ p.2.Nonempty := by
+    obtain ⟨_,vs,_,sz,eq⟩ := (info p).mp hp
+    refine ⟨?_,card_pos.mp (by omega)⟩
+    by_contra empty
+    have emp := not_nonempty_iff_eq_empty.mp empty
+    obtain ⟨x,hx⟩ := card_eq_one.mp (show p.2.card=1 by simp [emp] at sz; exact sz)
+    have xin := vs (hx ▸ mem_singleton_self x)
+    exact absent x xin (by simpa [value,emp,hx] using eq)
+  have covered := face_count S K Prod.fst Prod.snd boxes inside apart (by
+    intro B hb
+    obtain ⟨bs,T,ts,sz,eq⟩ := hits B hb
+    let p : Finset α × Finset α := (B \ T,T \ B)
+    have cs := card_sdiff_add_card_inter B T
+    have ct := card_sdiff_add_card_inter T B
+    rw [inter_comm T B] at ct
+    refine ⟨p,(info p).mpr ⟨sdiff_subset.trans bs,sdiff_subset.trans ts,
+      disjoint_sdiff_self_left.mono_right sdiff_subset, by dsimp [p]; omega, ?_⟩,
+      sdiff_subset,?_⟩
+    · apply add_right_cancel (b:=value g (B ∩ T))
+      change value g (T \ B) + _ = (value g (B \ T) + 3 • step) + _
+      rw [inter_comm B T, OMA.CyclicSurplus.reduced_sum g T B, inter_comm T B]
+      calc
+        _ = (value g (B \ T) + value g (B ∩ T)) + 3 • step := by
+          rw [OMA.CyclicSurplus.reduced_sum]; exact eq
+        _ = _ := by abel
+    · intro x hx
+      exact mem_sdiff.mpr ⟨bs hx, fun h => (mem_sdiff.mp h).2 hx⟩)
+  have bound := OMA.CyclicPairs.joint S K Prod.fst Prod.snd inside apart crosses both (by
+    intro p hp q hq a b u v
+    have sz := ((info p).mp hp).2.2.2.1
+    simp [u,v] at sz)
+  change (∑ p ∈ K, OMA.CyclicSurplus.density p.1 p.2) ≤ 3/8 at bound
+  have scaled := mul_le_mul_of_nonneg_left bound (by positivity : (0:ℝ) ≤ 2^S.card)
+  exact_mod_cast (show (8:ℝ)*boxes.card ≤ 3*2^S.card by linarith)
+
+/-- Source masks admitting a hit at forward length l and reverse length h.
+For a valid anchored set a hit at length 2 or 3 is automatically first. -/
+noncomputable def returnMasks (g : α → G) (S : Finset α) (step : G) (l h : ℕ) :
+    Finset (Finset α) := by
+  classical
+  exact S.powerset.filter fun B => ∃ T ∈ S.powerset, T.card + h = B.card + l ∧
+    (∑ x ∈ T, g x) = (∑ x ∈ B, g x) + l • step
+
+/-- Integer numerator of the short-return loss on the exterior cube. -/
+noncomputable def shortReturnCharge (g : α → G) (S : Finset α) (step : G) : ℕ :=
+  2*(returnMasks g S step 2 2).card + (returnMasks g S step 2 3).card +
+    (returnMasks g S step 3 2).card
+
+theorem charge_of_no_two (g : α → G) (valid : OMA.WeightedModulus.Valid 1 (fun _ => 1) g)
+    (step : G) (S : Finset α) (absent : ∀ x ∈ S, g x ≠ 3 • step)
+    (noTwo : ∀ B ⊆ S, ∀ T ⊆ S, (∑ x ∈ B, g x) + 2 • step ≠ ∑ x ∈ T, g x) :
+    8 * shortReturnCharge g S step ≤ 3 * 2^S.card := by
+  classical
+  have empty (h : ℕ) : returnMasks g S step 2 h = ∅ := by
+    apply eq_empty_iff_forall_notMem.mpr
+    intro B hb
+    obtain ⟨bs,T,ts,_,hit⟩ := mem_filter.mp hb
+    exact noTwo B (mem_powerset.mp bs) T (mem_powerset.mp ts) hit.symm
+  simp only [shortReturnCharge,empty,card_empty,mul_zero,zero_add]
+  apply three_add_one_bound g valid step S absent
+  intro B hb
+  obtain ⟨bs,T,ts,sz,hit⟩ := mem_filter.mp hb
+  exact ⟨mem_powerset.mp bs,T,mem_powerset.mp ts,by omega,hit⟩
+
 /-- A single difference with nonzero quadruple suffices, even in a
 noncyclic finite abelian group. The index type contains the nonpivot labels. -/
 theorem return_bound_of_four_nsmul_ne_zero [Fintype G] [DecidableEq G] (g : α → G)

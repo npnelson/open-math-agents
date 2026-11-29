@@ -46,10 +46,10 @@ def dot(left, right):
             + left[3]*right[3] + left[4]*right[4] + left[5]*right[5])
 
 
-def solve_row(offset, modulus, basis, row):
+def solve_row(offset, modulus, basis, row, dot_product=dot):
     """Intersect an affine torus with one equation of nonzero free slope."""
     columns = list(basis)
-    slopes = [dot(row, col) for col in columns]
+    slopes = [dot_product(row, col) for col in columns]
     pivot = min((i for i, c in enumerate(slopes) if c), key=lambda i: abs(slopes[i]))
     columns[0], columns[pivot] = columns[pivot], columns[0]
     slopes[0], slopes[pivot] = slopes[pivot], slopes[0]
@@ -62,7 +62,7 @@ def solve_row(offset, modulus, basis, row):
         slopes[0] = -slopes[0]
         columns[0] = tuple(-x for x in columns[0])
     d = slopes[0]
-    rhs = -dot(row, offset)
+    rhs = -dot_product(row, offset)
     denominator = modulus*d
     for k in range(d):
         numerator = rhs + k*modulus

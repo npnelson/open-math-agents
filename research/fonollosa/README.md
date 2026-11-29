@@ -6,11 +6,15 @@ Research by **npnelson**, 28 November 2026, on Left to Solve target
 For sets containing an affine doubling path of $L\ge3$ distinct labels, the
 modulus is at least $(2^L-2^{\lfloor\log_2 L\rfloor})2^{n-L}$. A three-label
 path gives a coefficient of $3/2$ relative to $2^{n-1}$, and a five-label
-path gives $7/4$. The proposed best-pair return bound holds through six
+path gives $7/4$. The proposed best-pair return bound holds through seven
 labels over every cyclic modulus. At six labels exactly 173 affine classes
 force positive loss at every pair. All contain the three-label pattern and
-only five attain the threshold of one half.
-[Three to five labels](BetterPairs.md) · [Six labels](SixLabels.md)
+only five attain the threshold of one half. At seven labels exactly four
+classes attain one half, all binary paths, in subgroup orders 124, 126, 127
+and 128. A seven-label set without the three-label pattern has a pair of
+loss at most one quarter. In any dimension, a three-label path with an
+admissible successor pair must extend if the best loss exceeds $5/16$.
+[Three to five labels](BetterPairs.md) · [Six labels](SixLabels.md) · [Seven labels and path extension](SevenLabels.md)
 
 **Theorem.** If $N>0$ and $A\subseteq\mathbb Z/N\mathbb Z$ is valid with
 $n=|A|\ge3$, then
@@ -266,9 +270,9 @@ For Lean, use the project’s prepared formal-conjectures checkout at
 `--sources` to a directory containing the nine Lean sources listed in
 [verify.py](verify.py) from Javi Soto’s pinned revision. The verifier checks each
 Git blob and rebuilds the modules in a fresh directory. It checks the general
-cyclic bound and the affine-path theorem against independently written types
-using the upstream validity predicate. It also prints the axioms of ten public
-declarations, including the three-label return and packing lemmas, and rejects
+cyclic bound, affine-path theorem and nonextending successor estimate against
+independently written types using the upstream validity predicate. It also
+prints the axioms of fifteen public declarations and rejects
 axioms outside `propext`, `Classical.choice`, and `Quot.sound`. The `--lake`
 option accepts an explicit executable. The five-label pair classification
 uses the written reduction and the exact Python check in [BetterPairs.md](BetterPairs.md).

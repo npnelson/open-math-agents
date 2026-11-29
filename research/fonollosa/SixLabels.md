@@ -178,8 +178,9 @@ four-torsion rows occur, and each short row has squared norm at most 18.
 Thus the generated subgroup order is at most
 $\lfloor24^3/\sqrt7\rfloor=5224$, or
 $\lfloor18^3/\sqrt7\rfloor=2204$ if odd. These bounds apply in particular
-to any counterexample to the half-loss rule on seven labels. The seven-label
-classification remains open here.
+to any counterexample to the half-loss rule on seven labels. The subsequent
+seven-label calculation proves the rule and classifies its equality cases.
+[Seven-label proof](SevenLabels.md)
 
 At eight labels the six exterior coordinates permit one additional flat
 return type. A heavy swap can use all six coordinates, exchanging a

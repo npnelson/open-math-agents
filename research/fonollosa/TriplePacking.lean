@@ -1,4 +1,4 @@
-import CyclicSurplus
+import CyclicLowerBound
 import FormalConjectures.Arxiv.«2607.08366».MinModulus
 
 /-! Six translates forced by the three labels a, a+d, a+3d.
@@ -173,5 +173,68 @@ theorem triple_modulus {N : ℕ} (hN : 0 < N) (A : Finset (ZMod N))
     omega
   simpa only [Fintype.card_prod,Fintype.card_fin,Fintype.card_coe,Q,card_powerset,cardE,
     ZMod.card] using bound
+
+/-- With the middle label as pivot, no exterior mask of the successor pair
+can return after two steps, even when a mask contains the predecessor. -/
+theorem successor_no_two (f : ι → G) (hv : OMA.WeightedModulus.Valid 1 (fun _ => 1) f)
+    {i j : ι} (ne : i ≠ j) {d : G} (hi : f i = -d) (hj : f j = 2 • d)
+    (B T : Finset ι) (bj : j ∉ B) (tj : j ∉ T) :
+    subsetValue f B + 2 • f j ≠ subsetValue f T := by
+  classical
+  intro hit
+  have split (S : Finset ι) : subsetValue f S =
+      subsetValue f (S.erase i) + (if i ∈ S then -d else 0) := by
+    by_cases mem : i ∈ S
+    · rw [if_pos mem, ← hi]
+      exact (sum_erase_add S f mem).symm
+    · simp [mem]
+  let k : ℕ := (if i ∈ B then 3 else 4) + (if i ∈ T then 1 else 0)
+  have bounds : 0 < k ∧ k ≤ 5 := by
+    by_cases b : i ∈ B <;> by_cases t : i ∈ T <;> simp [k,b,t]
+  apply triple_separation f hv ne hi hj (B.erase i) (T.erase i) (notMem_erase i B)
+    (fun mem => bj (mem_of_mem_erase mem)) (notMem_erase i T)
+    (fun mem => tj (mem_of_mem_erase mem)) bounds.1 bounds.2
+  calc
+    _ = (subsetValue f B + 2 • f j) - (if i ∈ T then -d else 0) := by
+      rw [split B, hj]
+      by_cases b : i ∈ B <;> by_cases t : i ∈ T <;> simp [k,b,t] <;> abel
+    _ = _ := by rw [hit, split T]; abel
+
+/-- The no-two-step obstruction for the original cyclic validity predicate.
+The masks are indexed by labels other than the middle pivot b. -/
+theorem triple_successor_no_two {N : ℕ} (hN : 0 < N) (A : Finset (ZMod N))
+    (hv : Arxiv.«2607.08366».IsValidMod A) {a b c : ZMod N}
+    (ha : a ∈ A) (hb : b ∈ A) (hc : c ∈ A) (ab : a ≠ b) (cb : c ≠ b) (ac : a ≠ c)
+    (rel : c-b = 2 • (b-a)) (B T : Finset (A.erase b))
+    (bj : ∀ x ∈ B, x.val ≠ c) (tj : ∀ x ∈ T, x.val ≠ c) :
+    (∑ x ∈ B, (x.val-b)) + 2 • (c-b) ≠ ∑ x ∈ T, (x.val-b) := by
+  classical
+  have : NeZero N := ⟨hN.ne'⟩
+  let i : A.erase b := ⟨a,mem_erase.mpr ⟨ab,ha⟩⟩
+  let j : A.erase b := ⟨c,mem_erase.mpr ⟨cb,hc⟩⟩
+  have ne : i ≠ j := fun same => ac (congrArg Subtype.val same)
+  exact successor_no_two (fun x : A.erase b => x.val-b)
+    (OMA.CyclicSurplus.normalize_residues A b hb hv) ne (d:=b-a) (by dsimp [i]; abel)
+    rel B T (fun h => bj j h rfl) (fun h => tj j h rfl)
+
+/-- A nonextending marked path has at most three eighths short-return loss
+at its successor pair. S can be the full exterior or any subcube. -/
+theorem nonextending_successor_charge {N : ℕ} (hN : 0 < N) (A : Finset (ZMod N))
+    (hv : Arxiv.«2607.08366».IsValidMod A) {a b c : ZMod N}
+    (ha : a ∈ A) (hb : b ∈ A) (hc : c ∈ A) (ab : a ≠ b) (cb : c ≠ b) (ac : a ≠ c)
+    (rel : c-b = 2 • (b-a)) (missing : b + 3 • (c-b) ∉ A)
+    (S : Finset (A.erase b)) (outside : ∀ x ∈ S, x.val ≠ c) :
+    8 * shortReturnCharge (fun x : A.erase b => x.val-b) S (c-b) ≤ 3 * 2^S.card := by
+  classical
+  have : NeZero N := ⟨hN.ne'⟩
+  apply charge_of_no_two _ (OMA.CyclicSurplus.normalize_residues A b hb hv) (c-b) S
+  · intro x _ hit
+    apply missing
+    have eq : b + 3 • (c-b) = x.val := by rw [←hit]; abel
+    rw [eq]
+    exact mem_of_mem_erase x.property
+  · intro B bs T ts
+    exact triple_successor_no_two hN A hv ha hb hc ab cb ac rel B T
+      (fun x hx => outside x (bs hx)) (fun x hx => outside x (ts hx))
 
 end FonollosaResearch

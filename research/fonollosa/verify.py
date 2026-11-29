@@ -66,12 +66,24 @@ example {m k : ℕ} (mpos : m > 0) (hk : k ≥ 3) (S : Finset (ZMod m))
     _root_.Arxiv.«2607.08366».minModulus k * 2^(S.card-k) ≤ m :=
   _root_.FonollosaResearch.PathPacking.modulus mpos hk S ok t g hi hs
 """
+        successor_guard = """
+example {m : ℕ} (hm : 0 < m) (S : Finset (ZMod m))
+    (valid : _root_.Arxiv.«2607.08366».IsValidMod S) {p q r : ZMod m}
+    (hp : p ∈ S) (hq : q ∈ S) (hr : r ∈ S) (pq : p ≠ q) (rq : r ≠ q) (pr : p ≠ r)
+    (path : r-q = 2 • (q-p)) (stop : q + 3 • (r-q) ∉ S)
+    (E : Finset (S.erase q)) (ext : ∀ x ∈ E, x.val ≠ r) :
+    8 * _root_.FonollosaResearch.shortReturnCharge (fun x : S.erase q => x.val-q) E (r-q)
+      ≤ 3 * 2^E.card :=
+  _root_.FonollosaResearch.nonextending_successor_charge hm S valid hp hq hr pq rq pr path stop E ext
+"""
         audits = {
             "CyclicLowerBound.lean": (guard, ["return_bound_of_four_nsmul_ne_zero",
-                                              "packing_of_order_three", "modulus_twenty_one_sixteen"]),
+                                              "packing_of_order_three", "modulus_twenty_one_sixteen",
+                                              "three_add_one_bound", "charge_of_no_two"]),
             "Sharpness.lean": ("", ["sharp_example_valid", "sharp_example_saving"]),
-            "TriplePacking.lean": ("", ["triple_short_hit", "triple_first_hit",
-                                        "triple_separation", "triple_modulus"]),
+            "TriplePacking.lean": (successor_guard, ["triple_short_hit", "triple_first_hit",
+                                        "triple_separation", "triple_modulus", "successor_no_two",
+                                        "triple_successor_no_two", "nonextending_successor_charge"]),
             "PathPacking.lean": (path_guard, ["PathPacking.modulus"]),
         }
         for name, (type_check, declarations) in audits.items():
@@ -80,7 +92,8 @@ example {m k : ℕ} (mpos : m > 0) (hk : k ≥ 3) (S : Finset (ZMod m))
             target = root / name
             target.write_text(source + type_check + "".join(f"\n#print axioms {t}" for t in theorems)
                               + "\n", encoding="utf8")
-            result = subprocess.run([*lean, target], cwd=fc, env=env, encoding="utf8",
+            output = ["-o", root / "CyclicLowerBound.olean"] if name == "CyclicLowerBound.lean" else []
+            result = subprocess.run([*lean, *output, target], cwd=fc, env=env, encoding="utf8",
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             print(result.stdout, flush=True)
             result.check_returncode()
