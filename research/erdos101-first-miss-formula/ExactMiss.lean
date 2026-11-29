@@ -276,4 +276,48 @@ theorem first_miss_all_primes {p : ℕ} (hp : p.Prime) :
       decide
     · simpa only [show L 2=2 by decide] using win
 
+/-- The band following a first miss stays below the prime cutoff for p at least five. -/
+theorem post_miss_setup {p : ℕ} (hp : p.Prime) (big : 5≤p) :
+    ∃ b, firstMiss p=b+1 ∧ 0<b ∧ b+2<p ∧ L b≤p*b ∧ Locked p b ∧
+      (∀ h, Wins p (p*(b+2)) h ↔ h=L b) := by
+  obtain ⟨b,miss,pos,short,_,_,prior,win⟩ := exact_first_miss hp big
+  have size := prefix_size hp big b pos (by omega) (by omega)
+  have longer : b+2<p := by
+    by_contra! bad
+    have eq : p=b+2 := by omega
+    by_cases small : b≤3
+    · have B : b=3 := by omega
+      have lt := prior 2 (by decide) (by omega) (Nat.prime_three.isPrimePow)
+      rw [show switch 2=8 by decide] at lt
+      omega
+    obtain ⟨c,rfl⟩ : ∃ c,b=c+1 := ⟨b-1,by omega⟩
+    have div : c*(c+1) ∣ L (c+1) := by
+      apply Nat.Coprime.mul_dvd_of_dvd_of_dvd (by simp : c.Coprime (c+1))
+      · exact member_dvd (by simp; omega)
+      · exact member_dvd (by simp)
+    have lb := Nat.le_of_dvd (Nat.lcmUpto_pos _) div
+    have siz := size.1
+    have four : 4≤c ∨ c=3 := by omega
+    rcases four with ge|rfl
+    · have M := Nat.mul_le_mul_right (c+1) ge
+      change (c+1).lcmUpto < 2*p at siz
+      nlinarith only [M,lb,siz,eq,ge]
+    · norm_num at eq
+      have := hp.ne_one
+      exact (by decide : ¬Nat.Prime 6) (eq ▸ hp)
+  exact ⟨b,miss,pos,longer,size.2,(firstMiss_spec hp).2.2 b pos (by omega),win⟩
+
+/-- The small primes keep their incumbent over every integral offset in the following band. -/
+theorem small_post_miss (s : ℕ) :
+    (s≤2 → ∀ h, Wins 2 (6+s) h ↔ h=1) ∧ (s≤3 → ∀ h, Wins 3 (12+s) h ↔ h=2) := by
+  constructor
+  · intro hs
+    interval_cases s
+    · exact small_first_misses.1.2
+    all_goals exact tiny_winner (B:=32) (by decide) (by decide) (by decide) (by decide)
+  · intro hs
+    interval_cases s
+    · exact small_first_misses.2.2
+    all_goals exact tiny_winner (B:=75) (by decide) (by decide) (by decide) (by decide)
+
 end PrimeEnvelope

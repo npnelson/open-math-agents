@@ -22,13 +22,18 @@ def main():
     parser.add_argument("--lake", default="lake")
     parser.add_argument("--first-miss-formula", action="store_true",
                         help="Also build and audit the exact first-failure formula.")
+    parser.add_argument("--one-omission", action="store_true",
+                        help="Include the following band and its candidate selection theorem.")
     parser.add_argument("--fc", type=Path, default=HERE.parents[1] / ".oma/formal-conjectures")
     args = parser.parse_args()
     architect = ["Architect." + s for s in
                  ["Basic", "Command", "CollectUsed", "Content", "Attribute", "Tactic", "Output", "Load"]]
     research = [(HERE, MODULES)]
-    if args.first_miss_formula:
+    if args.first_miss_formula or args.one_omission:
         research.append((HERE.parent / "erdos101-first-miss-formula", ["Propagation", "ExactMiss"]))
+    if args.one_omission:
+        research.append((HERE.parent / "erdos101-one-omission",
+                         ["OneOmission", "Deletion", "Neighbors", "Exchanges", "FourCandidates", "Selection"]))
     groups = [(args.architect, [*architect, "Architect"]),
               (args.pnt, ["PrimeNumberTheoremAnd." + s for s in PREVIOUS["PNT_MODULES"]]),
               (HERE.parent / "erdos101-arithmetic-parabolas", ["ParabolaLines"]),

@@ -3,13 +3,13 @@ import FirstFailure
 namespace PrimeEnvelope
 open Finset
 
-private theorem cop_of_div {p b h : ℕ} (hp : p.Prime) (short : b<p) (dv : h∣L b) :
+theorem cop_of_div {p b h : ℕ} (hp : p.Prime) (short : b<p) (dv : h∣L b) :
     p.Coprime h := hp.coprime_iff_not_dvd.mpr fun divides => by
   have mem := Nat.Prime.mem_primeFactors hp (divides.trans dv) (Nat.lcmUpto_ne_zero b)
   rw [Nat.primeFactors_lcmUpto] at mem
   exact short.not_ge (Nat.mem_primesLE.mp mem).1
 
-private theorem exact_at {p b h n : ℕ} (hp : p.Prime) (hh : 0<h) (cop : p.Coprime h)
+theorem exact_at {p b h n : ℕ} (hp : p.Prime) (hh : 0<h) (cop : p.Coprime h)
     (size : n≤p*(b+1)) : T p h n = window p h n b := by
   rw [prime_coprime_exact hp hh cop]
   have cut : h.divisors.filter (·≤b) = (Icc 1 b).filter (·∣h) := by
@@ -25,7 +25,7 @@ private theorem exact_at {p b h n : ℕ} (hp : p.Prime) (hh : 0<h) (cop : p.Copr
   · exact Nat.sub_eq_zero_of_le ((size.trans (Nat.mul_le_mul_left p (show b+1≤d by omega))).trans
       (Nat.le_add_right _ _))
 
-private theorem fits {p b h d : ℕ} (bound : h≤p*b) (hd : d∈Icc 1 b) :
+theorem fits {p b h d : ℕ} (bound : h≤p*b) (hd : d∈Icc 1 b) :
     p*d+h/d ≤ p*(b+1) := by
   obtain ⟨pos,le⟩ := mem_Icc.mp hd
   have room : b ≤ d*(b+1-d) := by
