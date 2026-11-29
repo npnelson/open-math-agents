@@ -11,6 +11,15 @@ import RadixDisplacement
 import RadixUniform
 import RadixQuantile
 import RadixEndpointOrder
+import RadixDigitSum
+import RadixPrediction
+import RadixCausal
+import RadixCarryBias
+import RadixWaiting
+import RadixForcedRuns
+import RadixWindowSharpness
+import RadixWindowOverlap
+import RadixExcursionGap
 
 /-! Axiom audit for the crossing counts, rotation criterion and examples. -/
 
@@ -64,6 +73,7 @@ open Erdos142.RadixPaths
 #print axioms Capacity.compare
 #print axioms Capacity.full_log_rate
 #print axioms Displacement.moment
+#print axioms Displacement.cross_moment
 #print axioms Uniform.cantor_prefix
 #print axioms Uniform.pack
 #print axioms Uniform.block_cover
@@ -76,3 +86,20 @@ open Erdos142.RadixPaths
 #print axioms EndpointOrder.relabel_carry
 #print axioms EndpointOrder.uniform_count
 #print axioms EndpointOrder.sandwich
+#print axioms DigitSum.middle_marginal
+#print axioms DigitSum.endpoint_marginal
+#print axioms DigitSum.displacement
+#print axioms DigitSum.all_intervals
+#print axioms Prediction.full_marginals
+#print axioms Prediction.prediction_marginal
+#print axioms Causal.adjacent
+#print axioms CarryBias.bias
+#print axioms Waiting.obstruction
+#print axioms ForcedRuns.isolated_split
+#print axioms ForcedRuns.all_placements
+#print axioms FiveWindow.excursion_mass
+#print axioms FiveWindow.code_injective
+#print axioms FiveWindow.rank_four
+#print axioms FiveWindow.rank_five_sharp
+#print axioms FiveWindow.Overlap.mass
+#print axioms FiveWindow.quiet_cover

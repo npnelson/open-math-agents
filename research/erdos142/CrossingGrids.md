@@ -114,13 +114,16 @@ for m in TernaryRigidity TernaryRotation TernarySharpness CrossingTriples Crossi
          CrossingTails CrossingRotation CrossingProjection CrossingBlocks RadixCrossing RadixCrossingHost \
          RadixPaths RadixPathRecovery RadixPathMatching RadixPathTypes RadixIntegerMatching \
          RadixRate RadixMatchingGap RadixFiniteObstruction RadixCapacity RadixCollision \
-         RadixDisplacement RadixQuantile RadixUniform RadixEndpointOrder; do
-  lake env lean -R "$SRC" -o ".lake/build/lib/lean/$m.olean" "$SRC/$m.lean" || exit 1
+         RadixDisplacement RadixQuantile RadixUniform RadixEndpointOrder RadixFiveWindow \
+         RadixDigitSum RadixWindowSharpness RadixWindowOverlap RadixExcursionGap RadixCarryBias \
+         RadixWaiting RadixForcedRuns RadixPrediction RadixCausal; do
+  lake env lean -j 1 -R "$SRC" -o ".lake/build/lib/lean/$m.olean" "$SRC/$m.lean" || exit 1
 done
 lake env lean -R "$SRC" "$SRC/CrossingAudit.lean"
 python "$SRC/check_crossings.py"
 python "$SRC/check_crossing_matchings.py"
 python "$SRC/check_crossing_capacity.py"
+python "$SRC/check_window_couplings.py"
 node "$SRC/check_endpoint_costs.js"
 ~~~
 

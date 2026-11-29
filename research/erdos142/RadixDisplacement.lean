@@ -6,7 +6,7 @@ uniform future middle word conditional on the incoming carry. -/
 namespace Erdos142.RadixPaths.Displacement
 open Finset
 
-private def centered (d : Fin 3) : ℚ := (d.val : ℚ) - 1
+def centered (d : Fin 3) : ℚ := (d.val : ℚ) - 1
 def digitSum {n : ℕ} (v : Word n 3) : ℚ := ∑ i, centered (v i)
 
 private def advance (e : Fin 2) (d : Fin 3) : Fin 2 :=
@@ -75,8 +75,8 @@ private lemma combined_moments (n : ℕ) : ∀ e : Fin 2,
       simp_rw [moment_step]
       fin_cases e <;> norm_num [Fin.sum_univ_three,advance,sDigit,d0,d1,pow_succ (3:ℚ) n] <;> nlinarith [h0.1,h1.1,h0.2,h1.2]
 
-private lemma integrate {I V : Type*} [Fintype I] [Fintype V] [DecidableEq V]
-    (p : I → ℚ) (F : I → V) (c g : V → ℚ) (h : ∀ v,(∑ i,if F i=v then p i else 0)=c v) :
+private lemma integrate {I V K : Type*} [Fintype I] [Fintype V] [DecidableEq V] [CommSemiring K]
+    (p : I → K) (F : I → V) (c g : V → K) (h : ∀ v,(∑ i,if F i=v then p i else 0)=c v) :
     (∑ i, p i*g (F i))=∑ v,c v*g v := by
   simp_rw [←h,sum_mul]; rw [sum_comm]; apply sum_congr rfl; intro i _
   simp [ite_mul]
@@ -110,5 +110,83 @@ theorem moment {I : Type*} [Fintype I] (n : ℕ) (w : I → Word n 6) (e : I →
   dsimp [X,Z]; rw [ex,ez,mid]
   linear_combination (8/3)*(c 0+c 1)*(endpoint_moments n).2 -
     (c 0/3)*(combined_moments n 0).2 - (c 1/3)*(combined_moments n 1).2
+
+private def sign (e : Fin 2) : ℚ := if e=0 then 1 else -1
+
+private def lastCombined : (k : ℕ) → Fin 2 → Word (k+1) 3 → ℚ
+  | 0,e,v => sDigit e (v 0)
+  | k+1,e,v => lastCombined k (advance e (v 0)) (fun i => v i.succ)
+
+private lemma terminal_read (k : ℕ) (e : Fin 2) (w : Word (k+1) 6) :
+    centered (output 0 e w (Fin.last k))+centered (output 2 e w (Fin.last k))=
+      lastCombined k e (output 1 e w) := by
+  induction k generalizing e with
+  | zero => exact (read e (w 0)).2
+  | succ k ih =>
+    change centered (output 0 (next e (w 0)) (fun i => w i.succ) (Fin.last k))+
+      centered (output 2 (next e (w 0)) (fun i => w i.succ) (Fin.last k))=_
+    simpa [lastCombined,output,(read e (w 0)).1] using ih (next e (w 0)) (fun i => w i.succ)
+
+private lemma terminal_total (k : ℕ) (e : Fin 2) :
+    (∑ v : Word (k+1) 3,lastCombined k e v)=sign e := by
+  induction k generalizing e with
+  | zero => fin_cases e <;> decide +kernel
+  | succ k ih =>
+    rw [split_word]; simp only [lastCombined,Fin.cons_zero,Fin.cons_succ,ih]
+    fin_cases e <;> decide +kernel
+
+private def middleProduct (k : ℕ) (e : Fin 2) (v : Word (k+2) 3) : ℚ :=
+  sDigit e (v 0)*lastCombined k (advance e (v 0)) (fun i => v i.succ)
+
+private lemma middle_total (k : ℕ) (e : Fin 2) :
+    (∑ v : Word (k+2) 3,middleProduct k e v)=3 := by
+  rw [split_word]; simp only [middleProduct,Fin.cons_zero,Fin.cons_succ,←mul_sum]
+  change (∑ d : Fin 3,sDigit e d*(∑ v : Word (k+1) 3,lastCombined k (advance e d) v))=3
+  simp_rw [terminal_total]
+  fin_cases e <;> decide +kernel
+
+private def sameProduct (k : ℕ) (v : Word (k+2) 3) : ℚ :=
+  centered (v 0)*centered (v (Fin.last (k+1)))
+
+private lemma same_total (k : ℕ) : (∑ v : Word (k+2) 3,sameProduct k v)=0 := by
+  rw [split_word]
+  have step (d : Fin 3) (v : Word (k+1) 3) :
+      sameProduct k (Fin.cons d v)=centered d*centered (v (Fin.last k)) := rfl
+  simp_rw [step,←mul_sum]; rw [←sum_mul]
+  have zero : (∑ d : Fin 3,centered d)=0 := by decide +kernel
+  rw [zero,zero_mul]
+
+/-- With uniform words, the sum of the two directed cross-endpoint products
+at lag k+1 has mean 3^(-(k+1)). The unnormalized sum is always three
+times the common mass of one endpoint word, at every lag. -/
+theorem cross_moment {I : Type*} [Fintype I] (k : ℕ) (w : I → Word (k+2) 6)
+    (e : I → Fin 2) (p : I → ℝ) (c : Fin 2 → ℝ)
+    (middle : ∀ v : Fin 2 × Word (k+2) 3,
+      (∑ i, if (e i,output 1 (e i) (w i))=v then p i else 0)=c v.1)
+    (ends : ∀ r : Fin 3, r=0 ∨ r=2 → ∀ v : Word (k+2) 3,
+      (∑ i, if output r (e i) (w i)=v then p i else 0)=c 0+c 1) :
+    (∑ i,p i*(((centered (output 0 (e i) (w i) 0)*centered (output 2 (e i) (w i) (Fin.last (k+1)))+
+      centered (output 2 (e i) (w i) 0)*centered (output 0 (e i) (w i) (Fin.last (k+1)))) : ℚ) : ℝ))=
+    3*(c 0+c 1) := by
+  have endZero (r : Fin 3) (hr : r=0 ∨ r=2) := integrate p (fun i => output r (e i) (w i))
+    (fun _ => c 0+c 1) (fun v => (sameProduct k v : ℝ)) (ends r hr)
+  have x := endZero 0 (Or.inl rfl); have z := endZero 2 (Or.inr rfl)
+  simp only [←mul_sum,←Rat.cast_sum,same_total,Rat.cast_zero,mul_zero] at x z
+  have m := integrate p (fun i => (e i,output 1 (e i) (w i))) (fun v => c v.1)
+    (fun v => (middleProduct k v.1 v.2 : ℝ)) middle
+  rw [Fintype.sum_prod_type,Fin.sum_univ_two] at m
+  simp only [←mul_sum,←Rat.cast_sum,middle_total] at m
+  norm_num at m
+  have expansion (i : I) :
+      middleProduct k (e i) (output 1 (e i) (w i)) =
+      (centered (output 0 (e i) (w i) 0)+centered (output 2 (e i) (w i) 0))*
+      (centered (output 0 (e i) (w i) (Fin.last (k+1)))+centered (output 2 (e i) (w i) (Fin.last (k+1)))) := by
+    rw [terminal_read]
+    change sDigit (e i) (letter 1 (e i) (w i 0))*_ = (centered (letter 0 (e i) (w i 0))+centered (letter 2 (e i) (w i 0)))*_
+    rw [(read (e i) (w i 0)).2]
+    simp [lastCombined,output,(read (e i) (w i 0)).1]
+  unfold sameProduct at x z
+  simp only [expansion,Rat.cast_add,Rat.cast_mul,add_mul,mul_add,sum_add_distrib] at x z m ⊢
+  linarith
 
 end Erdos142.RadixPaths.Displacement

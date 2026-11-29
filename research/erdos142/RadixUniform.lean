@@ -76,13 +76,14 @@ theorem pack (n : ℕ) (p : Fin 2 × Word n 6 → ℚ) (pos : ∀ a,0 ≤ p a)
 
 /-- Multiplicative vertex weights of mean below one, with product at least
 one on every allowed block, yield exponentially small covers of concatenations. -/
-theorem block_cover {r : ℕ} (g : Fin 3 → Word r 3 → ℝ) (ρ : ℝ)
+theorem block_cover_on {r : ℕ} (allowed : Fin 2 → Word r 6 → Prop)
+    (g : Fin 3 → Word r 3 → ℝ) (ρ : ℝ)
     (pos : ∀ j x, 0 ≤ g j x) (means : ∀ j, (∑ x,g j x) ≤ 3^r*ρ)
-    (edge : ∀ e (w : Word r 6), 1 ≤ ∏ j, g j (output j e w)) (k : ℕ) :
+    (edge : ∀ e (w : Word r 6), allowed e w → 1 ≤ ∏ j, g j (output j e w)) (k : ℕ) :
     ∃ E : Fin 3 → Finset (Fin k → Word r 3),
       (∀ j, ((E j).card:ℝ) ≤ (3^r*ρ)^k) ∧
       ∀ W : Fin 3 → Fin k → Word r 3,
-        (∀ i, ∃ e w, ∀ j, W j i=output j e w) → ∃ j,W j ∈ E j := by
+        (∀ i, ∃ e w, allowed e w ∧ ∀ j, W j i=output j e w) → ∃ j,W j ∈ E j := by
   classical
   let m (j : Fin 3) (w : Fin k → Word r 3) := ∏ i, g j (w i)
   let E (j : Fin 3) := univ.filter (fun w : Fin k → Word r 3 => 1 ≤ m j w)
@@ -97,7 +98,7 @@ theorem block_cover {r : ℕ} (g : Fin 3 → Word r 3 → ℝ) (ρ : ℝ)
       _ ≤ _ := pow_le_pow_left₀ (sum_nonneg fun _ _ => pos _ _) (means j) _
   · intro W hw
     have lower (i) : 1 ≤ ∏ j, g j (W j i) := by
-      obtain ⟨e,w,h⟩ := hw i; simpa only [h] using edge e w
+      obtain ⟨e,w,ha,h⟩ := hw i; simpa only [h] using edge e w ha
     have h : 1 ≤ ∏ j,m j (W j) := by
       unfold m; rw [prod_comm]
       exact one_le_prod fun i _ => lower i
@@ -108,5 +109,14 @@ theorem block_cover {r : ℕ} (g : Fin 3 → Word r 3 → ℝ) (ρ : ℝ)
     have two : m 0 (W 0)*m 1 (W 1) ≤ 1 := (mul_le_mul (lt 0).le (lt 1).le (nn 1) zero_le_one).trans_eq (one_mul _)
     have three := mul_le_mul_of_nonneg_right two (nn 2)
     linarith [lt 2]
+
+theorem block_cover {r : ℕ} (g : Fin 3 → Word r 3 → ℝ) (ρ : ℝ)
+    (pos : ∀ j x, 0 ≤ g j x) (means : ∀ j, (∑ x,g j x) ≤ 3^r*ρ)
+    (edge : ∀ e (w : Word r 6), 1 ≤ ∏ j, g j (output j e w)) (k : ℕ) :
+    ∃ E : Fin 3 → Finset (Fin k → Word r 3),
+      (∀ j, ((E j).card:ℝ) ≤ (3^r*ρ)^k) ∧
+      ∀ W : Fin 3 → Fin k → Word r 3,
+        (∀ i, ∃ e w, ∀ j, W j i=output j e w) → ∃ j,W j ∈ E j := by
+  simpa using block_cover_on (fun _ _ => True) g ρ pos means (fun e w _ => edge e w) k
 
 end Erdos142.RadixPaths.Uniform
