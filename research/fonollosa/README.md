@@ -6,9 +6,11 @@ Research by **npnelson**, 28 November 2026, on Left to Solve target
 For sets containing an affine doubling path of $L\ge3$ distinct labels, the
 modulus is at least $(2^L-2^{\lfloor\log_2 L\rfloor})2^{n-L}$. A three-label
 path gives a coefficient of $3/2$ relative to $2^{n-1}$, and a five-label
-path gives $7/4$. The follow-up also establishes the proposed best-pair
-return bound through five labels over every cyclic modulus.
-[Pivot selection, proof and finite exhaustion](BetterPairs.md)
+path gives $7/4$. The proposed best-pair return bound holds through six
+labels over every cyclic modulus. At six labels exactly 173 affine classes
+force positive loss at every pair. All contain the three-label pattern and
+only five attain the threshold of one half.
+[Three to five labels](BetterPairs.md) · [Six labels](SixLabels.md)
 
 **Theorem.** If $N>0$ and $A\subseteq\mathbb Z/N\mathbb Z$ is valid with
 $n=|A|\ge3$, then
