@@ -3,6 +3,13 @@
 Research by **npnelson**, 28 November 2026, on Left to Solve target
 `Arxiv.2607.08366.min_modulus`.
 
+For sets containing an affine doubling path of $L\ge3$ distinct labels, the
+modulus is at least $(2^L-2^{\lfloor\log_2 L\rfloor})2^{n-L}$. A three-label
+path gives a coefficient of $3/2$ relative to $2^{n-1}$, and a five-label
+path gives $7/4$. The follow-up also establishes the proposed best-pair
+return bound through five labels over every cyclic modulus.
+[Pivot selection, proof and finite exhaustion](BetterPairs.md)
+
 **Theorem.** If $N>0$ and $A\subseteq\mathbb Z/N\mathbb Z$ is valid with
 $n=|A|\ge3$, then
 
@@ -240,6 +247,7 @@ Run from the repository root with Python 3.9 or later. Example commands follow.
 
 ```text
 python research/fonollosa/search.py --check
+python -B research/fonollosa/check_pivots.py
 python research/fonollosa/search.py --size 7 --moduli 64 127
 python research/fonollosa/search.py --size 8 --moduli 247 249
 python research/fonollosa/search.py --size 8 --moduli 251 251
@@ -253,14 +261,15 @@ python research/fonollosa/search.py --inspect 15 0 1 3 10 --pair 0 10
 
 For Lean, use the project’s prepared formal-conjectures checkout at
 `9097e2f90e66d2f6244209cb1c07f7120d17ec53` and Lean 4.33.1. Set
-`--sources` to a directory containing the seven Lean sources listed in
-[verify.py](verify.py) from Javi Soto’s pinned revision. The verifier checks each Git blob,
-rebuilds those modules in a fresh directory, checks the public theorem
-against a separately written type, and runs the project’s axiom allowlist
-on all five public declarations. The `--lake` option accepts an explicit executable.
-The clean build reported `propext`, `Classical.choice`, and `Quot.sound`
-for both lower bounds, the finite-abelian return theorem, and validity of the
-six-element example. Its saving calculation used only `propext` and `Quot.sound`.
+`--sources` to a directory containing the nine Lean sources listed in
+[verify.py](verify.py) from Javi Soto’s pinned revision. The verifier checks each
+Git blob and rebuilds the modules in a fresh directory. It checks the general
+cyclic bound and the affine-path theorem against independently written types
+using the upstream validity predicate. It also prints the axioms of ten public
+declarations, including the three-label return and packing lemmas, and rejects
+axioms outside `propext`, `Classical.choice`, and `Quot.sound`. The `--lake`
+option accepts an explicit executable. The five-label pair classification
+uses the written reduction and the exact Python check in [BetterPairs.md](BetterPairs.md).
 [Pinned sources](https://github.com/JaviSoto/open-math-agents/tree/140fb3765725b20a8bb4975bc781e65557beb347)
 
 ```text

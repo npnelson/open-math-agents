@@ -19,6 +19,8 @@ MODULES = {
     "CyclicSurplusSeven": "adcb3e91f0ca6c44b561850cbb27fafe4c7b150e",
     "CyclicPairs": "f2d45478acca029b04bcd993a2e5258ab36dafa7",
     "CyclicReturn": "ea8f41a9939d09d3836dfc1c5d79b941ad5c294d",
+    "BinaryPrefix": "bf30d515edeb2168d0084ba0c5b56fd52a304a88",
+    "AffineDoubling": "157a0bf80dc8114733df5c34054d728a04b4f2e6",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -56,10 +58,21 @@ example {n N : ℕ} (hn : 3 ≤ n) (hN : 0 < N) (A : Finset (ZMod N))
     21 * 2 ^ (n - 1) ≤ 16 * N :=
   _root_.FonollosaResearch.modulus_twenty_one_sixteen hn hN A size valid
 """
+        path_guard = """
+example {m k : ℕ} (mpos : m > 0) (hk : k ≥ 3) (S : Finset (ZMod m))
+    (ok : _root_.Arxiv.«2607.08366».IsValidMod S) (t g : ZMod m)
+    (hi : Set.InjOn (fun i : ℕ => t + 2^i • g) (Finset.range k : Finset ℕ))
+    (hs : ∀ i < k, t + 2^i • g ∈ S) :
+    _root_.Arxiv.«2607.08366».minModulus k * 2^(S.card-k) ≤ m :=
+  _root_.FonollosaResearch.PathPacking.modulus mpos hk S ok t g hi hs
+"""
         audits = {
             "CyclicLowerBound.lean": (guard, ["return_bound_of_four_nsmul_ne_zero",
                                               "packing_of_order_three", "modulus_twenty_one_sixteen"]),
             "Sharpness.lean": ("", ["sharp_example_valid", "sharp_example_saving"]),
+            "TriplePacking.lean": ("", ["triple_short_hit", "triple_first_hit",
+                                        "triple_separation", "triple_modulus"]),
+            "PathPacking.lean": (path_guard, ["PathPacking.modulus"]),
         }
         for name, (type_check, declarations) in audits.items():
             source = Path(__file__).with_name(name).read_text(encoding="utf8")
