@@ -6,17 +6,14 @@ import RadixCrossingHost
 namespace Erdos142.RadixPaths
 open Finset Erdos142.TernaryRigidity Erdos142.RadixCrossing
 
-theorem integer_matching (k : ℕ) :
-    let n := 12*k
-    ∃ (L : ℤ) (A : Set ℤ) (S : Finset (Word n 6)) (P : S × Fin 3 → ℤ),
+theorem embed_words {n : ℕ} (S : Finset (Word n 6))
+    (decode : ∀ r, Set.InjOn (@fullWord n r) (S : Set (Word n 6))) :
+    ∃ (L : ℤ) (A : Set ℤ) (P : S × Fin 3 → ℤ),
       FourFree A ∧ Function.Injective P ∧
-      n.choose (5*k)*(7*k).choose (4*k)*3888^k≤3*4096^k*S.card ∧
       (∀ w r,P (w,r)∈A ∧ P (w,r)∈grid ((![0,L+translation n,2*L] : Fin 3 → ℤ) r)
         (fun i : Fin (n+1) => 2*radix i)) ∧
       ∀ w,P (w,0)+P (w,2)=2*P (w,1) := by
-  intro n
   obtain ⟨L,A,dist,hf,complete⟩ := chain_host n
-  obtain ⟨S,bound,decode,eq⟩ := five_four_three k
   let b : Fin 3 → ℤ := ![0,L+translation n,2*L]
   let h (i : Fin (n+1)) := 2*radix i
   let P (p : S × Fin 3) := b p.2+value h (ternary (fullWord p.2 p.1.val))
@@ -29,7 +26,7 @@ theorem integer_matching (k : ℕ) :
   have boxed (u : Word (n+1) 3) : Box 2 (ternary u) :=
     fun i => by have := ternary_box u i; omega
   have nz (i) : h i≠0 := by dsimp [h,radix]; positivity
-  refine ⟨L,A,S,P,hf,?_,bound,?_,?_⟩
+  refine ⟨L,A,P,hf,?_,?_,?_⟩
   · rintro ⟨u,r⟩ ⟨v,t⟩ same
     obtain ⟨c,words⟩ := enlarged_injective hf nz (complete _ (member r)) (complete _ (member t))
       (boxed _) (boxed _) same
@@ -45,6 +42,19 @@ theorem integer_matching (k : ℕ) :
       apply sum_congr rfl; intros; ring
     change b 0+value h (ternary (fullWord 0 w.val))+(b 2+value h (ternary (fullWord 2 w.val)))=_
     simp only [P,expand]; change 0+_+(2*L+_)=2*(L+translation n+_)
-    have identity := eq w.val w.property; linarith
+    have identity := actual_crossing w.val; linarith
+
+theorem integer_matching (k : ℕ) :
+    let n := 12*k
+    ∃ (L : ℤ) (A : Set ℤ) (S : Finset (Word n 6)) (P : S × Fin 3 → ℤ),
+      FourFree A ∧ Function.Injective P ∧
+      n.choose (5*k)*(7*k).choose (4*k)*3888^k≤3*4096^k*S.card ∧
+      (∀ w r,P (w,r)∈A ∧ P (w,r)∈grid ((![0,L+translation n,2*L] : Fin 3 → ℤ) r)
+        (fun i : Fin (n+1) => 2*radix i)) ∧
+      ∀ w,P (w,0)+P (w,2)=2*P (w,1) := by
+  intro n
+  obtain ⟨S,bound,decode,_⟩ := five_four_three k
+  obtain ⟨L,A,P,hf,inj,mem,eq⟩ := embed_words S decode
+  exact ⟨L,A,S,P,hf,inj,bound,mem,eq⟩
 
 end Erdos142.RadixPaths

@@ -5,6 +5,12 @@ import RadixMatchingGap
 import RadixPathRecovery
 import RadixRate
 import RadixFiniteObstruction
+import RadixCapacity
+import RadixCollision
+import RadixDisplacement
+import RadixUniform
+import RadixQuantile
+import RadixEndpointOrder
 
 /-! Axiom audit for the crossing counts, rotation criterion and examples. -/
 
@@ -51,3 +57,22 @@ open Erdos142.RadixPaths
 #print axioms rate_bound
 #print axioms matching_gap
 #print axioms eight_obstruction
+#print axioms embed_words
+#print axioms Collision.weighted_matching
+#print axioms Collision.integer_weighted
+#print axioms Capacity.supermultiplicative
+#print axioms Capacity.compare
+#print axioms Capacity.full_log_rate
+#print axioms Displacement.moment
+#print axioms Uniform.cantor_prefix
+#print axioms Uniform.pack
+#print axioms Uniform.block_cover
+#print axioms Quantile.superadditive
+#print axioms Quantile.half_shift
+#print axioms EndpointOrder.compatible
+#print axioms EndpointOrder.middle_bijection
+#print axioms EndpointOrder.carry_independent
+#print axioms EndpointOrder.reflection
+#print axioms EndpointOrder.relabel_carry
+#print axioms EndpointOrder.uniform_count
+#print axioms EndpointOrder.sandwich

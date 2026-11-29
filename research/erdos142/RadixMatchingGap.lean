@@ -8,7 +8,7 @@ open Finset
 
 private lemma mirror_letter : ∀ r e j,letter r (Fin.rev e) j=Fin.rev (letter r e j) := by decide
 private lemma mirror_next : ∀ e j,next (Fin.rev e) j=Fin.rev (next e j) := by decide
-private lemma mirror {n : ℕ} (r : Fin 3) (e : Fin 2) (w : Word n 6) :
+theorem mirror {n : ℕ} (r : Fin 3) (e : Fin 2) (w : Word n 6) :
     output r (Fin.rev e) w=Fin.rev ∘ output r e w := by
   induction n generalizing e with
   | zero => exact Subsingleton.elim _ _

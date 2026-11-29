@@ -102,6 +102,8 @@ for the fraction of words hitting the cover that often. The unused digits, inclu
 
 The Moser-cube literature studies geometric lines within a chart. Pohoata and Roche-Newton construct four-free sets with three-term progressions in every sufficiently large subset. The estimates here concern prescribed endpoint charts, resonant steps and common deletions across translates. I did not find the stated bounds in either paper. [D.H.J. Polymath](https://arxiv.org/abs/1002.0374) · [Pohoata and Roche-Newton](https://arxiv.org/abs/1905.08457)
 
+The subsequent collision argument gives an all-rank base of $55696/18706=2.97744039\ldots$. The growth rate exists and has finite entropy approximations. Two endpoint constructions place the uniform word between their radial tails at every rank, ruling out any monotone radial endpoint witness to exponential loss. [Growth rate, transport criterion and tail comparison](RadixCapacity.md)
+
 ## Reproduction
 
 Use the project's formal-conjectures checkout at 9097e2f90e66d2f6244209cb1c07f7120d17ec53 with Lean 4.33.1 and the accepted OMAReductions library. Set SRC to the absolute path to this directory. The independent Python checks enumerate 154 four-free families, verify the equality construction through rank three, and check the base-five multiplicities and moments through rank ten.
@@ -111,12 +113,15 @@ lake build OMAReductions.R_Erdos142_erdos_142_variants_lower_R3
 for m in TernaryRigidity TernaryRotation TernarySharpness CrossingTriples CrossingSharpness \
          CrossingTails CrossingRotation CrossingProjection CrossingBlocks RadixCrossing RadixCrossingHost \
          RadixPaths RadixPathRecovery RadixPathMatching RadixPathTypes RadixIntegerMatching \
-         RadixRate RadixMatchingGap RadixFiniteObstruction; do
+         RadixRate RadixMatchingGap RadixFiniteObstruction RadixCapacity RadixCollision \
+         RadixDisplacement RadixQuantile RadixUniform RadixEndpointOrder; do
   lake env lean -R "$SRC" -o ".lake/build/lib/lean/$m.olean" "$SRC/$m.lean" || exit 1
 done
 lake env lean -R "$SRC" "$SRC/CrossingAudit.lean"
 python "$SRC/check_crossings.py"
 python "$SRC/check_crossing_matchings.py"
+python "$SRC/check_crossing_capacity.py"
+node "$SRC/check_endpoint_costs.js"
 ~~~
 
 The optional argument --lp 5 to the matching checker reproduces the fractional-cover experiments with SciPy.
