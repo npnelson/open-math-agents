@@ -96,6 +96,25 @@ theorem fifty_offsets : offsets.length = 50 ∧ offsets.Nodup ∧
       cost (7+dx) (2+dy) (2+dz) + cost (7-dx) (2-dy) (2-dz) <= 12)) = true := by
   decide +kernel
 
+private def obstructionPairs : List (Point × Point) :=
+  let row (y z lo : ℤ) (count : Nat) (d : Point) :=
+    (band y z lo count).map fun p => (p, p+d)
+  let d₁ : Point := (2,0,-2)
+  let d₂ : Point := (2,-2,-1)
+  let d₃ : Point := (4,2,-2)
+  row 0 2 0 4 d₃ ++ row 0 2 4 2 d₁ ++ row 1 2 0 6 d₁ ++
+    row 2 2 0 2 d₁ ++ row 2 2 2 4 d₂ ++ row 2 1 0 4 d₂
+
+/-- A matching of 22 forbidden differences in the 8 by 3 by 3 bounding box. -/
+theorem packing_ceiling_certificate :
+    let ends := obstructionPairs.flatMap (fun e => [e.1, e.2])
+    obstructionPairs.length = 22 ∧ ends.Nodup ∧
+    ends.all (fun (x,y,z) => 0 ≤ x && x ≤ 7 && 0 ≤ y && y ≤ 2 && 0 ≤ z && z ≤ 2) = true ∧
+    obstructionPairs.all (fun (p,q) =>
+      let d := q-p
+      cost (7+d.1) (2+d.2.1) (2+d.2.2) + cost (7-d.1) (2-d.2.1) (2-d.2.2) = 14) = true := by
+  decide +kernel
+
 theorem forced_sum {G : Type*} [AddCommGroup G] (g h : G) :
     h + (h+2 • g) + (5 • h+6 • g) + 5 • h = 4 • (3 • h+2 • g) := by abel
 

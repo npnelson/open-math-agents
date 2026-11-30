@@ -1,6 +1,8 @@
-# The eleven-eighths modulus bound through forty labels
+# Complementary sumsets and the eleven-eighths bound
 
 **Theorem.** Every valid cyclic set of $3\le n\le40$ labels satisfies $N\ge\lceil(11/8)2^{n-1}\rceil$. This is a modulus theorem. The existence of a half-loss pair is proved for all sizes with a doubled difference, and unconditionally through eight labels. [Exchange theorem](ExchangeClosure.md) · [Eight-label pair theorem](EightLabels.md)
+
+rkka02's November 25 proof gives this coefficient for every $n\ge3$. The cutoff at forty below belongs to the complementary-sumset estimate. [Earlier all-size Lean theorem](https://github.com/rkka02/pioneer/blob/1b326f1a9fceb5da5faf6a9bff90b68177a831d4/problems/number-theory/fonollosa-min-modulus/FonollosaMinModulus/ResearchLemmas.lean#L1570-L1574)
 
 The proof uses repeated labels in complementary sumsets. The four-term sets $2z+\{\sum P:|P|=2\}$, the intersection count for uncovered pairs, and the complementary-sumset inequality already appear in upstream PR 51229 for odd moduli. Here the exchange theorem lets us assume *all* differences are uncovered. This yields an elementary bound in both parities and lets us count at every subset size. [Upstream Lean source, including the four-term estimates](https://github.com/lefttosolve2/open-math-agents/blob/7e323eed3856d6746cb3f93b43a10a1f971dab90/reductions/Arxiv.2607.08366.min_modulus.R1.H1.R2.lean#L1668)
 

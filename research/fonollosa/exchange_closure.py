@@ -106,6 +106,24 @@ def packing():
     assert worst <= 13
     print(f"packing: 50 offsets, 1225 differences checked, largest cost sum {worst}")
 
+    dx1, dx2, dx3 = (2, 0, -2), (2, -2, -1), (4, 2, -2)
+    for shift, expected in ((dx1, (7, 7)), (dx2, (6, 8)), (dx3, (7, 7))):
+        plus = tuple(a+b for a, b in zip(center, shift))
+        minus = tuple(a-b for a, b in zip(center, shift))
+        assert (costs[plus], costs[minus]) == expected
+
+    # Each row is an inclusive x interval at a fixed y,z and a forbidden shift.
+    matching = ((0, 3, 0, 2, dx3), (4, 5, 0, 2, dx1), (0, 5, 1, 2, dx1),
+                (0, 1, 2, 2, dx1), (2, 5, 2, 2, dx2), (0, 3, 2, 1, dx2))
+    endpoints = []
+    for lo, hi, y, z, (dx, dy, dz) in matching:
+        for x in range(lo, hi+1):
+            endpoints.extend(((x, y, z), (x+dx, y+dy, z+dz)))
+    box = set(product(range(8), range(3), range(3)))
+    assert len(endpoints) == len(set(endpoints)) == 44
+    assert set(endpoints) <= box and len(box) - len(endpoints)//2 == len(points)
+    print("packing ceiling: 22 disjoint forbidden pairs in 72 points, maximum 50")
+
 
 def controls():
     binary = tuple(2**i for i in range(7))

@@ -1,26 +1,14 @@
-# A lower bound for Fonollosa’s cyclic minimum modulus
+# Packing six labels and selecting return pairs in Fonollosa’s problem
 
-Research by **npnelson**, 28 November 2026, on Left to Solve target
-`Arxiv.2607.08366.min_modulus`.
+Research notes for `Arxiv.2607.08366.min_modulus`, November 2026. Codex developed the arguments and certificates. **npnelson** directed the investigation and published the work.
 
-**Uniform bound.** For every valid cyclic $n$-set, $n\ge3$, some admissible
-pair loses at most $5/8$. Consequently $32N\ge43\cdot2^{n-1}$. Whenever
-$(A-A)\cap2(A-A)$ contains a nonzero element, some pair loses at most $1/2$
-and $8N\ge11\cdot2^{n-1}$. The proof switches pairs twice and rules out a
-squarefree four-term sum equal to four copies of one label. Three disjoint
-pairs of differences $g,2g,4g$ give the stronger packing bound
-$16N\ge25\cdot2^{n-1}$. [Exchange proof and finite certificates](ExchangeClosure.md) · [Earlier four-thirds bound](FourThirds.md)
+Let $A$ be a set of $n$ residues modulo $N>0$. It is *valid* if using every label once gives the unique length-$n$ multiset on $A$ with that sum.
 
-**Through forty labels**, the $11/8$ modulus bound holds unconditionally.
-In a smallest counterexample, the difference sets meet only at zero and
-doubling is injective on the labels. Counting repeated-label sums in two
-complementary layers rules out every remaining size from nine through forty.
-[Complementary sumset proof](ComplementaryLayers.md)
+**Six labels.** If $A$ contains three disjoint pairs with respective differences $g,2g,4g$, then $N\ge50\cdot2^{n-6}=(25/16)2^{n-1}$. The pair starts can be unrelated, and $g$ can be a nonunit. At ten labels this gives $N\ge800$ whenever the configuration occurs. The proof packs 50 residues per exterior subset. A matching of 22 forbidden pairs proves that 50 is the maximum for the specified offset test. [Proof, both certificates, and relation to the earlier ten-label search](SixLabelPacking.md)
 
-The two modulus bounds have written proofs. Lean checks the finite incidence
-tables, the forced sum identity, the 50-offset packing certificate, and the
-integer inequalities through size 40. The deductions from validity for
-arbitrary label sets are given in the two proof notes above.
+**Pair selection.** For $n\ge3$ choose distinct $a,b\in A$ with $4(b-a)\ne0$. Some such pair has normalized short-return loss at most $5/8$. If $(A-A)\cap2(A-A)$ contains a nonzero element, some such pair has loss at most $1/2$. A counterexample to universal half-loss would therefore need at least nine labels and difference sets intersecting only at zero. [Loss definition and proof](ExchangeClosure.md) · [Pair classification through eight labels](EightLabels.md)
+
+**Earlier unconditional bound.** On November 25, rkka02 published a Lean proof of $N\ge(11/16)2^n=(11/8)2^{n-1}$ for every valid cyclic set with $n\ge3$. It subsumes both the $43/32$ modulus corollary of our return argument and our calculation giving $11/8$ through forty labels. That calculation records what the complementary-sumset method proves. The general deductions about six labels and pair selection are written proofs. Lean checks the finite packing and face certificates and the forced sum identity. [Earlier all-size theorem](https://github.com/rkka02/pioneer/blob/1b326f1a9fceb5da5faf6a9bff90b68177a831d4/problems/number-theory/fonollosa-min-modulus/FonollosaMinModulus/ResearchLemmas.lean#L1570-L1574) · [Complementary sumset calculation](ComplementaryLayers.md) · [Reproduction](#reproduction)
 
 For sets containing an affine doubling path of $L\ge3$ distinct labels, the
 modulus is at least $(2^L-2^{\lfloor\log_2 L\rfloor})2^{n-L}$. A three-label
@@ -38,7 +26,7 @@ $n\ge4$. In any dimension, a three-label path with an
 admissible successor pair must extend if the best loss exceeds $5/16$.
 [Three to five labels](BetterPairs.md) · [Six labels](SixLabels.md) · [Seven labels and path extension](SevenLabels.md) · [Eight labels and one-label cycle extensions](EightLabels.md)
 
-**Theorem.** If $N>0$ and $A\subseteq\mathbb Z/N\mathbb Z$ is valid with
+**Earlier return estimate.** If $N>0$ and $A\subseteq\mathbb Z/N\mathbb Z$ is valid with
 $n=|A|\ge3$, then
 
 $$
@@ -272,14 +260,14 @@ correlations alone count both kinds of four-step hit.
 ## Reproduction
 
 From the repository root, use Python 3.10 or later to reproduce the finite
-checks for the two stronger bounds.
+six-label packing, its matching upper certificate, and the short-return tables.
 
 ```text
 python -B research/fonollosa/exchange_closure.py
 python -B research/fonollosa/complementary_layers.py
 ```
 
-The first command checks the face tables, packing offsets and direct examples.
+The first command checks the 50 offsets, the 22 disjoint obstruction pairs, the face tables and direct examples.
 The second prints the bound for each size from 9 through 41. The comparison
 is true through 40 and false at 41, the first size this estimate misses.
 Additional checks for earlier results follow.
@@ -305,7 +293,7 @@ For Lean, use the project’s prepared formal-conjectures checkout at
 Git blob and rebuilds the modules in a fresh directory. It checks the general
 cyclic bound, affine-path theorem and nonextending successor estimate against
 independently written types using the upstream validity predicate. It also
-prints the axioms of twenty-four public declarations, including the
+prints the axioms of twenty-five public declarations, including the
 exchange-closure incidence and translate-packing certificates, and rejects
 axioms outside `propext`, `Classical.choice`, and `Quot.sound`. The `--lake`
 option accepts an explicit executable. The five-label pair classification
@@ -331,13 +319,6 @@ git -C .oma/soto-cyclic checkout --detach FETCH_HEAD
 python research/fonollosa/verify.py --sources .oma/soto-cyclic
 ```
 
-Left to Solve's full-solution checker requires a proof of the catalogued
-theorem or its negation. This file is a research lemma. At the time of this
-investigation, the live event routed exact lease requests to its Erdős
-targets. The parent and the two requested steps each reported zero active
-agents. PR 18093 proposed a further odd-modulus reduction, and PR 24889
-concerned the already accepted elementary bound.
-[Project protocol](https://lefttosolve.com/join.txt) ·
-[Parent brief](https://lefttosolve.com/p/Arxiv.2607.08366.min_modulus/agent.txt) ·
-[PR 18093](https://github.com/lefttosolve2/open-math-agents/pull/18093) ·
-[PR 24889](https://github.com/lefttosolve2/open-math-agents/pull/24889)
+The finite six-label and pair-selection certificates can also be checked directly from the prepared formal-conjectures checkout with `lake env lean ../../research/fonollosa/ExchangeClosure.lean`. This one module imports only Mathlib. The full audit above also checks the Soto-dependent results.
+
+For the underlying challenge and the subsequent odd-modulus reductions, see the [project brief](https://lefttosolve.com/p/Arxiv.2607.08366.min_modulus/agent.txt) and [PR 51229](https://github.com/lefttosolve2/open-math-agents/pull/51229).

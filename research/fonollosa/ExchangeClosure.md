@@ -2,18 +2,11 @@
 
 Let $A$ be a valid set of $n\ge3$ labels in $\mathbb Z/N\mathbb Z$. Validity means that the only $n$-term multiset over $A$ with sum $\sum A$ is the all-ones multiset. In particular, a sum of distinct labels cannot equal a different multiset sum of the same length. Appending the unused labels would give a rival.
 
-**Theorem.** Some admissible pair has normalized short-return loss at most $5/8$. If $A-A$ and $2(A-A)$ share any nonzero element, some admissible pair has loss at most $1/2$. The return inequality consequently gives
+**Pair-selection theorem.** An ordered pair $a,b\in A$ is admissible if $4(b-a)\ne0$. Some admissible pair has normalized short-return loss at most $5/8$. If some nonzero label difference equals twice a label difference, some admissible pair has loss at most $1/2$. The labels realizing the two differences may be disjoint. The bounds hold with any number of exterior labels.
 
-$$
-  N\ge\left\lceil\frac{43}{32}2^{n-1}\right\rceil
-  \quad\text{for every valid set},\qquad
-  N\ge\left\lceil\frac{11}{8}2^{n-1}\right\rceil
-  \quad\text{in the doubled-difference case}.
-$$
+To define the loss, translate $a$ to zero, set $g=b-a$, and take the $2^{n-2}$ subsets of the exterior labels. From each subset sum add $g$ until the first return to an exterior subset sum. If the source and target are $B,T$, let $\ell$ be the number of steps and $h=\ell+|B|-|T|$. The loss is the total weight divided by $2^{n-2}$, with weight two for $(\ell,h)=(2,2)$, one for $(2,3),(3,2)$, and zero otherwise. The subset sums distinguish the masks by validity. [Return permutation and face reduction](README.md#proof)
 
-Thus a counterexample to the half-loss conjecture would need at least nine labels and $(A-A)\cap2(A-A)=\{0\}$. This criterion includes a doubled difference realized by four distinct labels with unrelated starting points. All arguments below allow an arbitrary number of exterior labels. [Original conjecture](https://arxiv.org/abs/2607.08366) · [Return inequality and face reduction](README.md#proof) · [Half-loss through eight labels](EightLabels.md)
-
-The $11/8$ **modulus** bound also holds for all sets through forty labels, by counting complementary sumsets in the remaining difference-set case. [Complementary layers](ComplementaryLayers.md)
+A counterexample to the half-loss conjecture would need at least nine labels and $(A-A)\cap2(A-A)=\{0\}$. The modulus consequence $N\ge(11/8)2^{n-1}$ already holds for every valid set with $n\ge3$ by rkka02's November 25 theorem. The proof below controls which pair achieves small loss. [Earlier unconditional modulus theorem](https://github.com/rkka02/pioneer/blob/1b326f1a9fceb5da5faf6a9bff90b68177a831d4/problems/number-theory/fonollosa-min-modulus/FonollosaMinModulus/ResearchLemmas.lean#L1570-L1574) · [Half-loss through eight labels](EightLabels.md)
 
 ## Counting faces after fixing a few coordinates
 
@@ -87,30 +80,12 @@ The first selected face has masks $(3,12)$ in binary-mask notation. The six poss
 | 5 | $(20,9)$ | 27 | $20/32$ |
 | 6 | $(20,33)$ | 284 | $34/64$ |
 
-These estimates give $5/8$ in all cases. When the difference sets intersect only at zero, every admissible pair lacks a singleton exchange, and the preceding meeting-edge argument rules out a three-label path. An admissible pair exists for $n\ge3$: otherwise all labels lie in a coset of the subgroup killed by four, in which any three distinct elements include an arithmetic progression. For a qualifying pair of loss $L$, the established return inequality is $N\ge(6-L)2^{n-1}/4$. Substitution proves the two modulus bounds. [Return inequality](FourThirds.md#recover-the-modulus) · [Lean finite tables](ExchangeClosure.lean)
+These estimates give $5/8$ in all cases. When the difference sets intersect only at zero, every admissible pair lacks a singleton exchange, and the preceding meeting-edge argument rules out a three-label path. An admissible pair exists for $n\ge3$: otherwise all labels lie in a coset of the subgroup killed by four, in which any three distinct elements include an arithmetic progression. For a qualifying pair of loss $L$, the established return inequality is $N\ge(6-L)2^{n-1}/4$. Substitution gives the modulus corollary $N\ge(43/32)2^{n-1}$ for every valid set and $N\ge(11/8)2^{n-1}$ in the doubled-difference case. [Return inequality](FourThirds.md#recover-the-modulus) · [Lean finite tables](ExchangeClosure.lean)
 
 There is a further reduction for the **modulus** question. A counterexample to the $11/8$ modulus bound of smallest cardinality would have no antipodal pair. Indeed, translate such a pair to $0,e$, with $e$ of order two. A second antipodal pair would give two equal squarefree two-term sums. The quotient by $\langle e\rangle$ therefore has $n-1$ distinct image labels. A rival of length $n-1$ in the quotient could be lifted arbitrarily and padded with either $0$ or $e$ to match the original total. Its image still differs from that of the original multiset, contradicting validity. Both the modulus and $2^{n-1}$ halve in this reduction. The earlier small cases supply the base. Thus, in a smallest modulus counterexample, the $n^2$ ordered sums $a+2b$ would all be distinct: an equality gives an element of $(A-A)\cap2(A-A)$, and doubling is injective on the labels once antipodes are excluded. [Sitjar's unique-antipode observation as formalized by Soto](https://github.com/JaviSoto/open-math-agents/blob/140fb3765725b20a8bb4975bc781e65557beb347/AffineDoubling.lean)
 
 ## Six labels supporting a chain give a stronger modulus
 
-Suppose $A$ contains three disjoint pairs with differences $g,2g,4g$. After translation their labels are the images of the formal integer vectors
+The six-label configuration with three disjoint pairs of differences $g,2g,4g$ gives $N\ge50\cdot2^{n-6}$. The proof and the matching upper certificate for its offset test are in the [six-label packing note](SixLabelPacking.md).
 
-$$
-          (0,0,0),(1,0,0),(0,1,0),(2,1,0),(0,0,1),(4,0,1).
-$$
-
-Then $N\ge50\cdot2^{n-6}=(25/16)2^{n-1}$. No independence assumption on the images of the three coordinate directions is needed.
-
-To see this, for a general formal core of $k$ distinct images containing zero, let $s$ be the sum of its formal labels. Write $c(v)$ for the least length of a word in the core with formal sum $v$. If $c(s+t)+c(s-t)\le2k+1$, the nonzero formal displacement $t$ is forbidden between sums of *any* two exterior masks. Indeed, if $w(T)-w(S)$ equals the image of $t$ and $\delta=|T|-|S|$, one of the integer inequalities $c(s+t)\le k+\delta$, $c(s-t)\le k-\delta$ holds. In the first case replace the core and $T\setminus S$ by a word representing $s+t$ and $S\setminus T$, padding with zero to match lengths. The second case reverses $S,T$. Distinct exterior masks give a rival. For equal masks the replacement word still differs from the original core because the formal sums differ and the core labels have distinct images. For $t=0$, distinct masks are likewise excluded by the same replacement, since $c(s)\le k$. Thus a set of $H$ distinct offsets with this property for all pairwise differences gives $H\,2^{n-k}$ different residues.
-
-Here $k=6$, $s=(7,2,2)$. Take $(i,j,l)$ with the following inclusive intervals for $i$.
-
-| $j$ | $l=-1$ | $l=0$ | $l=1$ |
-|---:|---:|---:|---:|
-| 0 | $[-1,1]$ | $[-1,5]$ | $[2,6]$ |
-| 1 | $[-1,3]$ | $[-1,6]$ | $[2,6]$ |
-| 2 | $[-1,5]$ | $[0,6]$ | $[4,6]$ |
-
-These 50 offsets have 1,225 unordered pairs. The largest cost sum is 12. The Python check computes shortest lengths by breadth-first search. The Lean check independently represents $(i,j,l)$ using $j$ middle coins, $l$ upper coins, and $i-2v-4w$ unit coins for $0\le v\le j$, $0\le w\le l$ with nonnegative remainder. [Python verification](exchange_closure.py) · [Lean certificate](ExchangeClosure.lean)
-
-The incidence tables, the 50 offsets and the forced sum identity have Lean certificates. The reductions from validity and from arbitrary exterior masks are written proofs. Running `python -B research/fonollosa/exchange_closure.py` also recomputes the seven powers of two modulo 127 and all seven deletions. Their best losses are $1/2$ and zero, respectively. The proof switches pairs in the original set and never assumes that deleting a label preserves its optimal loss.
+The incidence tables, the packing certificates and the forced sum identity have Lean certificates. The reductions from validity and from arbitrary exterior masks are written proofs. Running `python -B research/fonollosa/exchange_closure.py` also recomputes the seven powers of two modulo 127 and all seven deletions. Their best losses are $1/2$ and zero, respectively. The proof switches pairs in the original set and never assumes that deleting a label preserves its optimal loss.

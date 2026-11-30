@@ -88,7 +88,8 @@ example {m : ℕ} (hm : 0 < m) (S : Finset (ZMod m))
             "UniformIncidence.lean": ("", ["UniformIncidence.three_faces_table"]),
             "ExchangeClosure.lean": ("", ["ExchangeClosure.mixed_table", "ExchangeClosure.one_table",
                                          "ExchangeClosure.second_profiles", "ExchangeClosure.two_table",
-                                         "ExchangeClosure.fifty_offsets", "ExchangeClosure.forced_sum"]),
+                                         "ExchangeClosure.fifty_offsets", "ExchangeClosure.packing_ceiling_certificate",
+                                         "ExchangeClosure.forced_sum"]),
             "ComplementaryLayers.lean": ("", ["ComplementaryLayers.through_forty",
                                              "ComplementaryLayers.endpoints"]),
         }
