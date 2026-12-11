@@ -1,5 +1,18 @@
 # Partial results on the refined BMV lower bound
 
+## Finite lengths and the planar comparison
+
+**The general case remains open.** Put $A=e^H,B=e^K$ and take the smaller count first, $r=n/m\le1$. The target is the mean real word trace $\mathcal A_{n,m}\ge\operatorname{Tr}\exp(nH+mK)$. A stronger target replaces the right side by $\operatorname{Tr}C_r^m$, $C_r=A^{r/2}BA^{r/2}$. The planar gap $\Delta_r(u)$ compares the squared upper tails of the word functional and this product at threshold $u$. Nonnegativity at all thresholds suffices for $m\ge2$.
+
+* **[Neighborhood.md](Neighborhood.md)** proves the original bound for every pair of positive counts simultaneously on an open neighborhood of each commuting positive definite pair with simple spectra and no three collinear joint spectral points. The neighborhood allows changes of both matrices, arbitrary directions and arbitrarily different rates at which entries vanish. The planar test holds locally uniformly on compact ratio intervals in $(0,1]$. See desk #2397575, #2397585, #2397608 and the [shorter fixed-direction proof](UniformPerturbation.md) in #2397105, #2397119, #2397131.
+* **[RareTails.md](RareTails.md)** proves the full planar comparison for all thresholds at sufficiently small positive ratios for every fixed pair, without any simplicity assumption (#2397826).
+* **[StrictEdge.md](StrictEdge.md)** proves the strict support bound after removing common eigenvectors (#2397900). For any fixed pair it confines possible planar failures to $\eta\le r\le1$, $\epsilon<u<\lambda_{\max}(C_r)-\epsilon$ on the remaining block. It proves the stronger product comparison for all sufficiently long words. The constants and length threshold depend on the matrices.
+* **[RealPencil.md](RealPencil.md)** reduces the all-threshold problem to a real integral over $sA+B$ (#2396842). The sign in the remaining region is unresolved. An exact integer example rules out one monotonicity proof (#2396752).
+
+These are written arguments. Run `python -B check_deformation.py` here to verify the integer obstruction. With NumPy, run `python -B probe_tail.py` to compare the integral against the explicit two-dimensional density and probe real symmetric examples. The numerical checks test formulas and search for violations. They cannot certify a universal sign.
+
+## Earlier results
+
 **[AllLongWords.md](AllLongWords.md) removes the simplicity hypothesis.** For each fixed positive definite pair, the refined BMV lower bound holds for every sufficiently large total length, uniformly over the two positive counts. It is strict for noncommuting pairs. The proof combines a complex inverse function with the [rare-letter argument](LongWords.md#rare-letters). It is a written theorem with a matrix-dependent threshold. Desk notes #2395184 and #2395207 contain the argument.
 
 [FiniteMoments.md](FiniteMoments.md) gives two finite integral reductions and exact obstructions to pointwise comparisons (#2395972, #2395997). Its stronger upper-tail comparison holds through second order at commuting pairs and at all amplitudes for two-level $A$ (#2396140, #2396191, correction #2396201). Run `python -B check_integrals.py` in this directory to check the series arithmetic and 132 second variations. [IntegralChecks.lean](IntegralChecks.lean) checks the radial inequalities given the scalar sine bounds and the final inequalities for the two obstructions. The full analytic arguments are on paper.
