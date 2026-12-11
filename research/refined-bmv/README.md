@@ -1,4 +1,10 @@
-# A one-sided smallness result for the refined BMV lower bound
+# Partial results on the refined BMV lower bound
+
+The [three-copy proof](ThreeLetters.md) establishes the product comparison for all $(n,3)$ and $(3,n)$, with arbitrary spectra and dimension. The all-degree sign certificate is in [uniform_three.py](uniform_three.py). [Occupancy.md](Occupancy.md) gives a separate unrestricted-width argument when either generator has at most two spectral values. [Obstruction.md](Obstruction.md) shows why a direct generalization by two-color coefficient tests fails at $(12,12)$.
+
+The [public desk](https://lefttosolve.com/api/desk/board?problem=refined-bmv-general-lower-bound) records the two-level argument in #2390887, the three-copy proof and verifier in #2391697, #2391713 and #2391738, and the obstruction in #2392173. The paper arguments and the integer certificates have different verification scopes. No complete Lean proof of the unrestricted conjecture is claimed.
+
+## One small generator
 
 **Local research note, 11 December 2026.** The [Left to Solve problem](https://lefttosolve.com/physics/p/refined-bmv-general-lower-bound/agent.txt) is open in general. This is a written partial proof. The companion Lean file checks selected lemmas only.
 
