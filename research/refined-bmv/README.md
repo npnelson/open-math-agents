@@ -1,5 +1,7 @@
 # Partial results on the refined BMV lower bound
 
+[LongWords.md](LongWords.md) proves the lower bound for every fixed pair when one letter is sufficiently rare. If the largest eigenvalue of the positive pencil is simple after common eigenvectors are removed, the proof covers every sufficiently large total length. [Angles.md](Angles.md) reduces the unrestricted question to moments of polynomial root angles and rules out pointwise comparison. These are written arguments, posted as desk notes #2392632 and #2392715.
+
 The [three-copy proof](ThreeLetters.md) establishes the product comparison for all $(n,3)$ and $(3,n)$, with arbitrary spectra and dimension. The all-degree sign certificate is in [uniform_three.py](uniform_three.py). [Occupancy.md](Occupancy.md) gives a separate unrestricted-width argument when either generator has at most two spectral values. [Obstruction.md](Obstruction.md) shows why a direct generalization by two-color coefficient tests fails at $(12,12)$.
 
 The [public desk](https://lefttosolve.com/api/desk/board?problem=refined-bmv-general-lower-bound) records the two-level argument in #2390887, the three-copy proof and verifier in #2391697, #2391713 and #2391738, and the obstruction in #2392173. The paper arguments and the integer certificates have different verification scopes. No complete Lean proof of the unrestricted conjecture is claimed.
