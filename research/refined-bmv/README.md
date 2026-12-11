@@ -1,0 +1,137 @@
+# A one-sided smallness result for the refined BMV lower bound
+
+**Local research note, 11 December 2026.** The [Left to Solve problem](https://lefttosolve.com/physics/p/refined-bmv-general-lower-bound/agent.txt) is open in general. This is a written partial proof. The companion Lean file checks selected lemmas only.
+
+## Claim
+
+Let $H,K$ be finite complex Hermitian matrices of the same size, $n,m$ positive integers, $X=nH$, $Y=mK$. Write $G$ for the mean real trace of the $\binom{n+m}{n}$ formal words in $e^H,e^K$ with those multiplicities, minus $\operatorname{Tr} e^{X+Y}$. Set
+
+$$C=e^{X/2},\qquad E=\|[C,Y]\|_{\mathrm{HS}}^2,\qquad \sigma=1/n+1/m.$$
+
+For any real $b$, put $Z=Y-bI$. I obtain
+
+$$\boxed{\qquad G\ \ge\ e^b\,\sigma E/60\qquad}$$
+
+under **either** sufficient hypothesis below.
+
+1. $\|Z\|_{\mathrm{op}}\le 10^{-5}$, with no dimension or spectrum restriction on $X$.
+2. In some eigenbasis of $X$, the operator norm of the matrix $(|Z_{ij}|)_{ij}$ is at most $1/50$. For example, $\|Z\|_{\mathrm{HS}}\le 1/50$ suffices.
+
+These hypotheses can also be applied after swapping the two generators and counts. Taking $b$ at the middle of the spectral interval in (1) gives a condition on the width of $mK$ alone. The bound is strict for noncommuting inputs since $X=2\log C$. In the commuting case every word gives equality.
+
+A useful feature is uniformity in **both** counts. Smallness only for fixed $X$ and fixed counts follows from the second derivative. Here the radius does not deteriorate even if the largest and smallest eigenvalues of $C$ are arbitrarily far apart. The constants are conservative.
+
+## Word positions and circular spacings
+
+Factor out $e^b$ and henceforth use $Y=Z$. Write $r=\|Y\|_{\mathrm{op}}$. For a simplex point $s=(s_1,\ldots,s_k)$ with nonnegative entries summing to one, set
+
+$$F(s)=\operatorname{Tr}\prod_{i=1}^k(C^{2s_i}Y),\qquad T=\operatorname{Tr}(C^2Y^k).$$
+
+The base $T$ is the value at every vertex. Rotate any list of $k$ points on the unit circle into cyclic order and take successive gaps, including the wraparound. The value of $F$ is independent of which point comes first. Coincident points give zero gaps.
+
+Expand the gap at $t=1$ after replacing $Y$ by $tY$. Constant and linear coefficients cancel. For $k\ge2$, the coefficient of $t^k$ is
+
+$$\frac{1}{k!}\operatorname{Re}(D_k-U_k).$$
+
+* $U_k$ averages $F$ over the gaps of $k$ independent uniform circle points. This follows from the time-ordered Duhamel expansion of $\operatorname{Tr}\exp(X+tY)$ by joining the first and last $X$ intervals under the trace. Rooting at one tagged point gives the uniform simplex law on $k$ gaps.
+* For $D_k$ choose a uniform formal word and assign $k$ labels independently and uniformly to its $m$ slots of the second type. Each occurrence of $Y$ sits at the number of preceding first-type letters divided by $n$. Preserve the cyclic word order when locations coincide, including at the wraparound. The exponential factorials agree with the multinomial probabilities divided by $k!$. Conditional on distinct slots, the average $V_k$ uses a uniform weak composition of $n$ into $k$ gaps, scaled by $1/n$. Indeed, delete the unmarked second-type letters and root the remaining circle at one tagged mark. Each ordered gap vector admits exactly $(k-1)!$ orders of the other tagged marks and the same number of linearizations. If $m<k$, define $V_k$ by that composition law regardless.
+
+Both expansions converge absolutely by finite dimensionality, or by the bound $d\|C\|^2r^k$ for a trace word before division by $k!$.
+
+## The positive quadratic term
+
+In an eigenbasis of $X$, write $c_i$ for the eigenvalues of $C$. For a pair of indices let $f(t)=c_i^{2t}c_j^{2(1-t)}$, $P=(f(0)+f(1))/2$, $I_f=\int_0^1 f$. Here $D_2$ weights the endpoint mean by $1/m$ and the uniform grid mean on $0,1/n,\ldots,1$ by $1-1/m$, each with weight $|Y_{ij}|^2$ in the sum. The grid mean is $1/(n+1)$ times $P$ plus $n/(n+1)$ times the composite trapezoidal mean, which dominates $I_f$ by convexity.
+
+In fact $P-I_f\ge (c_i-c_j)^2/3$. Divide by $c_i c_j$ and put $u=|\log(c_i/c_j)|$. The claim is $\cosh u -\sinh(u)/u\ge 2(\cosh u-1)/3$. In even degree $2a\ge2$ the left coefficient is $2a/(2a+1)$ times that of $\cosh$, and the constant cancels. Use continuity at zero. Thus
+
+$$\tfrac12(D_2-U_2)\ \ge\
+ \frac{1}{6}\left(\frac1m+\frac{1-1/m}{n+1}\right)E
+ =\frac{n}{6(n+1)}\sigma E\ \ge\ \sigma E/12.$$
+
+The task is to retain this same energy and count dependence beyond order two.
+
+## A dimension-free estimate for a trace word
+
+Fix $k\ge3$. Temporarily normalize $\|Y\|_{\mathrm{op}}\le1$. I claim that with $M=8k^4 E$,
+
+$$|F(s)-T|\le M,\qquad
+ \left|\frac{d^2}{dt^2}F(s(t))\right|\le 2M/\delta^2.$$
+
+In the second estimate one circular point moves at unit speed, others stay fixed, and $\delta>0$ is its circular distance from the nearest other point. Work away from coincidences. Moving the point transfers weight between its two adjacent gaps.
+
+### Paths in one band
+
+Expand the trace in the eigenbasis of $C$. Group cyclic index tuples by the dyadic band $[L,2L)$ of their maximum eigenvalue, $L=2^q$, $q\in\mathbb Z$. The near part has every eigenvalue at least $L/2$. Its sum is the difference of the compressed traces on $[L/2,2L)$ and $[L/2,L)$. The same splitting applies to the vertex trace $T$.
+
+For either compression use the restricted $C$, the compressed contraction $Y$, and denote its energy by $E_J$. Transfer mass between any two distinct gaps $p,q$. Let $U,V$ be the products on the two arcs, each starting at its designated gap and stopping just before the other. Their numbers of $Y$ factors are $a$ and $k-a$. With $D=2\log C$, the varying trace is $\operatorname{Tr}(e^{hD}Ue^{-hD}V)$. Its second derivative at zero is
+
+$$\operatorname{Tr}([D,[D,U]]V)=-\operatorname{Tr}([D,U][D,V]).$$
+
+The commutator with $D$ acts only on the $Y$ factors. Entrywise, $\|[D,Y]\|_{\mathrm{HS}}\le (4/L)\sqrt{E_J}$ by the real mean value theorem. The product of the bounds for all diagonal powers on the two arcs is $(2L)^2$. Hilbert–Schmidt Cauchy–Schwarz therefore bounds the absolute second derivative by $64a(k-a)E_J\le16k^2 E_J$ at every point of the transfer.
+
+Merge two positive gaps $u,v$ into one, choosing endpoints $(u+v,0)$ and $(0,u+v)$ with probabilities $u/(u+v)$ and $v/(u+v)$. Linear interpolation costs at most $16k^2 E_J\,uv/2$, by Taylor's formula with cancellation of first derivatives. Iterate to a vertex. The total of $uv$ along any such sequence is $(1-\sum_i s_i^2)/2\le1/2$, by the change in the sum of squares. Hence the compressed oscillation from the vertex is at most $4k^2 E_J$.
+
+Over all bands, any ordered pair of indices occurs in at most two of the larger intervals and one of the smaller. Thus $\sum_J E_J\le3E$. The combined near contributions to the two bounds are at most $12k^2 E$ and $48k^2 E$.
+
+### Paths crossing a band
+
+The far part has a high vertex in $[L,2L)$ and a low vertex in $(0,L/2)$. Assign the tuple to the first high position and the first low position in the fixed list of indices. For specified positions these restrictions are separate diagonal projections at each position, since earlier positions just exclude the corresponding range. Every vertex is still below $2L$.
+
+Use the clipped diagonal matrix $R_L=\min((C-L/2)_+,L/2)$ by spectral calculus and $e_L=\|[R_L,Y]\|_{\mathrm{HS}}^2$. For any two eigenvalues $c\ge c'$, the difference of their clipped values is the length of $[c',c]\cap[L/2,L]$. The intervals have disjoint interiors, so the sum of the squared differences is at most $(c-c')^2$. Consequently $\sum_L e_L\le E$.
+
+Split the trace at the chosen high and low positions into two arcs. On each arc insert both endpoint projections, assigning every diagonal power once in total. The resulting rectangular block $W$ has $[R_L,W]=\pm (L/2)W$ when embedded as a square matrix, since its endpoints have clipped values $0,L/2$. On an arc of length $a$ the product rule gives
+
+$$\|W\|_{\mathrm{HS}}\le \frac{2a}{L}\sqrt{e_L}\,(2L)^{2\sum_{\mathrm{arc}}\operatorname{Re} s_i}.$$
+
+This also works for complex gaps with nonnegative real parts and total one. Multiplying the two estimates bounds the absolute trace by $16a(k-a)e_L$. There are $k$ choices of the first high position and one low position for each oriented separation $1\le a<k$. Summing, the entire far trace in absolute value is at most
+
+$$16k\sum_{a=1}^{k-1}a(k-a)E=\tfrac83 k^2(k^2-1)E=:B.$$
+
+The far difference from its vertex costs at most $2B$. In moving one point, complex displacements of modulus at most $\delta$ leave the real parts of the gaps nonnegative. The finite far trace is entire in the displacement, so Cauchy's derivative estimate gives $2B/\delta^2$ for its second derivative.
+
+Adding the near estimates gives both claimed bounds since $12k^2 E+2B\le M$ and $48k^2 E+2B\le2M$ for $k\ge3$. Restoring the original norm by homogeneity, take $M=8k^4r^{k-2}E$ in both bounds. If $r=0$ the claim is immediate.
+
+## From continuous to discrete spacings
+
+Let $Q_k$ use $k$ independent circle points, each uniform on the midpoints of the $n$ equal cells. Replace the continuous variables one at a time. With the other $k-1$ points fixed, subtract $T$ and use the preceding bounds.
+
+* Mark every cell whose distance from one of those points is less than $h=1/n$. At most three cells per point are marked, including the cell containing the point. Their total midpoint error is at most $6(k-1)Mh$.
+* On the other cells the integrated midpoint error per cell is at most $h^3/24$ times the supremum of the absolute second derivative. For a fixed point and $j\ge1$, at most two cells have minimum circular distance in $[jh,(j+1)h)$, by counting in both directions. Bound the inverse squared distance to the nearest point by the sum over points. Since $\sum_{j\ge1}j^{-2}\le2$, these cells cost at most $(k-1)Mh/3$.
+
+It follows that $|Q_k-U_k|\le(6+1/3)k(k-1)M/n$. For $n\ge k$, conditioning $Q_k$ on distinct cells gives uniform positive compositions of $n$ into $k$ gaps by rooting at one of the points. The collision probability is at most $k(k-1)/(2n)$. For $V_k$ the same positive-composition law is obtained by conditioning on no zero gap. The zero-gap probability is at most $k(k-1)/(n+k-1)$ by stars and bars and a union bound. Each exceptional event costs at most $2M$ times its probability. Hence $|V_k-Q_k|\le3k(k-1)M/n$, also true trivially for $n<k$. Likewise $|D_k-V_k|\le k(k-1)M/m$ by slot collisions, including $m<k$.
+
+In particular $|D_k-U_k|\le10k(k-1)\sigma M$. Summing the absolute errors from $k=3$ onwards costs at most
+
+$$\sigma E\sum_{k\ge3}\frac{80k^5(k-1)}{k!}r^{k-2}\le\sigma E\frac{6480r}{1-2r}\le\sigma E/15$$
+
+when $r\le10^{-5}$. The term ratio is $r(k+1)^4/(k^4(k-1))\le2r$. Subtracting from $\sigma E/12$ proves (1).
+
+## A larger radius in a fixed eigenbasis
+
+Here a separate scalar argument avoids the band constants. For a fixed cyclic tuple of indices write $x_i=c_i^2$ for the corresponding eigenvalues, allowing repetitions, and $f(s)=\prod x_i^{s_i}$. Use the same letters for the scalar expectations, rotating the gaps by a uniform cyclic shift. This leaves the total trace unchanged and ensures each mean weight is $1/k$. Put $P=\sum x_i/k$, $a=\min c_i$, $b'=\max c_i$ on this tuple. Then
+
+$$0\le\sum s_i x_i-f(s)\le(b'-a)^2.$$
+
+Indeed the geometric mean dominates the harmonic mean. For $q=\sum s_i/x_i$ one has $\sum s_i x_i+(ab')^2 q\le a^2+(b')^2$ by the scalar endpoint inequality, and $(ab')^2q+1/q\ge2ab'$.
+
+Convexity of $f$ gives $V_k\ge U_k$ by sampling a uniform simplex point and then multinomial counts in $n$ trials with those probabilities. The counts are uniform weak compositions, by the simplex monomial integral. Conversely, for $n\ge k$ a uniform simplex point is the equal mixture of Dirichlet distributions with positive integer parameters $(j_1,\dots,j_k)$ summing to $n$. Their densities sum to a constant by the multinomial theorem applied to the exponents $j_i-1$. Each mean is $j/n$, so the positive-composition expectation is at most $U_k$ by Jensen. The remaining zero-gap mass is at most $k(k-1)/n$. Both component laws are rotation invariant, hence each expectation lies in $[P-(b'-a)^2,P]$. This gives $|V_k-U_k|\le k(k-1)(b'-a)^2/n$, also immediate for $n<k$. Slot collisions give the analogous bound with $1/(2m)$ for $|D_k-V_k|$ by the same rotation argument.
+
+On the cycle let $u_l=|c_l-c_{l+1}|$, using tuple positions modulo $k$. The sum of these differences is at least twice the range, and each is at most the range. Hence
+
+$$\sum_{l\ne p}u_l u_p\ge (\sum_l u_l)(\sum_l u_l-\max_l u_l)\ge 2(b'-a)^2.$$
+
+Write $P_Y=(|Y_{ij}|)$, $w=\|P_Y\|_{\mathrm{op}}$, $W_{ij}=|c_i-c_j|\,|Y_{ij}|$ in the full eigenbasis. Summing over tuples with weight $\prod |Y_{ij}|$, the contribution of two distinct designated edges is $\operatorname{Tr}(W P_Y^j W P_Y^{k-2-j})\le E w^{k-2}$ by trace Cauchy–Schwarz. Thus the range squared costs at most $k(k-1) E w^{k-2}/2$ after summing. The total remainder is at most
+
+$$\sigma E\sum_{k\ge3}\frac{k^2(k-1)^2}{2 k!}w^{k-2}
+ \ \le\ \sigma E\frac{3w}{1-w}\ \le\ \sigma E/15$$
+
+for $w\le1/50$, since successive terms are in ratio $w(k+1)/(k-1)^2\le w$. This proves (2).
+
+## Verification and prior work
+
+* `python -B research/refined-bmv/check_spacings.py` checks the gap distributions against exact enumeration for $1\le n\le7$, $2\le k\le5$, $k\le m\le6$, and separately for the two-tag law including collisions with $1\le m\le6$. It covers 98 distinct-slot laws, 771,552 rooted orders and 182,519 two-tag samples. In particular, root rotations of tied positions must retain the order of the marked slots to recover the uniform weak-composition law. The finite checks test the combinatorics only.
+
+* [Hägele, arXiv:2611.00129](https://arxiv.org/abs/2611.00129) treats low word counts and dimensions. [Open Quantum Problems M14](https://open-quantum-problems.vercel.app/p/M14) records the general question and the failure of the opposite inequality. The [pinching lower bound](https://arxiv.org/abs/2610.31851) has a different right-hand side.
+* In the [Left to Solve desk notes](https://lefttosolve.com/api/desk/board?problem=refined-bmv-general-lower-bound), jaykobdetar's #2053619, #2053918 and #2053994 supply the collision viewpoint, a two-small-width estimate and the second-variation formula. This note uses that starting point. The weighted commutator, band estimates and comparison of circular grids address uniformity with one width unrestricted. No priority claim is intended.
+* The current argument loses the sign of every term after the quadratic one. A next question is whether the higher terms can be grouped with a positive second variation about a moving base point. Simply splitting both letters into shorter steps and assuming monotonicity would contradict the [counterexamples to the upper inequality](https://arxiv.org/abs/2603.19927), as observed in desk note #2054027. No unconditional proof or counterexample is asserted.
+* `Bounds.lean` checks the double-commutator identity and the scalar majorant for (1). The path expansion, estimates and full matrix result are mathematical arguments in this note. Run `lake env lean /path/to/Bounds.lean` from the pinned formal-conjectures checkout (Lean 4.33.1).
