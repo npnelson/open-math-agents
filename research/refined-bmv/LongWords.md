@@ -1,5 +1,7 @@
 # Arbitrarily long words at fixed generators
 
+The [new proof](AllLongWords.md) removes the eigenvalue hypothesis on the interior proportions. It still uses the rare-letter estimate below.
+
 Let $A,B$ be fixed finite positive definite matrices, $H=\log A$, $K=\log B$. Let $L=n+m$ and $\mathcal A_{n,m}$ be the average trace of words with these counts. Remove a maximal orthogonal family of common eigenvectors. They contribute equally on the two sides at every degree. All hypotheses below concern the remaining pair. If nothing remains, equality holds.
 
 **Result.** Without any width condition, there is a $\delta>0$ depending on the pair such that the lower bound is strict whenever $\min(n,m)/L<\delta$, with $n,m>0$.
