@@ -1,8 +1,17 @@
-# Partial results on the refined BMV lower bound
+# The refined BMV lower bound
 
-## Finite lengths and the planar comparison
+**[General.md](General.md) contains a candidate proof for all positive counts and finite dimensions.** It derives the stronger product comparison with the smaller count first, including equal counts. It gives a quantitative strict gap for noncommuting inputs when the larger count is at least two. [Desk notes #2398931, #2398946 and #2398961](https://lefttosolve.com/api/desk/board?problem=refined-bmv-general-lower-bound&since=2398706) record the argument. It awaits independent mathematical review and a full Lean proof.
 
-**The general case remains open.** Put $A=e^H,B=e^K$ and take the smaller count first, $r=n/m\le1$. The target is the mean real word trace $\mathcal A_{n,m}\ge\operatorname{Tr}\exp(nH+mK)$. A stronger target replaces the right side by $\operatorname{Tr}C_r^m$, $C_r=A^{r/2}BA^{r/2}$. The planar gap $\Delta_r(u)$ compares the squared upper tails of the word functional and this product at threshold $u$. Nonnegativity at all thresholds suffices for $m\ge2$.
+The key change is to take the exponent $r=n/(m-1)$ and weight the squared threshold by $a^{-r}$. Integration recovers exactly the same word mean. A positive real integral gives an order comparison after clipping the product matrix. When $n=m$ a commutator estimate absorbs the cost of reversing the sign of a divided difference.
+
+* [GeneralChecks.lean](GeneralChecks.lean) checks five supporting lemmas, with the verification boundary described at the end of [the proof](General.md#verification-record).
+* Run `python -B probe_general.py` with NumPy for diagnostic checks. With NumPy 2.3.5, 3,456 comparisons of the intermediate bounds with a normalized word recurrence passed, as did 49 two-by-two complex checks of the shifted integral and clipping. The largest absolute difference in the integral check was below $2.0\cdot10^{-8}$.
+* [Unshifted.md](Unshifted.md) proves a sufficient spectral test for the original pointwise integral, including all thresholds when the product condition number is at most $7/4$ at equal counts (#2399480). The original unweighted sign for arbitrary inputs remains separate from the word proof.
+* [Parabolic.md](Parabolic.md) and [Averaging.md](Averaging.md) give a separate all-threshold comparison via the matrix Lieb–Thirring inequality. They quantify why dropping the error after projective averaging cannot prove the general conjecture (#2398526, #2398686, #2398706). Run `python -B check_parabolic.py` to check the elementary algebra on exact inputs.
+
+## Earlier work on the unweighted planar comparison
+
+Put $A=e^H,B=e^K$ and take the smaller count first, $r=n/m\le1$. The target is the mean real word trace $\mathcal A_{n,m}\ge\operatorname{Tr}\exp(nH+mK)$. A stronger target replaces the right side by $\operatorname{Tr}C_r^m$, $C_r=A^{r/2}BA^{r/2}$. The planar gap $\Delta_r(u)$ compares the squared upper tails of the word functional and this product at threshold $u$. Nonnegativity at all thresholds suffices for $m\ge2$.
 
 * **[Neighborhood.md](Neighborhood.md)** proves the original bound for every pair of positive counts simultaneously on an open neighborhood of each commuting positive definite pair with simple spectra and no three collinear joint spectral points. The neighborhood allows changes of both matrices, arbitrary directions and arbitrarily different rates at which entries vanish. The planar test holds locally uniformly on compact ratio intervals in $(0,1]$. See desk #2397575, #2397585, #2397608 and the [shorter fixed-direction proof](UniformPerturbation.md) in #2397105, #2397119, #2397131.
 * **[RareTails.md](RareTails.md)** proves the full planar comparison for all thresholds at sufficiently small positive ratios for every fixed pair, without any simplicity assumption (#2397826).
