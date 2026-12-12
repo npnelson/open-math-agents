@@ -1,6 +1,6 @@
 # A countable word criterion for the planar input
 
-**Scope.** This is a written continuation of [the Lean equivalence](AlgebraicReduction.lean). It gives another way to attack the remaining theorem and checks two infinite families directly. [Dinh, Le and Vuong, Theorem 3.1](https://arxiv.org/html/2610.31851v1#S3) already implies the entire criterion. The goal here is an elementary route to that input.
+**Scope.** The [countable reduction](CountableReduction.lean) gives a sufficient condition for both BMV bounds and [the grid reduction](GridReduction.lean) restricts testing to rational inputs. [Dinh, Le and Vuong, Theorem 3.1](https://arxiv.org/html/2610.31851v1#S3) implies the signs in a pinched basis. [CutMoments.md](CutMoments.md) gives a separate written derivation of all the signs, with the correction for an arbitrary basis inside repeated levels. The general implication is checked in Lean. The all-degree sign proof is pending formalization.
 
 ## 1. Extract a two-index array from word traces
 
@@ -113,8 +113,27 @@ $$
 $$
 in the $A$ basis. This handles $(a-l)(R-a)$ by a positive rescaling. More generally any strictly positive quadratic $f$ on the interval is the square of an affine function plus a nonnegative multiple of $(a-l)(R-a)$. Interpolate $\sqrt{f(l)}$ and $-\sqrt{f(R)}$ by a line and subtract its square. The remainder vanishes at both endpoints and is positive at the line's interior zero. Use $f+\varepsilon$ and let $\varepsilon$ decrease to zero for nonnegative $f$.
 
-## Remaining direct proof and checks
+## 6. What is proved in Lean
 
-These arguments cover (1) whenever $\alpha+\beta\le2$ or $\gamma+\delta\le1$. A direct proof still needs $\alpha+\beta\ge3$ and $\gamma+\delta\ge2$ simultaneously. The first such terms contain three occurrences of $A$ and four of $B$. The universal criterion is equivalent to a known geometric result. The boundary cases alone do not imply it.
+[CountableReduction.lean](CountableReduction.lean) gives both bounds from (1) for each positive diagonal first matrix and positive definite second matrix in dimension $d$, on some enclosing positive box. It uses the actual diagonal of the second matrix. [BernsteinPositive.lean](BernsteinPositive.lean) passes through two successive coefficient limits for the finite combinations of line powers. No continuity of the abstract extension on all tests is assumed.
 
-Only the scalar square and its matrix summation in §5 are included in the extra Lean modules. The passage from words to (2), the convexity argument and the countable criterion are written mathematics. Run `python -I check_word_criterion.py` to reproduce 9,408 exact signs on 12 real symmetric inputs, 588 pencil identities and 168 checks of the two densities. The signs cover degrees up to six in each coordinate, with three commuting inputs and nine noncommuting inputs. These finite checks cannot substitute for the universal sign condition.
+[SegmentSigns.lean](SegmentSigns.lean) proves (1) for $\gamma=\delta=0$ at arbitrary first degree. [QuadraticSigns.lean](QuadraticSigns.lean) proves (1) for $\alpha+\beta\le2$ at arbitrary second degree on a box containing both spectra. This includes the exchange of the letters, the two-sided density estimates for the hinge, its integral against every power, and all subsequent differences. [MixedReduction.lean](MixedReduction.lean) therefore only asks for $\alpha+\beta\ge3$ and $\gamma+\delta\ge1$. Section 4 above also handles $\gamma+\delta=1$ on paper. For a basis with nondiagonal compressions include the vertical contributions in [equation (5) of CutMoments.md](CutMoments.md#2-the-endpoint-correction-and-the-marked-pencil).
+
+## 7. A finite rational stage
+
+For $n>0$ take the grid $\{h/n:h\in\mathbb Z,\ |h|\le n^2\}$. Choose a scalar $r$, a real vector $x$ of length $d$, and the real and imaginary entries of a $d\times d$ matrix $Z$ from that grid. Form
+$$
+ l=r^2,\qquad a_i=l+x_i^2,\qquad B=lI+ZZ^*,\qquad
+ R=1+l+\sum_i a_i+\mathrm{Tr}(B).
+$$
+Check (1) at $\alpha+\beta=\gamma+\delta=n$. Each stage is finite and uses only rational operations, even for complex entries. The formal definition [FiniteStage](FiniteStages.lean) uses pairs of bounded naturals for each signed numerator and quantifies over natural indices with these two sum constraints. The bound on the number of distinct parameter choices is $(2n^2+1)^{1+d+2d^2}$, each with $(n+1)^2$ signs. This is an existence criterion, with rapid growth in the cost of enumeration. If $r=0$, the resulting semidefinite case also follows in the written argument by letting a positive $r$ decrease to zero.
+
+**Why an unbounded set of passing stages suffices.** Every positive input is represented with real parameters by choosing a common positive floor and taking square roots. The trace bound encloses both spectra. A failure at a fixed quadruple persists on all sufficiently fine approximating grids by continuity at the fixed degrees. At any one such grid point, multiplication by
+$$
+ (R-l)=(a-l)+(R-a)=(b-l)+(R-b)
+$$
+elevates either degree without introducing negative coefficients. Thus a failing sign forces some failing sign at every higher balanced degree on that point. The order of these steps avoids a uniform estimate in the degree. [DegreeElevation.lean](DegreeElevation.lean), [GramBox.lean](GramBox.lean) and [negative_persists](FiniteStages.lean) prove the steps. [grid_failure](GridReduction.lean) shows that a violation of the target would force a failed test in its dimension at every sufficiently large stage. A failed test by itself would only refute that stage.
+
+## Exact diagnostics
+
+Run `python -I check_word_criterion.py` to reproduce 9,408 exact signs on 12 real symmetric inputs, 588 pencil identities and 168 checks of the two densities. The signs cover degrees up to six in each coordinate, with three commuting inputs and nine noncommuting inputs. These finite checks cannot substitute for the universal sign condition.

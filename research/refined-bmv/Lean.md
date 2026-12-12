@@ -59,7 +59,16 @@ The coefficients may have either sign. [PositiveExtension.lean](PositiveExtensio
 
 The [earlier fork version](https://github.com/npnelson/open-math-agents/tree/5ddfdff6fa4fc0755d3bfd2ed0fcf6089fcf76d1/research/refined-bmv) remains available. A [parallel npnelson worktree](https://lefttosolve.com/api/desk/board?problem=refined-bmv-general-lower-bound&since=2451469) reports an all-real Euler-product construction and a transfer via one-sided differences of the density. [Note 2452945](https://lefttosolve.com/api/desk/board?problem=refined-bmv-general-lower-bound&since=2452944) also reports a reduction to ordinary power projections there. The files here implement the rational beta product and two forward differences of a primitive. The two worktrees share the earlier package and operator.
 
-[WordCriterion.md](WordCriterion.md) turns this into a countable family of tests in word traces. [SegmentHinge.lean](SegmentHinge.lean) and [OrthogonalHinge.lean](OrthogonalHinge.lean) verify the exact square and matrix comparison used for quadratic weights in §5. These two modules are separate from the conditional proof. The full countable reduction and its other boundary cases are written arguments.
+## The word and grid reductions
+
+[WordCriterion.md](WordCriterion.md) gives the formulas and the verification boundaries. [CountableReduction.lean](CountableReduction.lean) deduces the target and the quantitative bound from four-index differences of explicit word averages. The construction uses the actual diagonal entries of the second matrix. [BernsteinLimits.lean](BernsteinLimits.lean) proves scalar convergence directly in an algebraic dual. [BernsteinBox.lean](BernsteinBox.lean) and [BernsteinPositive.lean](BernsteinPositive.lean) take the two limits in succession.
+
+* [SegmentSigns.lean](SegmentSigns.lean) proves all signs at second degree zero.
+* [HingeDensity.lean](HingeDensity.lean) and [HingeUpper.lean](HingeUpper.lean) compare each hinge for arbitrary real diagonal multipliers. [AffinePencil.lean](AffinePencil.lean) and [SquareWords.lean](SquareWords.lean) handle the exchanged letters and both marked positions. [DensityMoments.lean](DensityMoments.lean) verifies the normalization after integrating against a power. [QuadraticSigns.lean](QuadraticSigns.lean) proves the entire first-degree-at-most-two family for all second degrees. The unresolved signs in [MixedReduction.lean](MixedReduction.lean) have first degree at least three and second degree at least one.
+* [GridReduction.lean](GridReduction.lean) shows that for each fixed dimension it suffices to pass [FiniteStage](FiniteStages.lean) for arbitrarily large integers. This is a different sufficient assumption. It has no quantification over matrices with arbitrary real entries. Lean treats the entries as casts and quotients in the real and complex fields. An executable rational decision procedure is outside the verified result. The grid still grows exponentially in the number of matrix entries.
+* [CutMoments.md](CutMoments.md) gives a written proof for every degree by residues at the levels of the first spectrum. [MarkedPencil.lean](MarkedPencil.lean) proves reconstruction given pole coefficients matching the specified coefficient of the marked trace polynomial. Identifying those coefficients from the resolvent and proving positivity of the resulting moment sequence remain open in Lean. The recurrence and exact checks are separate from the formal proof.
+
+The mixed and grid reductions are sufficient conditions. The equivalences above for smooth, power and algebraic projections use their own hypotheses and do not assert equivalence between BMV and a particular grid test.
 
 ## How the checked deductions fit
 
@@ -70,7 +79,7 @@ The [earlier fork version](https://github.com/npnelson/open-math-agents/tree/5dd
 
 ## Reproduce
 
-The local build used Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` from the project's `formal-conjectures` environment. The 75 modules below define the verification set. Other Lean files in the directory record earlier experiments and are outside this check. Start in this directory, with `lean` on PATH and `LEAN_PATH` already set to the pinned Mathlib build and its dependencies. The following PowerShell commands use a fresh temporary output directory.
+The local build used Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` from the project's `formal-conjectures` environment. The 105 modules below define the verification set. Other Lean files in the directory record earlier experiments and are outside this check. Start in this directory, with `lean` on PATH and `LEAN_PATH` already set to the pinned Mathlib build and its dependencies. The following PowerShell commands use a fresh temporary output directory.
 
 ```powershell
 $out = New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid()))
@@ -89,6 +98,13 @@ $modules = @(
   'SmoothPlanar WeightedLayers SmoothPowers SmoothSplit SmoothLayer SmoothComparison SmoothReduction'
   'TaylorMoment PolynomialProjection MomentReduction PositiveExtension AlgebraicReduction'
   'SegmentHinge OrthogonalHinge'
+  'BernsteinLimits BernsteinBox MomentFunctional WordMoments BernsteinPositive BoxDifferences RidgeMoments CountableReduction'
+  'SegmentSigns RotateDiagonal HingeDensity HingeUpper'
+  'AffinePencil SquareWords HingeIntegral DensityIntegral'
+  'DensityMoments DensityDifferences QuadraticSigns'
+  'MixedReduction DegreeElevation RationalGrid WordContinuity GramChart GramBox FiniteStages'
+  'GridReduction'
+  'CutBeta CutReconstruction MarkedPencil'
 )
 foreach ($name in ($modules -join ' ').Split(' ')) {
     & lean -j 4 -o (Join-Path $out.FullName "$name.olean") "$name.lean"
@@ -104,6 +120,6 @@ $names = ($modules -join ' ').Split(' ')
 if ($LASTEXITCODE -ne 0) { throw "Lean replay failed" }
 ```
 
-The check on this branch rebuilt and replayed the 27 additional modules in a fresh directory against the unchanged, previously replayed 48-module base. Keep the output directory on the Lean path and exclude older builds of these modules. This uses Lean's own kernel and is distinct from an independent mathematical review.
+The checks used an initial 48-module base, a fresh 27-module build against that base and a fresh 30-module build against the previous 75. The last build used seven dependency-ordered groups, with a kernel replay of each group. Keep the output directory on the Lean path and exclude older builds of these modules. This uses Lean's own kernel and is distinct from an independent mathematical review.
 
 Read the types alongside the `#print axioms` outputs. Only `propext`, `Classical.choice` and `Quot.sound` appear in those outputs. Explicit hypotheses belong to the type and are never reported as kernel axioms.
