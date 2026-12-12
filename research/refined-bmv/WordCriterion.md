@@ -1,6 +1,6 @@
 # A countable word criterion for the planar input
 
-**Scope.** The [countable reduction](CountableReduction.lean) gives a sufficient condition for both BMV bounds and [the grid reduction](GridReduction.lean) restricts testing to rational inputs. [Dinh, Le and Vuong, Theorem 3.1](https://arxiv.org/html/2610.31851v1#S3) implies the signs in a pinched basis. [CutMoments.md](CutMoments.md) gives a separate written derivation of all the signs, with the correction for an arbitrary basis inside repeated levels. The general implication is checked in Lean. The all-degree sign proof is pending formalization.
+**Scope.** The [countable reduction](CountableReduction.lean) gives a sufficient condition for both BMV bounds and [the grid reduction](GridReduction.lean) restricts testing to rational inputs. [Dinh, Le and Vuong, Theorem 3.1](https://arxiv.org/html/2610.31851v1#S3) implies the signs in a pinched basis. [CutMoments.md](CutMoments.md) gives a separate written derivation of all the signs, with the correction for an arbitrary basis inside repeated levels. The general implication and the all-degree signs are proved in Lean. [AlgebraicProof.md](AlgebraicProof.md) describes the proof.
 
 ## 1. Extract a two-index array from word traces
 
@@ -114,6 +114,8 @@ $$
 in the $A$ basis. This handles $(a-l)(R-a)$ by a positive rescaling. More generally any strictly positive quadratic $f$ on the interval is the square of an affine function plus a nonnegative multiple of $(a-l)(R-a)$. Interpolate $\sqrt{f(l)}$ and $-\sqrt{f(R)}$ by a line and subtract its square. The remainder vanishes at both endpoints and is positive at the line's interior zero. Use $f+\varepsilon$ and let $\varepsilon$ decrease to zero for nonnegative $f$.
 
 ## 6. What is proved in Lean
+
+[all_word_signs](RefinedBMV.lean) supplies (1) in all degrees, including for repeated levels. The intermediate bounds below also give separate proofs for some ranges.
 
 [CountableReduction.lean](CountableReduction.lean) gives both bounds from (1) for each positive diagonal first matrix and positive definite second matrix in dimension $d$, on some enclosing positive box. It uses the actual diagonal of the second matrix. [BernsteinPositive.lean](BernsteinPositive.lean) passes through two successive coefficient limits for the finite combinations of line powers. No continuity of the abstract extension on all tests is assumed.
 

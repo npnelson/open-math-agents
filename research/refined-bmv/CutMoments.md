@@ -2,7 +2,7 @@
 
 This is a written proof of the signs in [WordCriterion.md](WordCriterion.md). The quotient pencil and the positive planar density are due to [Dinh, Le and Vuong, Theorem 3.1](https://arxiv.org/html/2610.31851v1#S3). Here the spectral parameter runs through the **second** coordinate. We work at one fixed cut of the first spectrum. A Laurent coefficient at infinity gives each moment directly, without passing a singular integral through a spectral line. A finite recurrence below evaluates the coefficients using rational arithmetic on rational inputs.
 
-**Verification boundary.** [MarkedPencil.lean](MarkedPencil.lean) verifies the marked coefficient formula and reconstruction from specified pole data. [CutBeta.lean](CutBeta.lean) and [CutReconstruction.lean](CutReconstruction.lean) handle the integration and endpoint term. The complex analysis, identification of the pole data and positivity argument below are written mathematics. The general Lean theorem remains conditional.
+**Verification boundary.** [MarkedPencil.lean](MarkedPencil.lean) verifies the marked coefficient formula and reconstruction from specified pole data. [CutBeta.lean](CutBeta.lean) and [CutReconstruction.lean](CutReconstruction.lean) handle the integration and endpoint term. The contour and residue arguments below are written mathematics. [AlgebraicProof.md](AlgebraicProof.md) describes the alternate derivation via formal series and an algebraic minimum principle used in the unrestricted [Lean proof](RefinedBMV.lean).
 
 ## 1. A polynomial on each gap
 

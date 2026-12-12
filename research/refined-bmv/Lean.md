@@ -1,14 +1,25 @@
 # Lean verification of the refined BMV argument
 
-**The general proof is incomplete in Lean.** Start with [general_of_smooth](SmoothReduction.lean) and its hypothesis `SmoothProjections d`. The Lean proof reduces the unrestricted bound and its quantitative strengthening to a specialization of a known planar projection theorem. [Audit.lean](Audit.lean) lists the preceding results, including the older reduction. The definitions of `word` and `averageTrace` in [WordMean.lean](WordMean.lean) follow [proposed statement #217870](https://github.com/lefttosolve2/open-math-agents/pull/217870). This is local research. No upstream proof acceptance is implied.
+**[RefinedBMV.lean](RefinedBMV.lean) proves the general lower bound.** The definitions in [WordMean.lean](WordMean.lean) and the statement of `OMA.Physics.refined_bmv_general_lower_bound.main` match [proposal #217870](https://github.com/lefttosolve2/open-math-agents/pull/217870). Only positivity of dimension and counts and Hermiticity of the two complex matrices are required. There is no assumption on the spectra, words or existence of a planar representation. This is a local Lean result, pending independent review and project acceptance.
 
-## What is unconditional
+## From simple spectrum to the unrestricted bound
+
+* [AlgebraicProof.md](AlgebraicProof.md) gives the argument with a module guide. [BuildSeries.lean](BuildSeries.lean) proves `simple_series` by solving the formal eigenvector equations coefficient by coefficient and matching the reciprocal series to actual roots through determinant error bounds.
+* [SimpleSeries.lean](SimpleSeries.lean) computes a table of cut moments from those series. [AlgebraicSigns.lean](AlgebraicSigns.lean) proves positivity by a minimum argument for an isolated polynomial root, including collisions within the selected spectrum. [AlgebraicCut.lean](AlgebraicCut.lean) combines this with integration and continuity at repeated levels.
+* The resulting `all_word_signs` proves `CountableSigns d` in every dimension. [CountableReduction.lean](CountableReduction.lean) supplies `SmoothProjections d`, closing the hypothesis of [SmoothReduction.lean](SmoothReduction.lean). No independent import of the planar theorem is needed.
+* [quantitative_bound](RefinedBMV.lean) takes a spectral frame, available from [frame_exists](SpectralFrame.lean) for any Hermitian pair. For $0<n\le m$ and $m\ge2$ it proves the stronger product estimate with [gap](Reduction.lean) and the explicitly defined energy. The main theorem handles both orders and includes $n=m=1$. The identification of the energy with the commutator expression is explained in [General.md](General.md).
+
+## Equality and strictness
+
+[Equality.lean](Equality.lean) proves `lower_eq_iff` for all positive counts and `strict_lower` for noncommuting Hermitian inputs. [Rigidity.lean](Rigidity.lean) transports commutation across spectral changes of variables. [GoldenCase.lean](GoldenCase.lean) uses the symmetric product comparison at half scale for $n=m=1$. The [written equality argument](General.md#equality-for-every-pair-of-counts) explains why this case is separate. The stronger ordered product bound also has a direct statement, `ordered_product_bound`, and equality is characterized by `ordered_product_eq_iff` for $0<n\le m$ with $m\ge2$.
+
+## Earlier unconditional steps
 
 * [commuting](WordMean.lean) proves equality for commuting $H,K$ in every dimension at all counts.
 * [small_count](SmallCounts.lean) proves the requested lower bound for all Hermitian $H,K$ in every finite dimension whenever $\min(n,m)\le2$. In fact [individual](SmallCounts.lean) proves the lower bound for each individual real word trace with one or two occurrences of the first letter. The complement bijection gives the other order for the average.
 * [exact_gap_exp](ExactGap.lean) proves that at $n=m=2$ the word mean is the symmetric product trace plus $\operatorname{Tr}((AB-BA)^*(AB-BA))/3$. Thus the equal-count coefficient is sharp at two. Lean enumerates the six subsets and groups the traces using cyclicity.
 * [exponential_le_product](Reduction.lean) proves the second inequality of [General.md](General.md) for arbitrary positive counts. [alt_proved](Araki.lean) proves the Araki–Lieb–Thirring inequality in the required form for positive integer trace powers. [symmetric_product_limit](ProductLimit.lean) proves the symmetric Lie product formula by taking a local inverse of the exponential at zero.
-* [equal_finite and unequal_finite](FiniteComparison.lean) prove the stronger comparison for the explicit integrated quadratic form. This includes the coefficients $1/2$ and $(m+2)/(6m)$ and the passage between two complex eigenbases. The [sharp kernel bound](SharpKernel.lean) and [positivity of the divided differences](LoewnerGram.lean) allow repeated eigenvalues. These are unconditional lemmas about the form. Identifying a lower bound on the word mean by that form still needs analysis.
+* [equal_finite and unequal_finite](FiniteComparison.lean) prove the stronger comparison for the explicit integrated quadratic form. This includes the coefficients $1/2$ and $(m+2)/(6m)$ and the passage between two complex eigenbases. The [sharp kernel bound](SharpKernel.lean) and [positivity of the divided differences](LoewnerGram.lean) allow repeated eigenvalues. These are unconditional lemmas about the form. The smooth comparison below supplies the required estimate for the word mean.
 
 For the small-count proof, let $A=e^H,B=e^K$. Every word with two occurrences of $A$ gives, up to cyclic rotation, $AB^kAB^\ell$ with $k+\ell=m$. Use $P=B^{k/2}AB^{\ell/2}$. Positivity of $(P-P^*)^*(P-P^*)$ gives $\operatorname{Re}\operatorname{Tr}(P^2)\le\operatorname{Tr}(P^*P)$. The right side is the given word trace. The left side is the symmetric product trace with the roles reversed and exponent two. The exponential comparison finishes it.
 
@@ -24,7 +35,7 @@ For the small-count proof, let $A=e^H,B=e^K$. Every word with two occurrences of
 
 [RationalLaw.lean](RationalLaw.lean) now proves `binLaw_ratio` for every pair of positive integers $N,L$ with $r=N/L$. [GammaGrid.lean](GammaGrid.lean) derives the ratio form of Gauss multiplication from Bohr–Mollerup uniqueness. [GridMatch.lean](GridMatch.lean) matches the two sorted grids with ties. [BetaFactors.lean](BetaFactors.lean) builds the independent beta factors using a point mass for equality. [BinomialScale.lean](BinomialScale.lean) gives the support bound and the cancellation. The application uses $N=n,L=m-1$ and treats $n=m=1$ separately. [RationalReduction.lean](RationalReduction.lean) records the intermediate result with the older `SlopeTransfers` assumption.
 
-## The one remaining theorem
+## The planar projection used in the proof
 
 [general_of_smooth and quantitative_of_smooth](SmoothReduction.lean) use [SmoothProjections d](SmoothPlanar.lean). For each positive diagonal $A$ and the positive second matrix $B$ in the eigenbasis of $A$, write $a_i$ for the diagonal of $A$ and $e_i(s)$ for the eigenvalues of $sA+B$. The input gives positive $b_i$ and a finite positive measure $\zeta$ supported with the pairs $(a_i,b_i)$ in some $[l,R]^2$ with $l>0$. The only projection identity is [SmoothLine](ForwardProjection.lean). For all real $s$ and $C^2$ functions $f$,
 $$
@@ -32,7 +43,7 @@ $$
 $$
 The variable $s$ ranges over the whole real line for polynomial projections. The kernel comparison only uses $s>0$.
 
-This is a specialization of [Dinh, Le and Vuong, Theorem 3.1, equation (8)](https://arxiv.org/html/2610.31851v1#S3) with coefficients $(s,1)$. Choose $b_i$ from the eigenvalues of the compressions of $B$ to the eigenspaces of $A$. The positive spectral intervals of the two matrices fit in a common box. The paper gives one measure for all slopes. The zero-dimensional case admits the zero measure. [LogProjection.md](LogProjection.md) gives an alternative derivation. **The existence of these data has no Lean proof in this package.** All three formulations below have the same mathematical obligation.
+This is a specialization of [Dinh, Le and Vuong, Theorem 3.1, equation (8)](https://arxiv.org/html/2610.31851v1#S3) with coefficients $(s,1)$. Choose $b_i$ from the eigenvalues of the compressions of $B$ to the eigenspaces of $A$. The positive spectral intervals of the two matrices fit in a common box. The paper gives one measure for all slopes. The zero-dimensional case admits the zero measure. [LogProjection.md](LogProjection.md) gives an alternative derivation. Here the existence follows from `smooth_of_countable (all_word_signs d)`. The choice of the actual diagonal of $B$ also handles nondiagonal compressions within repeated eigenspaces.
 
 ## From smooth projections to the word mean
 
@@ -41,7 +52,7 @@ This is a specialization of [Dinh, Le and Vuong, Theorem 3.1, equation (8)](http
 * [DifferenceSwap.lean](DifferenceSwap.lean) interchanges the finite differences and the integral before taking a limit. [ForwardHinge.lean](ForwardHinge.lean) bounds the squared hinge differences by $2a^r$ and proves convergence to $2a^r$ on $a^r b<u$ and zero elsewhere, including equality. [BetaTransfer.lean](BetaTransfer.lean) proves the exact lower formula. This proof works even when the measure charges the threshold graph.
 * [WeightedLayers.lean](WeightedLayers.lean) treats the complementary weak inequality. [AtomLayers.lean](AtomLayers.lean) treats each eigenvalue pair separately. [SmoothSplit.lean](SmoothSplit.lean) proves the quadratic split and [SmoothLayer.lean](SmoothLayer.lean) identifies the integrated upper test with the monomial. [SmoothComparison.lean](SmoothComparison.lean) uses a fresh planar measure after clipping and the same scalar law on both sides. There is no requested projection at a nonsmooth function.
 
-## Equivalent tests for the open theorem
+## Equivalent formulations of the projection
 
 [MomentReduction.lean](MomentReduction.lean) proves `PowerProjections d ↔ SmoothProjections d`. The hypothesis only needs equality of the two traces and polynomial moments of the projected measure. [TaylorMoment.lean](TaylorMoment.lean) and [PolynomialProjection.lean](PolynomialProjection.lean) put the Taylor remainders of the pinched spectrum on the measure side. Both sides then give positive functionals on continuous second derivatives. Compact moment uniqueness applies without a signed-measure approximation argument.
 
@@ -64,9 +75,9 @@ The [earlier fork version](https://github.com/npnelson/open-math-agents/tree/5dd
 [WordCriterion.md](WordCriterion.md) gives the formulas and the verification boundaries. [CountableReduction.lean](CountableReduction.lean) deduces the target and the quantitative bound from four-index differences of explicit word averages. The construction uses the actual diagonal entries of the second matrix. [BernsteinLimits.lean](BernsteinLimits.lean) proves scalar convergence directly in an algebraic dual. [BernsteinBox.lean](BernsteinBox.lean) and [BernsteinPositive.lean](BernsteinPositive.lean) take the two limits in succession.
 
 * [SegmentSigns.lean](SegmentSigns.lean) proves all signs at second degree zero.
-* [HingeDensity.lean](HingeDensity.lean) and [HingeUpper.lean](HingeUpper.lean) compare each hinge for arbitrary real diagonal multipliers. [AffinePencil.lean](AffinePencil.lean) and [SquareWords.lean](SquareWords.lean) handle the exchanged letters and both marked positions. [DensityMoments.lean](DensityMoments.lean) verifies the normalization after integrating against a power. [QuadraticSigns.lean](QuadraticSigns.lean) proves the entire first-degree-at-most-two family for all second degrees. The unresolved signs in [MixedReduction.lean](MixedReduction.lean) have first degree at least three and second degree at least one.
+* [HingeDensity.lean](HingeDensity.lean) and [HingeUpper.lean](HingeUpper.lean) compare each hinge for arbitrary real diagonal multipliers. [AffinePencil.lean](AffinePencil.lean) and [SquareWords.lean](SquareWords.lean) handle the exchanged letters and both marked positions. [DensityMoments.lean](DensityMoments.lean) verifies the normalization after integrating against a power. [QuadraticSigns.lean](QuadraticSigns.lean) proves the entire first-degree-at-most-two family for all second degrees. [MixedReduction.lean](MixedReduction.lean) reduces the question to first degree at least three and second degree at least one. The cut argument covers these degrees too.
 * [GridReduction.lean](GridReduction.lean) shows that for each fixed dimension it suffices to pass [FiniteStage](FiniteStages.lean) for arbitrarily large integers. This is a different sufficient assumption. It has no quantification over matrices with arbitrary real entries. Lean treats the entries as casts and quotients in the real and complex fields. An executable rational decision procedure is outside the verified result. The grid still grows exponentially in the number of matrix entries.
-* [CutMoments.md](CutMoments.md) gives a written proof for every degree by residues at the levels of the first spectrum. [MarkedPencil.lean](MarkedPencil.lean) proves reconstruction given pole coefficients matching the specified coefficient of the marked trace polynomial. Identifying those coefficients from the resolvent and proving positivity of the resulting moment sequence remain open in Lean. The recurrence and exact checks are separate from the formal proof.
+* [CutMoments.md](CutMoments.md) gives a written proof for every degree by residues at the levels of the first spectrum. [MarkedPencil.lean](MarkedPencil.lean) proves reconstruction given pole coefficients matching the specified coefficient of the marked trace polynomial. The final Lean proof computes the coefficients directly from formal series and proves positivity, bypassing the residue argument. The recurrence and exact checks are separate from the formal proof.
 
 The mixed and grid reductions are sufficient conditions. The equivalences above for smooth, power and algebraic projections use their own hypotheses and do not assert equivalence between BMV and a particular grid test.
 
@@ -77,9 +88,29 @@ The mixed and grid reductions are sufficient conditions. The equivalences above 
 * [Araki](Araki.lean) tests $F(z)=e^{zY/2}e^{zX}$ at $\theta=Q/M$ using the singular vectors at $\theta$. For $F(\theta)=U\operatorname{diag}(e^{s_i})V$ the scalar test is $\sum_i e^{(2M-zM/Q)s_i}(U^*F(z)V^*)_{ii}$. Its value at $\theta$ is the left trace power $L$. On the left edge its norm is bounded by $L$. On the right edge [Young's inequality and the unitary row and column identities](StripEdges.lean) bound its norm by $(1-1/(2Q))L+R/(2Q)$ with $R$ the right trace power. [Three lines](StripAnalytic.lean) gives $L\le R$.
 * [TraceStep](TraceStep.lean) and [MiddleStep](MiddleStep.lean) apply this twice. [Reduction](Reduction.lean) combines the estimates and exchanges counts. [SmoothReduction](SmoothReduction.lean) uses the integrated comparison directly, bypassing the older `WordRepresentation` interface.
 
+## Quick standalone check
+
+The review ZIP includes three generated files alongside the modular sources. The standalone proof contains exactly the 135 modules needed by the entry point, including the entry point itself. It collects the Mathlib imports, puts each source in a separate section and omits intermediate reporting commands. It compiles with only the pinned Mathlib environment and dependencies on the Lean path. Its SHA-256 is `3e1e5f7ac0dc496f17d254eabfb6c3f4280aba1fea09be4dbeb8913ffb334c70`.
+
+In a fresh extraction, with Lean 4.33.1 on PATH and LEAN_PATH set for Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` and its dependencies, run these PowerShell commands from the source directory.
+
+```powershell
+& lean -j 4 -o RefinedBMVStandalone.olean RefinedBMVStandalone.lean
+if ($LASTEXITCODE -ne 0) { throw "Standalone proof failed" }
+$env:LEAN_PATH += [IO.Path]::PathSeparator + (Get-Location).Path
+& lean -j 4 -o ProposedStatementAudit.olean ProposedStatementAudit.lean
+if ($LASTEXITCODE -ne 0) { throw "Statement check failed" }
+& lean -j 4 -o RefinedBMVEquality.olean RefinedBMVEquality.lean
+if ($LASTEXITCODE -ne 0) { throw "Equality proof failed" }
+& leanchecker -v RefinedBMVStandalone ProposedStatementAudit RefinedBMVEquality
+if ($LASTEXITCODE -ne 0) { throw "Kernel replay failed" }
+```
+
+The second file repeats the proposed word definitions and theorem in a fresh namespace and applies the first file's theorem directly. The third file groups the three equality modules and imports the standalone theorem. All three files compiled and passed kernel replay. The audit checks definitional compatibility with the proposed formal target. Whether that target captures the intended physical problem remains a question for reviewers.
+
 ## Reproduce
 
-The local build used Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` from the project's `formal-conjectures` environment. The 105 modules below define the verification set. Other Lean files in the directory record earlier experiments and are outside this check. Start in this directory, with `lean` on PATH and `LEAN_PATH` already set to the pinned Mathlib build and its dependencies. The following PowerShell commands use a fresh temporary output directory.
+The local build used Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` from the project's `formal-conjectures` environment. The 151 modules below define the verification set. Other Lean files in the directory record earlier experiments and are outside this check. Start in this directory, with `lean` on PATH and `LEAN_PATH` already set to the pinned Mathlib build and its dependencies. The following PowerShell commands use a fresh temporary output directory.
 
 ```powershell
 $out = New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid()))
@@ -105,6 +136,17 @@ $modules = @(
   'MixedReduction DegreeElevation RationalGrid WordContinuity GramChart GramBox FiniteStages'
   'GridReduction'
   'CutBeta CutReconstruction MarkedPencil'
+  'RootBarrier AlgebraicMinimum BivariateRoot RootTuples UpperSelect'
+  'WeightedSheet WeightedBoundary SpectralTail AlgebraicSigns'
+  'AffineSpectrum RayleighPencil CutTransfer SeparateLevels'
+  'CutPiece CutOutside'
+  'PoleExpansion AlgebraicCut CutReversion LevelSeries TraceSeries'
+  'LevelCut BranchTails FirstSlope OrdinarySeries'
+  'SimpleSeries SeriesFixed SeriesVector SeriesInverse SeriesReality'
+  'SeriesTrace FormalColumns SubstituteRoot ScaledRoot ScaledProduct'
+  'QuotientSeries RootError OrderRoots MatchRoot'
+  'TaylorTail UpperRay UpperLimit BuildSeries RefinedBMV'
+  'Rigidity GoldenCase Equality'
 )
 foreach ($name in ($modules -join ' ').Split(' ')) {
     & lean -j 4 -o (Join-Path $out.FullName "$name.olean") "$name.lean"
@@ -120,6 +162,6 @@ $names = ($modules -join ' ').Split(' ')
 if ($LASTEXITCODE -ne 0) { throw "Lean replay failed" }
 ```
 
-The checks used an initial 48-module base, a fresh 27-module build against that base and a fresh 30-module build against the previous 75. The last build used seven dependency-ordered groups, with a kernel replay of each group. A combined replay then passed for all 30 requested names. The 36 axiom reports from those modules contain only the three standard axioms listed below. Keep the output directory on the Lean path and exclude older builds of these modules. This uses Lean's own kernel and is distinct from an independent mathematical review.
+The checks used an initial 48-module base, a fresh 27-module build against that base and a fresh 30-module build against the previous 75. The 30-module build used seven dependency-ordered groups, with a kernel replay of each group. A combined replay then passed for all 30 requested names. The 36 axiom reports from those modules contain only the three standard axioms listed below. The next 43 modules were compiled against that base in dependency order and checked by kernel replay in groups. The three equality modules form the last group. Keep the output directory on the Lean path and exclude older builds of these modules. This uses Lean's own kernel and is distinct from an independent mathematical review.
 
 Read the types alongside the `#print axioms` outputs. Only `propext`, `Classical.choice` and `Quot.sound` appear in those outputs. Explicit hypotheses belong to the type and are never reported as kernel axioms.
