@@ -34,7 +34,7 @@ theorem pair_loss (m l k : ℝ) (hm : 2 ≤ m) :
   rw [h₄] at h₂
   linarith only [h₁, h₂]
 
-/-- (11), given the harmonic-mean lower bound from Jensen's inequalities.
+/-- Earlier, weaker variant of (11), given the harmonic-mean lower bound from Jensen's inequalities.
 Here u,v are the two square roots of eigenvalues of T. -/
 theorem gram_bound (p u v R : ℝ) (hp : 0 ≤ p) (hu : 0 < u)
     (hR : 2*p*u^2*v^2 ≤ (u^2+v^2)*R) :
@@ -55,7 +55,7 @@ theorem clipping (upper lower total qPos qNeg cross goal : ℝ)
     (hsign : cross ≤ 0) (hpos : goal ≤ qPos) :
     goal ≤ upper := by linarith
 
-/-- Absorption in (12) with no rounding of the constant. -/
+/-- Earlier absorption estimate, before strengthening (11). -/
 theorem absorption (p m r e loss : ℝ) (hr : 1 ≤ r) (he : 0 ≤ e)
     (hp : (m-1)*p = 1)
     (h : 2*(1+r)*loss ≤ (m-1)*(2*p*e)) :

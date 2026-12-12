@@ -1,6 +1,6 @@
 # The lower bound for refined BMV by a shifted power in the real integral
 
-**Status.** Candidate general proof for mathematical review, 11 December 2026. This is a written argument. No kernel check of the full theorem, independent review, or official settlement is claimed. The core argument is also recorded on the [Left to Solve desk](https://lefttosolve.com/api/desk/board?problem=refined-bmv-general-lower-bound&since=2398706) in notes #2398931, #2398946 and #2398961, with the quantitative corollary in #2399624.
+**Status.** Candidate general proof for mathematical review, 11 December 2026. A fresh AI referee checked the written argument and proposed the improved estimate in (11). Human review and a Lean proof of the full theorem remain pending. The core argument is also recorded on the [Left to Solve desk](https://lefttosolve.com/api/desk/board?problem=refined-bmv-general-lower-bound&since=2398706) in notes #2398931, #2398946 and #2398961, with the quantitative corollary in #2399624 and its improvement in #2400274.
 
 ## 1. Statement and the change of weight
 
@@ -8,10 +8,10 @@ Let $A,B$ be positive definite complex matrices of any common finite size. For p
 $$
  \boxed{\displaystyle
  \mathcal A_{n,m}(A,B)\ \ge\
- \operatorname{Tr}(A^{n/(2m)} B A^{n/(2m)})^m
+ \operatorname{Tr}\big((A^{n/(2m)} B A^{n/(2m)})^m\big)
  \ \ge\ \operatorname{Tr}\exp(n\log A+m\log B),\qquad 1\le n\le m.} \tag{1}
 $$
-Here $\operatorname{Tr}(Z)^m$ throughout means $\operatorname{Tr}(Z^m)$. Interchanging the letters proves the required exponential inequality for all counts. The first inequality extends by continuity to positive semidefinite inputs. The product estimate here is asserted only in the order $n\le m$.
+Interchanging the letters proves the required exponential inequality for all counts. The first inequality extends by continuity to positive semidefinite inputs. The product estimate here is asserted only in the order $n\le m$.
 
 The new step is to use the real integral for a different test. For $m\ge2$ put
 $$
@@ -30,7 +30,7 @@ $$
  \mathcal W_{A,B}(h(sa+b))=\operatorname{Tr}h(sA+B),\qquad
  \mathcal W_{A,B}(a^j b^k)=\mathcal A_{j,k}(A,B).
 $$
-The first identity holds for $C^2$ tests. The second follows by coefficient comparison for powers. The aggregate word trace is real by reversal of the words. We abbreviate the functional by $\mathcal W$ when the pair is understood. It is nonnegative for nonnegative tests convex in $b$. For the squared hinges below the second derivatives in $b$ are bounded on the rectangle away from a single graph of measure zero. Equivalently one can smooth in $b$ and pass to the limit.
+The first identity holds for $C^2$ tests. The second follows by coefficient comparison for powers. The aggregate word trace is real by reversal of the words. We abbreviate the functional by $\mathcal W$ when the pair is understood. It is nonnegative for nonnegative tests convex in $b$ within this domain, including the squared hinges by the following extension. For the squared hinges below the second derivatives in $b$ are bounded on the rectangle away from a single graph of measure zero. Equivalently one can smooth in $b$ and pass to the limit.
 
 For any continuous $h$ of the first coordinate, in an $A$ eigenbasis,
 $$
@@ -44,7 +44,7 @@ Fix $u,r>0$. This step includes $r>1$. We prove for every $a,b>0$
 $$
  (u-a^r b)_+=\int_0^\infty K_u(s,sa+b)\,ds,\qquad K_u\ge0. \tag{3}
 $$
-For $s>0$ let $h_u(s)=\min_{x>0}(sx+u x^{-r})$. It is a positive constant times $s^{r/(1+r)}$. For $w\ge h_u(s)$ put $K_u(s,w)=0$. For $0<w<h_u(s)$ let $t$ solve
+For $s>0$ let $h_u(s)=\min_{x>0}(sx+u x^{-r})$. The minimizer is $x_*=(ru/s)^{1/(1+r)}$, so $h_u(s)$ is a positive constant times $s^{r/(1+r)}$. For $w\ge h_u(s)$ put $K_u(s,w)=0$. For $0<w<h_u(s)$ let $t$ solve
 $$
  st+u t^{-r}=w,\qquad 0<\arg t<\frac{\pi}{1+r}.
 $$
@@ -63,7 +63,13 @@ in the **same sector**. For any root the sign of $\operatorname{Im}z$ is the sig
 $$
  u\rho^{-r}\big(\rho\sin((1+r)\theta)-a\sin(r\theta)\big)-b\rho\sin\theta ,
 $$
-by solving (4) for $z$. This excludes the upper boundary ray. It also bounds $\rho$ away from zero and infinity independently of $z$, because $\sin((1+r)\theta)/\sin(r\theta)$ and $\sin((1+r)\theta)/\sin\theta$ are bounded above on the sector. There is no root on the positive real boundary since imaginary parts would force $t=a$, then $b=u a^{-r}$. Thus the number of roots counted with multiplicity is constant by the argument principle on a truncated sector. Along $z=iR$ at infinity every root tends to $a$. The implicit function theorem in $1/z$ gives exactly one nearby root
+by solving (4) for $z$. This excludes the upper boundary ray. For an interior root the expression must be positive. Dropping one negative term at a time and using the decrease of $\sin x/x$ on $(0,\pi)$ gives
+$$
+ \frac{ar}{1+r}\ <\ a\frac{\sin(r\theta)}{\sin((1+r)\theta)}
+ <\rho,\qquad
+ \rho^r<\frac{u\sin((1+r)\theta)}{b\sin\theta}<\frac{(1+r)u}{b}.
+$$
+Thus a single truncated sector, with radii strictly outside these bounds, suffices for all $z$ in the upper half-plane. There is no root on the positive real boundary since imaginary parts would force $t=a$, then $b=u a^{-r}$. Thus the number of roots counted with multiplicity is constant by the argument principle on a truncated sector. By (4) every root satisfies $t-a=(b-u t^{-r})/z=O(1/|z|)$ uniformly. The implicit function theorem in $1/z$ gives exactly one nearby root
 $$
  t=a+(b-u a^{-r})/z+O(z^{-2})
 $$
@@ -73,7 +79,28 @@ Now $G(z)=t(z)^{1+r}/(1+r)$ is bounded and holomorphic, with
 $$
  G(z)=\frac{a^{1+r}}{1+r}+\frac{a^r b-u}{z}+O(z^{-2}).
 $$
-At real $s<0$ both $st$ and $u t^{-r}$ have negative imaginary part for an interior root, so the boundary imaginary part of $G$ is zero. At $s>0$ the boundary imaginary part is $\pi K_u(s,sa+b)$. Indeed all subsequential limits solve the limiting equation on the closed sector by compactness. The upper ray cannot occur for finite $s$ by the strict sign computed above. A positive real root is impossible below the cutoff, and an interior root is impossible at or above it. Integrate $G-G(\infty)$ on an upper semicircle with the diameter first just above the real axis. Bounded convergence on finite intervals and the expansion on the large arc give (3) on taking imaginary parts. The single boundary point $s=0$ is immaterial.
+At real $s<0$ both $st$ and $u t^{-r}$ have negative imaginary part for an interior root, so the boundary imaginary part of $G$ is zero. At $s>0$ the boundary imaginary part is $\pi K_u(s,sa+b)$. Indeed all subsequential limits solve the limiting equation on the closed sector by compactness. The upper ray cannot occur for finite $s$ by the strict sign computed above. A positive real root is impossible below the cutoff, and an interior root is impossible at or above it. Even when there are two real roots, both give imaginary part zero.
+
+Integrate $G-G(\infty)$ along the diameter from $-R+i\varepsilon$ to $R+i\varepsilon$, then along $i\varepsilon+R e^{i\theta}$ for $0\le\theta\le\pi$. The arc integral is $i\pi(a^r b-u)+O(R^{-1})$ uniformly for $0<\varepsilon\le1$ by the expansion. Take imaginary parts first. At fixed $R$ let $\varepsilon\downarrow0$ by bounded convergence on the diameter, then let $R\to\infty$. The contribution of the diameter tends to $\pi\int_0^\infty K_u(s,sa+b)\,ds$, proving (3). No limit of the real part is needed. The single boundary point $s=0$ is immaterial.
+
+### A direct proof on the active interval
+
+There is also a shorter way to establish (3), using only the real-slope roots already constructed. Suppose $b<u a^{-r}$. The function $h_u(s)-sa-b$ is strictly concave, is negative at zero and for large $s$, and has positive maximum $u a^{-r}-b$ at $s_0=ru a^{-1-r}$. Thus the active interval is $(l,h)$ with $0<l<s_0<h$. In its interior the simple sector root $t(s)$ is differentiable by the implicit function theorem. The two angular formulas above show that $t$ extends continuously to $[l,h]$. Indeed any limit of the angles at a cutoff must be zero by the strict decrease of the formula for $w$ at fixed $s$. Then $t(l)=x_*(l)>a$ and $0<t(h)=x_*(h)<a$.
+
+Put $P(t)=t^{1+r}/(1+r)$, $c=u-ba^r$. The function $(t^r-a^r)/(t-a)$ has a removable singularity at $a$ and a holomorphic primitive $G$ on the slit plane, with real differences on the positive axis. Consider
+$$
+ H(s)=sP(t(s))+c\log(-i(t(s)-a))-bG(t(s)).
+$$
+The logarithm is principal. Its argument lies in the right half-plane in the interior, with nonzero purely imaginary endpoints, so $H$ is continuous on the closed interval. The coefficient of $t'(s)$ in the derivative is
+$$
+ s t^r+\frac{c-b(t^r-a^r)}{t-a}
+ =s t^r+\frac{u-bt^r}{t-a}=0
+$$
+by the root equation. Hence $H'(s)=P(t(s))$ on the open interval, with continuous extension of this derivative to both ends. The logarithm's imaginary part changes from $-\pi/2$ to $\pi/2$. All other endpoint differences are real. The fundamental theorem of calculus gives
+$$
+ \int_l^h K_u(s,sa+b)\,ds=\frac{\operatorname{Im}(H(h)-H(l))}{\pi}=u-ba^r .
+$$
+This argument requires no derivative of $t$ at either endpoint. The [Lean proof of the interval identity](HingeInverse.lean) assumes a continuous lifted branch solving the equation with the indicated signs and endpoint ordering. It derives interior differentiability. It constructs a primitive after lifting by $w=\sqrt t$. A compact arc with $\operatorname{Re} w>0$ fits in a disk $|w-C|<C$ with sufficiently large real $C$, since $|w|^2/(2\operatorname{Re} w)$ is bounded. This also covers sector angles larger than $\pi/2$.
 
 ## 4. Loewner monotonicity and clipping
 
@@ -94,7 +121,11 @@ The scalar function $J_u(s,\cdot)$ is nonincreasing. Applying the projection for
 $$
  F_-(B)=\int_0^\infty\operatorname{Tr}J_u(s,sA+B)\,ds .
 $$
-To justify this application, convolve the scalar identity in $b$ with a smooth approximate identity of small compact support. On the slightly enlarged positive rectangle all active $s$ lie in a fixed compact subset of $(0,\infty)$ since $sa+b<h_u(s)$ is necessary. This remains true on the spectra of $sA+B$ with the same enlargement. For each smoothing the formula follows by the smooth projection identity and ordinary interchange of finite integrals. On removing the smoothing use continuity of $J_u$ on the trace side. On the functional side the second derivatives are bounded by $2a^r$ and converge off the null graph. This proves the formula. Eigenvalue monotonicity, followed by scalar monotonicity of $J_u$, gives (5) without requiring operator monotonicity of $J_u$.
+To justify this application convolve the scalar identity in $b$ with a nonnegative smooth mollifier of integral one and support radius less than $\lambda_{\min}(B)/2$. On the entire rectangle and on the trace side, the only active parameters satisfy
+$$
+ s\lambda_{\min}(A)+\lambda_{\min}(B)/2<h_u(s).
+$$
+Since $h_u(s)$ is proportional to $s^{r/(1+r)}$, they lie in a fixed compact subinterval of $(0,\infty)$. At fixed smoothing radius the convolved $J_u$ and its first two derivatives in $w$ are bounded on the relevant compact set, by differentiating the mollifier. The smooth projection formula and Fubini now apply. As the radius tends to zero, use continuity of $J_u$ on the trace side and continuity of the hinge at the atoms. On the density part the second derivatives of the smoothed hinge are bounded by $2a^r$ and converge off the null graph. Apply this proof separately at $B$ and $B_0$. There is no need to compare their planar measures. Eigenvalue monotonicity, followed by scalar monotonicity of $J_u$, gives (5) without requiring operator monotonicity of $J_u$.
 
 In the $A$ basis write $T_i=a_i^{-r}$ and define on Hermitian $Z$
 $$
@@ -179,32 +210,30 @@ $$
  \frac{m-1}{2(1+r)}
  \int\|[D_t,C^{m/2}]\|_{\rm HS}^2\,d\nu(t).
 $$
-Return to the **$A$ eigenbasis**. For every pair,
+Return to the **$A$ eigenbasis**. The following estimate is due to the AI referee. In $L^2(\nu)$ set $v(x)(t)=(x+t)^{-1}$. Differentiating the Stieltjes identity three times gives
+$$
+ \|v'(x)\|_2^2=\int (x+t)^{-4}\,d\nu(t)=\frac{pr(r+1)}6 x^{-r-2}.
+$$
+On each compact positive interval with lower endpoint $d$, the differentiated integrands and the squares of the difference quotients of $v$ are bounded by constant multiples of $(d+t)^{-1}$, integrable against $\nu$. Dominated convergence therefore also gives continuous differentiability into $L^2$. Integrating the derivative norm between $a_i$ and $a_j$ and squaring gives
 $$
  \int(d_i(t)-d_j(t))^2\,d\nu(t)
  =p(T_i+T_j)-2R_{ij}
- \le 2p(\sqrt{T_i}-\sqrt{T_j})^2 . \tag{11}
+ \le\frac{2p(r+1)}{3r}(\sqrt{T_i}-\sqrt{T_j})^2 . \tag{11}
 $$
-To see this, $R_{ij}/p$ is the average of $x^{-r}$ over the segment between $a_i,a_j$, so it is at least $((a_i+a_j)/2)^{-r}$ by Jensen. Convexity of $x^r$ for $r\ge1$ then gives
-$$
- \frac{R_{ij}}p\ \ge\ \left(\frac{a_i+a_j}{2}\right)^{-r}
- \ \ge\ \frac{2}{a_i^r+a_j^r}
- =\frac{2T_i T_j}{T_i+T_j}
- \ \ge\ 2\sqrt{T_i T_j}-\frac{T_i+T_j}{2}.
-$$
-After multiplication by $2(T_i+T_j)$, the last inequality reduces to $(\sqrt{T_i}-\sqrt{T_j})^4\ge0$. Substitution proves (11).
+Indeed a primitive of $x^{-1-r/2}$ is $-2x^{-r/2}/r$.
 
-Since $(m-1)p=1$, the loss is at most $\|[T^{1/2},C^{m/2}]\|_{\rm HS}^2/(1+r)$, hence at most half that squared norm. Thus
+Let $E=\|[T^{1/2},C^{m/2}]\|_{\rm HS}^2$. Since $(m-1)p=1$, the loss is at most $E/(3r)$. Thus
 $$
  \mathcal A_{m,m}\ge
- \operatorname{Tr}(T C^m)-\tfrac12\|[T^{1/2},C^{m/2}]\|_{\rm HS}^2
- =\operatorname{Tr}\big((T^{1/4} C^{m/2} T^{1/4})^2\big). \tag{12}
+ \operatorname{Tr}(T C^m)-\frac{E}{3r}
+ =\operatorname{Tr}\big((T^{1/4} C^{m/2} T^{1/4})^2\big)
+ +\left(\frac12-\frac1{3r}\right)E. \tag{12}
 $$
-The equality is the expansion of the squared Hilbert–Schmidt commutator for two Hermitian matrices.
+The equality follows by expanding the squared Hilbert–Schmidt commutator of two Hermitian matrices.
 
 ## 7. Completing the comparisons
 
-For unequal counts the bound of section 5 implies the right side of (12) as well, with the corresponding $T,C$, by nonnegativity of the squared norm. Apply the Araki–Lieb–Thirring trace inequality
+For unequal counts section 5 gives the same trace comparison with coefficient $1/2$ on $E$, using the corresponding $T,C$. Apply the Araki–Lieb–Thirring trace inequality
 $$
  \operatorname{Tr}\big((V^{1/2} U V^{1/2})^{\alpha q}\big)
  \le\operatorname{Tr}\big((V^{\alpha/2} U^\alpha V^{\alpha/2})^q\big)
@@ -228,10 +257,12 @@ $$
  \ge c_{n,m}\,\|[T^{1/2},C^{m/2}]\|_{\rm HS}^2,\qquad
  c_{n,m}=\begin{cases}
  1/2 & n<m,\\
- 1/(4m-2) & n=m.
+ (m+2)/(6m) & n=m.
  \end{cases}
 $$
-Indeed section 5 loses nothing relative to $\operatorname{Tr}(T C^m)$ and section 6 loses at most $1/(1+r)$ times the squared norm. In the latter case $1/2-1/(1+r)=1/(4m-2)$. This proves strictness for noncommuting positive definite inputs because commutation of the indicated powers would give commutation of $A$ with $C$, hence with $B$.
+Indeed section 5 loses nothing relative to $\operatorname{Tr}(T C^m)$ and section 6 loses at most $1/(3r)$ times the squared norm. In the latter case $1/2-1/(3r)=(m+2)/(6m)$. This proves strictness for noncommuting positive definite inputs because commutation of the indicated powers would give commutation of $A$ with $C$, hence with $B$.
+
+For $m=n=2$ [the constant is exact](ExactGap.lean). Here $[T^{1/2},C]=BA-AB$. Four words have trace $\operatorname{Tr}(A^2 B^2)$ and two have trace $\operatorname{Tr}(ABAB)$. Subtracting the product trace gives exactly $\|[A,B]\|_{\rm HS}^2/3$.
 
 ## Scope and dependencies
 
@@ -239,5 +270,7 @@ The proof uses the positive pinching measure of Dinh, Le and Vuong, the Araki–
 
 ## Verification record
 
-* [GeneralChecks.lean](GeneralChecks.lean) checks the scalar algebra of (8), the clipping implication given the sign and quadratic hypotheses, the inequality in (10) for positive eigenvalues written as exponentials, the last algebraic estimate in (11) given the harmonic mean bound, and the absorption constant in (12). All five audit outputs on Lean 4.33.1 list only `propext`, `Classical.choice`, and `Quot.sound`. The matrix reductions, pinching measure, scalar integral representation and passage to all word counts are written arguments.
+* [Lean.md](Lean.md) gives the theorem statements, dependencies, open obligations and build procedure. Lean proves the exponential comparison in (1) at all counts and the requested word bound for commuting inputs or $\min(n,m)\le2$. It also proves the stronger finite comparison behind (11)–(12) by a scalar hyperbolic inequality. For arbitrary counts [general_of_planar](PlanarProjection.lean) still assumes `PlanarExistence d`. Constructing the pinching measure and the required projection, quadratic and lower-tail identities remains open in Lean. The [audit](Audit.lean) prints the hypotheses alongside the axiom lists.
+* [Desk notes #2400274, #2400831, #2401905 and #2402502](https://lefttosolve.com/api/desk/board?problem=refined-bmv-general-lower-bound&since=2400162) record the sharper estimate and the formalization steps.
+* [check_gap.py](check_gap.py) checks the strengthened gap and intermediate bounds on 470 exact rational inputs, including 376 noncommuting cases and 60 equal-count cases. It also checks the equality formula at $m=n=2$ on these inputs.
 * [probe_general.py](probe_general.py) compares a first-letter recurrence to the integrated quadratic form of (6), both commutator estimates, the product, and the exponential. It also compares the shifted real integral with an independent conditional semicircle calculation in dimension two. It uses $J_u(s,w)=2\operatorname{Im}(ru t-s t^{r+2}/(r+2))/(\pi(1+r))$ below the cutoff, obtained by substituting $w=st+u t^{-r}$ in the definition of $J_u$. These are floating-point diagnostics only.

@@ -53,8 +53,15 @@ def compare(a, b, n, m, mean):
     eig_b, rot_b = np.linalg.eigh(b)
     log_sum = n*np.diag(np.log(a)) + m*(rot_b*np.log(eig_b)) @ rot_b.conj().T
     target = np.exp(np.linalg.eigvalsh(log_sum)).sum()
-    # In the equal case retain the sharper bound before replacing 1/(1+r) by 1/2.
-    bound = moment if n < m else moment-2*(moment-mid)/(1+r)
+    half = hermitian_power(c, m/2)
+    comm = (np.sqrt(t)[:, None]-np.sqrt(t)[None, :])*half
+    energy = np.sum(abs(comm)**2)
+    bound = moment if n < m else moment-energy/(3*r)
+    coeff_gap = 0.5 if n < m else (m+2)/(6*m)
+    assert abs(bound-mid-coeff_gap*energy) <= 2e-10*mean
+    assert mean-product >= coeff_gap*energy-2e-10*mean
+    if n == m == 2:
+        assert abs(mean-product-energy/3) <= 2e-10*mean
     chain = np.array([mean, integrated, bound, mid, product, target])
     assert np.isfinite(chain).all()
     assert max(np.diff(chain)) <= 2e-10 * mean, (n, m, chain)
