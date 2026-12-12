@@ -120,6 +120,6 @@ $names = ($modules -join ' ').Split(' ')
 if ($LASTEXITCODE -ne 0) { throw "Lean replay failed" }
 ```
 
-The checks used an initial 48-module base, a fresh 27-module build against that base and a fresh 30-module build against the previous 75. The last build used seven dependency-ordered groups, with a kernel replay of each group. Keep the output directory on the Lean path and exclude older builds of these modules. This uses Lean's own kernel and is distinct from an independent mathematical review.
+The checks used an initial 48-module base, a fresh 27-module build against that base and a fresh 30-module build against the previous 75. The last build used seven dependency-ordered groups, with a kernel replay of each group. A combined replay then passed for all 30 requested names. The 36 axiom reports from those modules contain only the three standard axioms listed below. Keep the output directory on the Lean path and exclude older builds of these modules. This uses Lean's own kernel and is distinct from an independent mathematical review.
 
 Read the types alongside the `#print axioms` outputs. Only `propext`, `Classical.choice` and `Quot.sound` appear in those outputs. Explicit hypotheses belong to the type and are never reported as kernel axioms.
