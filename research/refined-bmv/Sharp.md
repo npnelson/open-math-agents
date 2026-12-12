@@ -6,7 +6,7 @@ $$
 \boxed{c_*=\frac{m(m-1)}{2(n+m-1)}}.
 $$
 
-The same constant is optimal in the class of all finite dimensions with at most two distinct eigenvalues of the first matrix. Multiplicities are arbitrary and the second matrix is unrestricted. The upper bound on the best coefficient in all dimensions follows already from two by two inputs. The lower bound with this coefficient for arbitrary spectra and $m>2$ remains open here.
+The same constant is optimal in the class of all finite dimensions with at most two distinct eigenvalues of the first matrix. Multiplicities are arbitrary and the second matrix is unrestricted. The upper bound on the best coefficient in all dimensions follows already from two by two inputs. The [three-letter proof](Triples.md) now gives the exact coefficient for arbitrary spectra at $m=3$. The larger counts $m\ge4$ remain open here.
 
 ## Which gap is being measured?
 
@@ -141,9 +141,9 @@ $$
 
 This argument tests a coefficient asserted on strictly positive inputs. Sharpness means that every larger coefficient fails on some positive definite input. The proof makes no claim that a noncommuting pair attains equality. It also bounds any coefficient asserted in every dimension. Combined with §2 it yields the exact optimum on the two-value class.
 
-## 4. What remains for arbitrary spectra
+## 4. Reduction at the next count
 
-The first open length in the sharper comparison is $m=3$. For a concrete reduction write $X=A^{n/2}$ and
+The [new proof](Triples.md) resolves the first length beyond $m=2$. At $m=3$ write $X=A^{n/2}$ and
 
 $$
 P=\operatorname{Tr}(X^2 B^3),\quad Q=\operatorname{Tr}(X B X B^2),\quad
@@ -173,7 +173,7 @@ $$
 x_i^{2/3}x_j^{2/3}(x_i^{1/3}-x_j^{1/3})^2\operatorname{Re}(B_{ij}(B^2)_{ji}).
 $$
 
-With $X=\operatorname{diag}(1,\varepsilon,8)$, the limit as $\varepsilon\downarrow0$ is $4(-1/36)(1/9-2/36)=-1/162$. Thus for small positive $\varepsilon$ one must account for cancellation even in this square expansion. These three-letter calculations are written reductions, separate from the Lean proof.
+With $X=\operatorname{diag}(1,\varepsilon,8)$, the limit as $\varepsilon\downarrow0$ is $4(-1/36)(1/9-2/36)=-1/162$. Thus for small positive $\varepsilon$ one must account for cancellation even in this square expansion. The [subsequent Lean proof](sharp/KernelFinal.lean) handles all three cases. The negative example illustrates a limitation of this particular square expansion.
 
 ## 5. Reproduce the proof
 
