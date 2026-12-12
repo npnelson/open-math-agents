@@ -1,6 +1,6 @@
 # A forced singularity for the two-dimensional kernel test
 
-**Question.** At a possible optimizing PPT state with ranks $(6,10)$, can the strict [kernel witness](KernelWitness.md) exist? This note proves a topological restriction and certifies a family where a single vector excludes it. The universal sign question remains open.
+**Question.** At a possible optimizing PPT state with ranks $(6,10)$, can the strict [kernel witness](KernelWitness.md) exist? This note proves a topological restriction and certifies a family where a single vector excludes it. **Update.** [Two vectors can be necessary](TwoVectors.md) refutes the universal sign claim with a different family at the same ranks.
 
 Let $U\subset \mathbb C^3\otimes\mathbb C^4$ be any six-dimensional complex subspace and $L$ any two-dimensional complex subspace. Use row-major reshaping, and transpose the first factor for $\Gamma$. Write $J$ for any full-column-rank frame for $L$. For $v\in U$ put
 $$
@@ -76,7 +76,7 @@ These numerical margins refer to the specified frame only. The signs at the zero
 
 By the real implicit function theorem both roots persist under arbitrary sufficiently small changes to the two frames. Their strict signs persist as well. In [Section 4 of the construction](Biranks.md#4-attaining-the-minimum-face-dimension) the limiting flags for $(6,10)$ are precisely $U$ and $\operatorname{ran}W$ for the two ranges. Choosing four small positive entries for the second low block and none for the first gives extreme PPT states whose range and partial-transpose kernel approach $(U,L)$. The two incidences thus hold simultaneously at actual rank-$(6,10)$ states and throughout a relative neighborhood in that rank stratum. The examples can be chosen balanced and asymmetric as proved there.
 
-For another way to use the test, any pair $(U,L)$ carrying a negative incidence with invertible derivative is excluded throughout a neighborhood, even when no decomposition is supplied. This applies to arbitrary six-planes and two-planes. What remains unknown is whether a PPT optimizer could avoid every nonpositive incidence.
+For another way to use the test, any pair $(U,L)$ carrying a negative incidence with invertible derivative is excluded throughout a neighborhood, even when no decomposition is supplied. This applies to arbitrary six-planes and two-planes. A different family in [TwoVectors.md](TwoVectors.md) avoids every nonpositive incidence but is still excluded from the optimization by a two-vector combination.
 
 ## Reproduction
 
