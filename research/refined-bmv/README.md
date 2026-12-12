@@ -2,6 +2,8 @@
 
 **Lean verifies the unrestricted inequality and the equality criterion.** For positive integers $d,n,m$ and Hermitian $d\times d$ matrices $H,K$, the average real trace of the formal words of counts $n,m$ in $e^H,e^K$ is at least $\operatorname{Re}\operatorname{Tr}\exp(nH+mK)$. Equality holds exactly when $H,K$ commute. There is no width, simplicity or ratio restriction.
 
+**[Optimal coefficient for two spectral values](Sharp.md).** For $1\le n\le m$ and $m\ge2$ the largest coefficient of the squared commutator in the difference between the word mean and the ordered product trace is $m(m-1)/(2(n+m-1))$ on two by two matrices. The same optimum holds uniformly in any dimension when the first generator has at most two distinct eigenvalues. Sharpness for unrestricted spectra when $m>2$ remains open here. The [new review ZIP](RefinedBMV-Sharp.zip) includes the standalone Lean proof and replay records.
+
 **[Quantitative improvements](Quantitative.md).** The first bound adds two explicit squared Hilbert–Schmidt norms, with the word correction set to zero for one copy of each letter. Every finite level is strict and the next level is stronger whenever the generators fail to commute. The [worked example](Quantitative.md#two-by-two-example) illustrates this at $(1,1)$.
 
 - [Single Lean file](RefinedBMVQuantitative.lean) with the main theorem, equality, and the stronger bounds, using only Mathlib imports.
