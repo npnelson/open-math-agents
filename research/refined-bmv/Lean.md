@@ -1,6 +1,6 @@
 # Lean verification of the refined BMV argument
 
-**The general proof is incomplete in Lean.** The executable review entry point is [Audit.lean](Audit.lean). Start with the type of [general_of_planar](PlanarProjection.lean), especially its last hypothesis. The definitions of `word` and `averageTrace` in [WordMean.lean](WordMean.lean) follow [proposed statement #217870](https://github.com/lefttosolve2/open-math-agents/pull/217870). This is local research. No upstream proof acceptance is implied.
+**The general proof is incomplete in Lean.** Start with [general_of_transfer](BetaReduction.lean) and its last two hypotheses. [Audit.lean](Audit.lean) lists the preceding results, including the older reduction. The definitions of `word` and `averageTrace` in [WordMean.lean](WordMean.lean) follow [proposed statement #217870](https://github.com/lefttosolve2/open-math-agents/pull/217870). This is local research. No upstream proof acceptance is implied.
 
 ## What is unconditional
 
@@ -12,13 +12,26 @@
 
 For the small-count proof, let $A=e^H,B=e^K$. Every word with two occurrences of $A$ gives, up to cyclic rotation, $AB^kAB^\ell$ with $k+\ell=m$. Use $P=B^{k/2}AB^{\ell/2}$. Positivity of $(P-P^*)^*(P-P^*)$ gives $\operatorname{Re}\operatorname{Tr}(P^2)\le\operatorname{Tr}(P^*P)$. The right side is the given word trace. The left side is the symmetric product trace with the roles reversed and exponent two. The exponential comparison finishes it.
 
+## From power projections to fractional powers
+
+[ProjectedQuadratic.lean](ProjectedQuadratic.lean) proves all three evaluations for any Hermitian second matrix of the required form. The input on each smaller spectrum consists of the ordinary power projection in both real coefficients, and positivity on continuous tests $f(a)$ and $f(a)b^2$ with $f$ nonnegative on a compact positive interval containing the first spectrum. Both are direct properties of the planar formula.
+
+[PencilMoments.lean](PencilMoments.lean) differentiates the power projection twice. The scalar side is a finite algebraic recursion, so the linear extension of the functional needs no topology. [SegmentMoments.lean](SegmentMoments.lean) uses cyclicity and integrates the polynomial powers on each segment, including zero-length segments. [MomentDensity.lean](MomentDensity.lean) and [ContinuousMoments.lean](ContinuousMoments.lean) extend the two moment identities to continuous coefficients by polynomial approximation. [ProjectionReduction.lean](ProjectionReduction.lean) transports the result between bases and supplies the older quadratic obligation. The final theorem no longer asks for these evaluations.
+
+## The scalar integral
+
+[BetaHinge.md](BetaHinge.md) supplies a real-variable alternative to the complex arc. [BetaNormalization.lean](BetaNormalization.lean) proves the beta integral cancellation. [BetaUniform.lean](BetaUniform.lean) assumes a finite measure satisfying `BinLaw`, weights the product measure by its coordinate and proves that the transformed measure is uniform. [BetaCutoff.lean](BetaCutoff.lean) proves the discontinuous test identity even at the cutoff. [BetaRay.lean](BetaRay.lean) proves nonnegativity, the change of variables, integrability and the first hinge. [BetaSquare.lean](BetaSquare.lean) proves joint integrability and the squared hinge by Fubini.
+
+This chain has an explicit input. `BinLaw` requires the gamma quotient moments for every nonnegative integer index and an almost sure bound. The last section of [BetaHinge.md](BetaHinge.md) supplies this law on paper using the beta product, Gauss multiplication and a compactness argument. The earlier finite calculation using only a subsequence of moments already suffices for the rational exponents in the written proof.
+
 ## The precise open input
 
-[PlanarExistence](PlanarProjection.lean) asks for the construction of `PlanarInputs` in each [spectral frame](SpectralFrame.lean), for $-1<p\le1$, $r=1+p$. Lean constructs the frame itself. Write $A=e^H$, $B=e^K$, $T=A^{-r}$, $C=T^{-1/2}BT^{-1/2}$. Work in the $A$ basis. For a fixed eigenbasis $U$ of $C$ and each positive spectrum $V\le\lambda(C)$, the intended second input is $B_V=T^{1/2}U\operatorname{diag}(V)U^*T^{1/2}$. Three obligations remain.
+[BetaReduction.lean](BetaReduction.lean) uses `BinomialLaws` and `SlopeTransfers d`. The former is the existence of the scalar laws just described for $0<r\le2$. The latter asks for a [SlopeTransfer](BetaReduction.lean) in each [spectral frame](SpectralFrame.lean), $r=1+p$. For every smaller positive spectrum $V$ the second matrix has the form $T^{1/2}U\operatorname{diag}(V)U^*T^{1/2}$, with $T=A^{-r}$ and $U$ the eigenbasis of $C$ in the first basis.
 
-1. **Positive planar representation.** Construct the functional $\mathcal W$ of §2, including its projection rule for ordinary powers at the base input. Construct the finite measures providing the upper tests and the monomial rule. The principal external result here is [Dinh, Le and Vuong, Theorem 3.1](https://arxiv.org/html/2610.31851v1#S3). Only the span of the displayed test functions matters. An algebraic linear extension to the full function space need not preserve positivity outside that span.
-2. **Three evaluations.** Establish the [quadratic rule](QuadraticStep.lean) for $a^{-r}, b, a^r b^2$ in each of these bases. The last evaluation is (2) with $h(a)=a^r$. Lean evaluates the [segment integral](SegmentKernel.lean) and derives $Q$ on the shifted spectrum from these three evaluations.
-3. **Lower-test representation.** Construct the common nonnegative kernel, ordered pencil eigenvalues and the integral identity for the lower tests in §§3–4. This includes the continuous sector branch at the two cutoffs, integrability, the smoothing limit for the projection formula and eigenvalue ordering. [continuous_arc_identity](HingeInverse.lean) proves the normalized real integral on the active interval assuming the existence of a continuous lifted branch with the stated endpoint and sign properties. It proves interior differentiability itself. This lemma is available for constructing the kernel. It is separate from the conditional deduction.
+[PencilOrder.lean](PencilOrder.lean) proves eigenvalue monotonicity for Hermitian matrices and applies it to this concrete pencil in both arguments. [PencilFloor.lean](PencilFloor.lean) proves a positive affine lower bound. [BetaSupport.lean](BetaSupport.lean) and [BetaPencil.lean](BetaPencil.lean) prove the integrability obligations, construct the lower kernel and identify its scalar action. The remaining matrix transfer has two parts.
+
+1. **Positive planar representation.** Construct the functional $\mathcal W$ of §2, including its projection rule for ordinary powers and compact positivity at every relevant input. Construct the finite measures providing the upper tests and the monomial rule. The principal external result here is [Dinh, Le and Vuong, Theorem 3.1](https://arxiv.org/html/2610.31851v1#S3). [LogProjection.md](LogProjection.md) gives another derivation. Only the span of the displayed test functions matters. An algebraic linear extension to the full function space need not preserve positivity outside that span.
+2. **Integral projection.** Prove that the functional is local to the positive quadrant at positive spectra and maps the integral of scalar slope tests to the integral of the pencil traces. The one-sided averaging in §4 of [General.md](General.md) gives this argument in prose. `SlopeTransfer.evaluations` states the required upper-tail and integral projection laws explicitly. `SlopeTransfer.toProjection` then invokes the checked scalar identity and ordered kernel. The earlier [complex-arc approach](HingeInverse.lean) is optional.
 
 Here is the measure convention needed in item 1. At each input, let $(a_i,b_i)$ be the pinching atoms and $\zeta$ the planar measure from the paper. On $a>0,b\ge0$ set
 $$
@@ -42,7 +55,7 @@ Equality at a cutoff is immaterial since $\zeta$ has a density and each triangul
 
 ## Reproduce
 
-The local build used Lean 4.33.1 and the matching built Mathlib from `formal-conjectures`. Start in this directory, with `lean` on PATH and `LEAN_PATH` already set to the pinned Mathlib build and its dependencies. The following PowerShell commands use a fresh temporary output directory.
+The local build used Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` from the project's `formal-conjectures` environment. The 48 modules below define the verification set. Other Lean files in the directory record earlier experiments and are outside this check. Start in this directory, with `lean` on PATH and `LEAN_PATH` already set to the pinned Mathlib build and its dependencies. The following PowerShell commands use a fresh temporary output directory.
 
 ```powershell
 $out = New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid()))
@@ -53,11 +66,16 @@ $modules = @(
   'SpectralFrame ProductLimit TraceStep MiddleStep SingularTrace StripEdges StripAnalytic'
   'StripCurve Araki Reduction TwoLetters SmallCounts ExactGap HingePrimitive HingeArc'
   'SegmentKernel QuadraticStep PlanarProjection HingeInverse Audit'
+  'PencilMoments SegmentMoments MomentDensity ContinuousMoments'
+  'ProjectedQuadratic ProjectionReduction BetaNormalization BetaUniform'
+  'BetaCutoff BetaRay BetaSquare PencilOrder PencilFloor BetaSupport BetaPencil BetaReduction'
 )
 foreach ($name in ($modules -join ' ').Split(' ')) {
     & lean -j 4 -o (Join-Path $out.FullName "$name.olean") "$name.lean"
     if ($LASTEXITCODE -ne 0) { throw "Lean failed on $name" }
 }
 ```
+
+For a kernel replay after compilation, use the same Lean path and run `leanchecker -v` with the module names above as separate arguments. Keep the output directory on the Lean path and exclude older builds of these modules. This uses Lean's own kernel and is distinct from an independent mathematical review.
 
 Read the types alongside the `#print axioms` outputs. Only `propext`, `Classical.choice` and `Quot.sound` appear in those outputs. Explicit hypotheses belong to the type and are never reported as kernel axioms.

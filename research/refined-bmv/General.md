@@ -1,6 +1,8 @@
 # The lower bound for refined BMV by a shifted power in the real integral
 
-**Status.** Candidate general proof for mathematical review, 11 December 2026. A fresh AI referee checked the written argument and proposed the improved estimate in (11). Human review and a Lean proof of the full theorem remain pending. The core argument is also recorded on the [Left to Solve desk](https://lefttosolve.com/api/desk/board?problem=refined-bmv-general-lower-bound&since=2398706) in notes #2398931, #2398946 and #2398961, with the quantitative corollary in #2399624 and its improvement in #2400274.
+**Status.** Candidate general proof for mathematical review, revised 12 December 2026. An AI referee reviewed the earlier draft and proposed the improved estimate in (11). The new real-variable and determinant arguments have not received independent review. Human review and a Lean proof of the full theorem remain pending. The core argument is also recorded on the [Left to Solve desk](https://lefttosolve.com/api/desk/board?problem=refined-bmv-general-lower-bound&since=2398706) in notes #2398931, #2398946 and #2398961, with the quantitative corollary in #2399624 and its improvement in #2400274.
+
+**Short reading route.** Read §§1–2, [the real-variable proof of (3) by beta integrals](BetaHinge.md), then §§4–7. This route avoids the sector equation. [LogProjection.md](LogProjection.md) gives a separate determinant derivation of the planar theorem cited in §2. The two alternatives may be checked independently.
 
 ## 1. Statement and the change of weight
 
@@ -30,7 +32,7 @@ $$
  \mathcal W_{A,B}(h(sa+b))=\operatorname{Tr}h(sA+B),\qquad
  \mathcal W_{A,B}(a^j b^k)=\mathcal A_{j,k}(A,B).
 $$
-The first identity holds for $C^2$ tests. The second follows by coefficient comparison for powers. The aggregate word trace is real by reversal of the words. We abbreviate the functional by $\mathcal W$ when the pair is understood. It is nonnegative for nonnegative tests convex in $b$ within this domain, including the squared hinges by the following extension. For the squared hinges below the second derivatives in $b$ are bounded on the rectangle away from a single graph of measure zero. Equivalently one can smooth in $b$ and pass to the limit.
+The first identity holds for $C^2$ tests. The second follows by coefficient comparison for powers. The aggregate word trace is real by reversal of the words. We abbreviate the functional by $\mathcal W$ when the pair is understood. We also use it on tests that are continuously differentiable in $b$ with bounded piecewise continuous second derivatives. Use right second derivatives at jumps. This gives a linear rule on the span of our tests, nonnegative for nonnegative tests convex in $b$. Section 4 verifies the needed extension of the projection calculation.
 
 For any continuous $h$ of the first coordinate, in an $A$ eigenbasis,
 $$
@@ -39,6 +41,8 @@ $$
 Indeed for $h(a)=a^k$ mark one of the two $B$ positions in a word and rotate to it. The gap to the other $B$ is uniform on $0,\ldots,k$ because each gap has the same number $k+2$ of linearizations with the marked position. Thus the coefficient of $|B_{ij}|^2$ is $\sum_{l=0}^k a_i^l a_j^{k-l}/(k+1)$, equal to the integral. Uniform polynomial approximation gives (2). Also $\mathcal W(b)=\operatorname{Tr}B$ and $\mathcal W(h(a))=\operatorname{Tr}h(A)$ directly.
 
 ## 3. A positive real integral for a scalar hinge
+
+The proof here and the one in [BetaHinge.md](BetaHinge.md) give independent choices of a nonnegative kernel. Either choice suffices. Only use a single choice throughout §4.
 
 Fix $u,r>0$. This step includes $r>1$. We prove for every $a,b>0$
 $$
@@ -121,11 +125,13 @@ The scalar function $J_u(s,\cdot)$ is nonincreasing. Applying the projection for
 $$
  F_-(B)=\int_0^\infty\operatorname{Tr}J_u(s,sA+B)\,ds .
 $$
-To justify this application convolve the scalar identity in $b$ with a nonnegative smooth mollifier of integral one and support radius less than $\lambda_{\min}(B)/2$. On the entire rectangle and on the trace side, the only active parameters satisfy
+Here are details justifying the projection even at the cutoff. For $\delta>0$ let $P_\delta f(w)=\delta^{-1}\int_0^\delta f(w+v)\,dv$. Apply $P_\delta$ twice in $b$ to the scalar identity above. On the right this acts on $J_u(s,\cdot)$ in $w$. For any continuous $f$ on the positive half-line,
 $$
- s\lambda_{\min}(A)+\lambda_{\min}(B)/2<h_u(s).
+ (P_\delta^2 f)''(w)=\frac{f(w+2\delta)-2f(w+\delta)+f(w)}{\delta^2}.
 $$
-Since $h_u(s)$ is proportional to $s^{r/(1+r)}$, they lie in a fixed compact subinterval of $(0,\infty)$. At fixed smoothing radius the convolved $J_u$ and its first two derivatives in $w$ are bounded on the relevant compact set, by differentiating the mollifier. The smooth projection formula and Fubini now apply. As the radius tends to zero, use continuity of $J_u$ on the trace side and continuity of the hinge at the atoms. On the density part the second derivatives of the smoothed hinge are bounded by $2a^r$ and converge off the null graph. Apply this proof separately at $B$ and $B_0$. There is no need to compare their planar measures. Eigenvalue monotonicity, followed by scalar monotonicity of $J_u$, gives (5) without requiring operator monotonicity of $J_u$.
+Thus $P_\delta^2J_u(s,\cdot)$ is $C^2$. Only slopes satisfying $s\lambda_{\min}(A)+\lambda_{\min}(B)<h_u(s)$ can contribute on either side, because the averages translate to the right. They lie in a fixed compact subinterval of $(0,\infty)$ since $h_u(s)$ is proportional to $s^{r/(1+r)}$. For the beta kernel the cutoff is the same, namely $h_u(s)=(uDs^r)^{1/(1+r)}$ in the notation of [BetaHinge.md](BetaHinge.md). For fixed $\delta$ the averages and both derivatives are bounded on the required compact sets. Fubini and the smooth projection rule therefore apply.
+
+On the trace and atom sides pass to the limit by continuity and bounded convergence. The second derivative of the twice averaged scalar lower test is the average over $v_1,v_2\in[0,\delta]$ of $2a^r\mathbf1_{\{a^r(b+v_1+v_2)<u\}}$. It is bounded by $2a^r$ and converges at **every** point to $2a^r\mathbf1_{\{a^rb<u\}}$. This gives the desired formula with the finite measure in §2 by dominated convergence. The complementary upper test includes equality. Apply the calculation separately at $B$ and $B_0$. Eigenvalue monotonicity followed by scalar monotonicity of $J_u$ gives (5). No operator monotonicity of $J_u$ or comparison of the two planar measures enters.
 
 In the $A$ basis write $T_i=a_i^{-r}$ and define on Hermitian $Z$
 $$
@@ -270,7 +276,7 @@ The proof uses the positive pinching measure of Dinh, Le and Vuong, the Araki–
 
 ## Verification record
 
-* [Lean.md](Lean.md) gives the theorem statements, dependencies, open obligations and build procedure. Lean proves the exponential comparison in (1) at all counts and the requested word bound for commuting inputs or $\min(n,m)\le2$. It also proves the stronger finite comparison behind (11)–(12) by a scalar hyperbolic inequality. For arbitrary counts [general_of_planar](PlanarProjection.lean) still assumes `PlanarExistence d`. Constructing the pinching measure and the required projection, quadratic and lower-tail identities remains open in Lean. The [audit](Audit.lean) prints the hypotheses alongside the axiom lists.
+* [Lean.md](Lean.md) records the exact scope. [ProjectedQuadratic.lean](ProjectedQuadratic.lean) derives (2) and the other two evaluations from ordinary projections and compact positivity. [BetaSquare.lean](BetaSquare.lean) gives the scalar lower test from a binomial law. [BetaPencil.lean](BetaPencil.lean) proves order and integrability for the concrete pencil. [BetaReduction.lean](BetaReduction.lean) concludes the general inequality from two remaining hypotheses, `BinomialLaws` and `SlopeTransfers d`. These require the probability law construction and compatibility of the planar projection with the slope integral, respectively.
 * [Desk notes #2400274, #2400831, #2401905 and #2402502](https://lefttosolve.com/api/desk/board?problem=refined-bmv-general-lower-bound&since=2400162) record the sharper estimate and the formalization steps.
 * [check_gap.py](check_gap.py) checks the strengthened gap and intermediate bounds on 470 exact rational inputs, including 376 noncommuting cases and 60 equal-count cases. It also checks the equality formula at $m=n=2$ on these inputs.
 * [probe_general.py](probe_general.py) compares a first-letter recurrence to the integrated quadratic form of (6), both commutator estimates, the product, and the exponential. It also compares the shifted real integral with an independent conditional semicircle calculation in dimension two. It uses $J_u(s,w)=2\operatorname{Im}(ru t-s t^{r+2}/(r+2))/(\pi(1+r))$ below the cutoff, obtained by substituting $w=st+u t^{-r}$ in the definition of $J_u$. These are floating-point diagnostics only.
