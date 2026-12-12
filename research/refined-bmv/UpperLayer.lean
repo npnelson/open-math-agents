@@ -50,7 +50,7 @@ theorem atom_layer (n m : ℕ) (hm : 2 ≤ m) {a b M : ℝ} (ha : 0 < a) (hb : 0
     show t = factor p a*b from rfl, show b^m = b^(m-2)*b^2 by rw [← pow_add, Nat.sub_add_cancel hm]]
   field_simp
 
-def upperSum (p : ℝ) (ζ : Measure (ℝ × ℝ)) (a b : Fin d → ℝ) (u : ℝ) :=
+def upperTailSum (p : ℝ) (ζ : Measure (ℝ × ℝ)) (a b : Fin d → ℝ) (u : ℝ) :=
   (∑ i, upperTest p u (a i,b i)) + 2 * tail (sheet p ζ) u
 
 theorem upper_cont (p a b : ℝ) : Continuous (fun u => upperTest p u (a,b)) := by
@@ -58,7 +58,7 @@ theorem upper_cont (p a b : ℝ) : Continuous (fun u => upperTest p u (a,b)) := 
   fun_prop
 
 theorem upper_int (hp : -1 < p) (hz : InBox ζ) (a b : Fin d → ℝ) (M : ℝ) :
-    IntervalIntegrable (upperSum p ζ a b) volume 0 M := by
+    IntervalIntegrable (upperTailSum p ζ a b) volume 0 M := by
   have := sheet_finite hp hz
   have hc : Continuous (fun u => ∑ i, upperTest p u (a i,b i)) :=
     continuous_finsetSum _ (fun i _ => upper_cont p (a i) (b i))
@@ -69,7 +69,7 @@ theorem upper_layer (n m : ℕ) (hm : 2 ≤ m) (hp : -1 < offset n m)
     (hs : ∀ᵐ t ∂sheet (offset n m) ζ, t ∈ Icc 0 M)
     {a b : Fin d → ℝ} (ha : ∀ i, 0 < a i) (hb : ∀ i, 0 < b i)
     (ht : ∀ i, threshold (offset n m) (a i,b i) ≤ M) :
-    layer m M (upperSum (offset n m) ζ a b) =
+    layer m M (upperTailSum (offset n m) ζ a b) =
       (∑ i, (a i)^n*(b i)^m) + (m:ℝ)*(m-1:ℝ)*(∫ z, z.1^n*z.2^(m-2) ∂ζ) := by
   let p := offset n m
   have := sheet_finite hp hz
@@ -82,8 +82,8 @@ theorem upper_layer (n m : ℕ) (hm : 2 ≤ m) (hp : -1 < offset n m)
     filter_upwards [h] with z h
     dsimp only [p]
     rw [change_weight n m hm z h.1.1, mul_div_cancel₀ _ (show factor (offset n m) z.1 ≠ 0 from (exp_pos _).ne')]
-  change layer m M (upperSum p ζ a b) = _
-  unfold upperSum
+  change layer m M (upperTailSum p ζ a b) = _
+  unfold upperTailSum
   rw [layer_add m (hc.intervalIntegrable 0 M) ((tail_int (sheet p ζ) M).const_mul 2),
     layer_const, layer_tail _ M hM hs m hm, weightedMoment, he,
     layer_sum m M (fun i u => upperTest p u (a i,b i)) (fun i => upper_cont _ _ _)]

@@ -1,8 +1,8 @@
 # The lower bound for refined BMV by a shifted power in the real integral
 
-**Status.** Candidate general proof for mathematical review, revised 12 December 2026. An AI referee reviewed the earlier draft and proposed the improved estimate in (11). The new real-variable and determinant arguments have not received independent review. Human review and a Lean proof of the full theorem remain pending. The core argument is also recorded on the [Left to Solve desk](https://lefttosolve.com/api/desk/board?problem=refined-bmv-general-lower-bound&since=2398706) in notes #2398931, #2398946 and #2398961, with the quantitative corollary in #2399624 and its improvement in #2400274.
+**Status.** Candidate general proof for mathematical review, revised 12 December 2026. An AI referee reviewed the earlier draft and proposed the improved estimate in (11). The new real-variable and determinant arguments have not received independent review. The [full lower bound](RefinedBMV.lean) is now proved locally in Lean. Independent mathematical review remains pending. The core argument is also recorded on the [Left to Solve desk](https://lefttosolve.com/api/desk/board?problem=refined-bmv-general-lower-bound&since=2398706) in notes #2398931, #2398946 and #2398961, with the quantitative corollary in #2399624 and its improvement in #2400274.
 
-**Lean route.** [PowerProof.md](PowerProof.md) gives the version of §§2–4 checked in Lean from the ordinary power identity (P). It derives the line measures and handles possible mass at the cutoff. The general result remains conditional in Lean on (P).
+**Lean route.** [PowerProof.md](PowerProof.md) gives the version of §§2–4 checked in Lean from the ordinary power identity (P). It derives the line measures and handles possible mass at the cutoff. [PowerClosure.lean](power-review/PowerClosure.lean) now proves (P) from the algebraic cut signs. [Quantitative.md](Quantitative.md) adds a strictly increasing family of finite corrections for noncommuting generators.
 
 **Short reading route.** Read §§1–2, [the real-variable proof of (3) by beta integrals](BetaHinge.md), then §§4–7. This route avoids the sector equation. [LogProjection.md](LogProjection.md) gives a separate determinant derivation of the planar theorem cited in §2. The two alternatives may be checked independently.
 
@@ -272,14 +272,34 @@ Indeed section 5 loses nothing relative to $\operatorname{Tr}(T C^m)$ and sectio
 
 For $m=n=2$ [the constant is exact](ExactGap.lean). Here $[T^{1/2},C]=BA-AB$. Four words have trace $\operatorname{Tr}(A^2 B^2)$ and two have trace $\operatorname{Tr}(ABAB)$. Subtracting the product trace gives exactly $\|[A,B]\|_{\rm HS}^2/3$.
 
+## Equality for every pair of counts
+
+For Hermitian $H,K$, equality in the exponential lower bound holds **if and only if $HK=KH$**. The implication from commutation follows by multiplying the exponentials inside each word. For the reverse, exchange the letters so $n\le m$. If $m\ge2$, equality forces equality in the product estimate and zero energy in the quantitative bound. In the eigenbasis of $A$, that energy is a sum of nonnegative terms
+$$
+ \sum_{ij}\left((T^{1/2})_{ii}-(T^{1/2})_{jj}\right)^2
+              \left|(C^{m/2})_{ij}\right|^2 .
+$$
+Consequently $T^{1/2}$ commutes with $C^{m/2}$. The positive powers used here are injective on the positive real axis, so the spectral subspaces give commutation of $A$ with $C$, hence with $B$. The same argument using injectivity of the real exponential gives commutation of $H$ with $K$. This also proves the equality characterization for the ordered product bound when $m\ge2$.
+
+If $n=m=1$, write $P=e^{H/2},Q=e^{K/2}$. The symmetric product comparison at counts $(2,2)$ applied to $H/2,K/2$ and cyclicity give
+$$
+ \operatorname{Tr}e^{H+K}
+ \le \operatorname{Tr}((PQ)^2)
+ = \operatorname{Tr}(P^2Q^2)-\tfrac12\|PQ-QP\|_{\rm HS}^2 .
+$$
+The last equality is the expansion of the squared norm. Equality with the mean $\operatorname{Tr}(P^2Q^2)$ forces $PQ=QP$ and hence $HK=KH$. At these counts the product bound alone is always an equality.
+
+See [Rigidity.lean](Rigidity.lean), [GoldenCase.lean](GoldenCase.lean) and [Equality.lean](Equality.lean).
+
 ## Scope and dependencies
 
 The proof uses the positive pinching measure of Dinh, Le and Vuong, the Araki–Lieb–Thirring inequality and standard finite-dimensional spectral and complex analysis. It does not use the earlier perturbative results, the asymptotic edge argument, or the parabolic comparison. The real integral controls a **shifted** squared tail directly for $0<r\le1$. For equal counts it suffices to estimate an integrated error at $r>1$. The [unshifted pointwise sign](Unshifted.md) is a separate question. Section 3 there gives an exact counterexample to extending (5) without its weight.
 
 ## Verification record
 
-* [Lean.md](Lean.md) records the exact scope. [BinomialLaw](BinomialLaw.lean) constructs the scalar law. [PowerReduction](PowerReduction.lean) derives the line projections and proves the quantitative and general bounds assuming only `PowerPinching d`. [FinitePinching](FinitePinching.lean) proves equivalence with the finite sign condition (F). Both formulations of the input remain open in Lean.
+* [Lean.md](Lean.md) records the exact scope. [BinomialLaw](BinomialLaw.lean) constructs the scalar law. [PowerReduction](PowerReduction.lean) derives the line projections and proves the quantitative and general bounds assuming only `PowerPinching d`. [FinitePinching](FinitePinching.lean) proves equivalence with the finite sign condition (F). [PowerClosure](power-review/PowerClosure.lean) proves both inputs and applies this reduction.
 * [Desk notes #2451469, #2451806, #2452275 and #2452945](https://lefttosolve.com/api/desk/board?problem=refined-bmv-general-lower-bound&since=2451468) record this plan and the steps to the ordinary power identity.
+* [Lean.md](Lean.md) records the exact scope. [RationalLaw.lean](RationalLaw.lean) constructs the binomial law for every exponent required by the word counts. [BetaTransfer.lean](BetaTransfer.lean) transfers the lower hinge from smooth projections by forward differences. [SmoothReduction.lean](SmoothReduction.lean) establishes both bounds assuming only the smooth planar theorem in §2. [AlgebraicReduction.lean](AlgebraicReduction.lean) gives an equivalent formulation using finite polynomial inequalities. [AlgebraicProof.md](AlgebraicProof.md) explains the formal proof of that input via all the word signs.
 * [Desk notes #2400274, #2400831, #2401905 and #2402502](https://lefttosolve.com/api/desk/board?problem=refined-bmv-general-lower-bound&since=2400162) record the sharper estimate and the formalization steps.
 * [check_gap.py](check_gap.py) checks the strengthened gap and intermediate bounds on 470 exact rational inputs, including 376 noncommuting cases and 60 equal-count cases. It also checks the equality formula at $m=n=2$ on these inputs.
 * [probe_general.py](probe_general.py) compares a first-letter recurrence to the integrated quadratic form of (6), both commutator estimates, the product, and the exponential. It also compares the shifted real integral with an independent conditional semicircle calculation in dimension two. It uses $J_u(s,w)=2\operatorname{Im}(ru t-s t^{r+2}/(r+2))/(\pi(1+r))$ below the cutoff, obtained by substituting $w=st+u t^{-r}$ in the definition of $J_u$. These are floating-point diagnostics only.

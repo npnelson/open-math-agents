@@ -57,7 +57,7 @@ theorem positive (D : PinchingLaw x B e) : PositiveProjection D.W x B := by
       exact integral_nonneg_of_ae (D.support.mono fun z h =>
         mul_nonneg (hn _ h.1) (pow_nonneg (D.left.trans_le h.2.1).le _))
 
-def up (D : PinchingLaw x B e) (p : ℝ) := upperSum p D.ζ D.a D.b
+def up (D : PinchingLaw x B e) (p : ℝ) := upperTailSum p D.ζ D.a D.b
 
 theorem up_nonneg (D : PinchingLaw x B e) (p u : ℝ) : 0 ≤ D.up p u := by
   apply add_nonneg
@@ -102,7 +102,7 @@ theorem split (D : PinchingLaw x B e) {p u : ℝ} (hp : -1 < p) (hu : 0 ≤ u)
       ∑ i, squareTest p u (D.a i,D.b i) := by
     rw [← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun i _ => congrFun (test_split p u) (D.a i,D.b i)
-  unfold up upperSum
+  unfold up upperTailSum
   rw [← h₁, ← sheet_split hp D.inside u]
   ring
 

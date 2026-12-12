@@ -12,7 +12,7 @@ structure Rays (e : ℝ → Fin d → ℝ) : Prop where
 
 def cutTrace (ν : Measure ℝ) [IsFiniteMeasure ν] (r u : ℝ)
     (e : ℝ → Fin d → ℝ) (h s : ℝ) :=
-  ∑ i, cutIntegral (betaKernel ν r u s) h (e s i)
+  ∑ i, rampIntegral (betaKernel ν r u s) h (e s i)
 
 private def cutBound (ν : Measure ℝ) [IsFiniteMeasure ν] (r u : ℝ)
     (e : ℝ → Fin d → ℝ) (s : ℝ) :=

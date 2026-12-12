@@ -8,7 +8,7 @@ noncomputable section
 
 def ramp (h c x : ℝ) := (max x 0 - max (x-h*c) 0)/h
 
-theorem ramp_bounds {h c : ℝ} (hh : 0 < h) (hc : 0 ≤ c) (x : ℝ) :
+theorem rightRamp_bounds {h c : ℝ} (hh : 0 < h) (hc : 0 ≤ c) (x : ℝ) :
     ramp h c x ∈ Icc 0 c := by
   have hm := mul_nonneg hh.le hc
   constructor
@@ -38,20 +38,20 @@ theorem ramp_limit {c : ℝ} (hc : 0 ≤ c) (x : ℝ) :
   · filter_upwards [self_mem_nhdsWithin] with h hh
     rw [if_neg hx, ramp_zero hh hc (le_of_not_gt hx)]
 
-def cutIntegral (g : ℝ → ℝ) (h e : ℝ) := ∫ w, g w * ramp h 1 (w-e)
+def rampIntegral (g : ℝ → ℝ) (h e : ℝ) := ∫ w, g w * ramp h 1 (w-e)
 
 theorem cut_integrable {g : ℝ → ℝ} (hg : Integrable g) {h : ℝ} (hh : 0 < h) (e : ℝ) :
     Integrable (fun w => g w * ramp h 1 (w-e)) := by
   refine hg.mul_bdd (c := 1) ?_ (Eventually.of_forall fun w => ?_)
   · exact (show Continuous (fun w => ramp h 1 (w-e)) by unfold ramp; fun_prop).aestronglyMeasurable
-  · have hb := ramp_bounds hh zero_le_one (w-e)
+  · have hb := rightRamp_bounds hh zero_le_one (w-e)
     rw [Real.norm_of_nonneg hb.1]
     exact hb.2
 
 theorem cut_limit {g : ℝ → ℝ} (hg : Integrable g) (e : ℝ) :
-    Tendsto (fun h => cutIntegral g h e) (𝓝[>] 0) (𝓝 (∫ w in Ioi e, g w)) := by
+    Tendsto (fun h => rampIntegral g h e) (𝓝[>] 0) (𝓝 (∫ w in Ioi e, g w)) := by
   rw [← integral_indicator measurableSet_Ioi]
-  unfold cutIntegral
+  unfold rampIntegral
   apply tendsto_integral_filter_of_dominated_convergence (fun w => ‖g w‖) _ _ hg.norm
   · refine Eventually.of_forall fun w => ?_
     have ht := (ramp_limit zero_le_one (w-e)).const_mul (g w)
@@ -60,22 +60,22 @@ theorem cut_limit {g : ℝ → ℝ} (hg : Integrable g) (e : ℝ) :
     exact (cut_integrable hg hh e).aestronglyMeasurable
   · filter_upwards [self_mem_nhdsWithin] with h hh
     refine Eventually.of_forall fun w => ?_
-    have hb := ramp_bounds (show 0 < h from hh) zero_le_one (w-e)
+    have hb := rightRamp_bounds (show 0 < h from hh) zero_le_one (w-e)
     rw [norm_mul, Real.norm_of_nonneg hb.1]
     exact mul_le_of_le_one_right (norm_nonneg _) hb.2
 
 theorem cut_bounds {g : ℝ → ℝ} (hg : Integrable g) (hp : ∀ w, 0 ≤ g w)
     {h : ℝ} (hh : 0 < h) (e : ℝ) :
-    ‖cutIntegral g h e‖ ≤ ∫ w in Ioi e, g w := by
+    ‖rampIntegral g h e‖ ≤ ∫ w in Ioi e, g w := by
   rw [← integral_indicator measurableSet_Ioi, Real.norm_of_nonneg
-    (show 0 ≤ cutIntegral g h e from integral_nonneg fun w =>
-      mul_nonneg (hp w) (ramp_bounds hh zero_le_one _).1)]
+    (show 0 ≤ rampIntegral g h e from integral_nonneg fun w =>
+      mul_nonneg (hp w) (rightRamp_bounds hh zero_le_one _).1)]
   apply integral_mono (cut_integrable hg hh e) (hg.indicator measurableSet_Ioi)
   intro w
   change g w * ramp h 1 (w-e) ≤ _
   by_cases hw : w ∈ Ioi e
   · rw [indicator_of_mem hw]
-    exact mul_le_of_le_one_right (hp w) (ramp_bounds hh zero_le_one _).2
+    exact mul_le_of_le_one_right (hp w) (rightRamp_bounds hh zero_le_one _).2
   · rw [indicator_of_notMem hw, ramp_zero hh zero_le_one
       (sub_nonpos.mpr (le_of_not_gt hw)), mul_zero]
 

@@ -29,7 +29,7 @@ theorem plane_limit (hr : 0 < r) (hζ : InBox ζ) (u : ℝ) :
     fun_prop
   · filter_upwards [self_mem_nhdsWithin] with h hh
     filter_upwards [hb] with z hz
-    have hp := ramp_bounds (show 0 < h from hh) (rpow_nonneg hz.1.1.le r) (u-z.1^r*z.2)
+    have hp := rightRamp_bounds (show 0 < h from hh) (rpow_nonneg hz.1.1.le r) (u-z.1^r*z.2)
     rw [planeRamp, Real.norm_of_nonneg hp.1]
     exact hp.2.trans (Real.rpow_le_rpow hz.1.1.le hz.1.2 hr.le)
 

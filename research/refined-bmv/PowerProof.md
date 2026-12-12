@@ -1,8 +1,8 @@
 # From polynomial pinching to the refined BMV lower bound
 
-This is the route checked by [PowerReduction.lean](PowerReduction.lean). It replaces the complex contour and smoothing arguments in §§3–4 of [General.md](General.md). It uses one external mathematical input. The input and its equivalent finite formulation at the end are **open in Lean**.
+This is the route checked by [PowerReduction.lean](PowerReduction.lean). It replaces the complex contour and smoothing arguments in §§3–4 of [General.md](General.md). The ordinary power identity and its equivalent finite formulation are proved in [PowerClosure.lean](power-review/PowerClosure.lean). This deduction shares the [cut signs](AlgebraicProof.md) with the rational-law deduction.
 
-## The external input
+## The power identity
 
 Let $A=\operatorname{diag}(e^{x_i})$ and let $B$ be positive definite. We need $d$ points $(a_i,b_i)$, a finite positive measure $\zeta$ and a compact square $[l,R]^2$ with $l>0$ containing those points and supporting the measure. Require $e^{x_i}\in[l,R]$ as well. For $s,t\in\mathbb R$ and every integer $k\ge0$ require
 $$
@@ -13,6 +13,12 @@ $$
 The integral term is defined as zero for $k<2$. Here and below the power in a trace acts on the matrix. See [PowerSheet](ProjectionPowers.lean) for the exact data.
 
 These are the power tests of [Dinh, Le and Vuong, Theorem 3.1, equation (8)](https://arxiv.org/html/2610.31851v1#S3). In that theorem take the common eigenvalue pairs of $A$ and the pinching of $B$ at $A$. A compression preserves the scalar lower and upper bounds on $B$, so a common positive square exists. The [determinant proof](LogProjection.md) gives a second written route to (P). Its analysis has not been formalized. [CircleProof.md](CircleProof.md) gives a third route with a partially checked determinant argument and a checked limiting step.
+
+## Proof of the power identity
+
+Take $a_i=e^{x_i}$ and $b_i=\operatorname{Re} B_{ii}$ in the given basis. The [algebraic construction](AlgebraicProof.md) gives `all_word_signs` on a compact square containing these atoms. Applying `wordSigns_iff`, `positive_of_signs` and `boxPositive_iff` gives a single positive measure supported on that square with the required moment identities for every direction $(s,1)$. The diagonal entries of $B$ stay fixed even within repeated eigenspaces of $A$.
+
+For $t\ne 0$, apply this identity at $s/t$ and multiply by $t^k$. For $k\ge2$ the curvature term has degree $k-2$ and therefore acquires the required $t^2$ factor. Degrees zero and one follow from dimension and trace. At $t=0$ the diagonal power gives the result directly. This proves `diagonal_power_sheet`, hence `power_pinching` and `finite_pinching`. Applying the reduction below gives `lower_via_powers`.
 
 ## The scalar law at every real exponent
 
@@ -91,7 +97,7 @@ The upper tail is $\sum_i a_i^{-r}(a_i^rb_i-u)_+^2+2\int_{\{a^rb\ge u\}} a^r\,d\
 
 [UpperLayer](UpperLayer.lean) recovers the word coefficient from the upper tail at $r=n/(m-1)$, including $m=2$. [PinchingReduction](PinchingReduction.lean) uses (P) separately at the original and clipped second matrices. The finite comparison and trace argument of [General.md](General.md) finish the proof, including the stronger commutator estimate.
 
-## A finite formulation of the open input
+## A finite formulation of the power identity
 
 Keep $A,B$, the points and the square fixed. For each finite family of real coefficients and natural exponents set
 $$
@@ -107,4 +113,4 @@ The points and square must work for **all** finite families. The tests may have 
 
 (P) implies (F) by integration. Conversely, (F) defines a positive linear functional on the span of the curvatures. Indeed if two combinations have the same curvature, their difference and its negative both have zero curvature, so their assigned values agree. The span contains 1 by taking $b^2/2$. Thus the M. Riesz extension theorem gives a positive functional on all continuous functions on the square. Riesz–Markov–Kakutani yields the required finite positive measure, and testing a single power gives (P). [PositiveMoments](PositiveMoments.lean) and [FinitePinching](FinitePinching.lean) prove both directions in Lean.
 
-This equivalence concerns the external input. The refined BMV inequality is a consequence. No converse from refined BMV to (P) or (F) is asserted.
+This equivalence concerns the two planar properties. The refined BMV inequality is a consequence. No converse from refined BMV to (P) or (F) is asserted.

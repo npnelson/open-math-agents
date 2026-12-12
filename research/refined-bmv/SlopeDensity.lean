@@ -35,7 +35,7 @@ theorem marginal_difference {ζ : Measure (ℝ × ℝ)} {s : ℝ} {x y : Fin d �
     (hm : LineMarginal ζ s x y) {g : ℝ → ℝ} (hg : Integrable g)
     {h : ℝ} (hh : 0 < h) :
     (∫ z, (g (s*z.1+z.2)-g (s*z.1+z.2+h))/h ∂ζ) =
-      (∑ i, cutIntegral g h (x i)) - ∑ i, cutIntegral g h (y i) := by
+      (∑ i, rampIntegral g h (x i)) - ∑ i, rampIntegral g h (y i) := by
   have hc : Continuous (lineDensity x y) := by unfold lineDensity; fun_prop
   have hi : Integrable (fun w => g w * lineDensity x y w) :=
     hg.mul_bdd hc.aestronglyMeasurable (Eventually.of_forall (density_bound x y))

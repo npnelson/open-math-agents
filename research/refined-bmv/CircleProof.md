@@ -2,7 +2,7 @@
 
 This is a proposed self-contained route to (P) in [PowerProof.md](PowerProof.md), the power specialization of [Dinh, Le and Vuong, Theorem 3.1](https://arxiv.org/html/2610.31851v1#S3). It uses an intermediate elliptic operator and permits the points to move. The [earlier determinant argument](LogProjection.md) uses a real pencil and pinching directly. No novelty claim is intended.
 
-**Verification boundary.** The transformation to the two factored circle averages in §§1–2 and the deduction of the moment identity in §3 are written mathematics awaiting review. Lean proves the sign and measurability of the density, the limit in §2 given the weighted identity and spectral lists, the limit in §4 and the implication from [CircleIdentity](CircleReduction.lean) to the quantitative and general bounds via [powers_of_circle](CircleReduction.lean). This is an alternative to importing the power identity. Neither route needs both hypotheses.
+**Verification boundary.** The transformation to the two factored circle averages in §§1–2 and the deduction of the moment identity in §3 are written mathematics awaiting review. Lean proves the sign and measurability of the density, the limit in §2 given the weighted identity and spectral lists, the limit in §4 and the implication from [CircleIdentity](CircleReduction.lean) to the quantitative and general bounds via [powers_of_circle](CircleReduction.lean). The [algebraic proof of the power identity](power-review/PowerClosure.lean) bypasses these remaining steps.
 
 ## 1. The density and a line through it
 
