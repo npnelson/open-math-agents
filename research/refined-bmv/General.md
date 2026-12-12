@@ -2,6 +2,8 @@
 
 **Status.** Candidate general proof for mathematical review, revised 12 December 2026. An AI referee reviewed the earlier draft and proposed the improved estimate in (11). The new real-variable and determinant arguments have not received independent review. Human review and a Lean proof of the full theorem remain pending. The core argument is also recorded on the [Left to Solve desk](https://lefttosolve.com/api/desk/board?problem=refined-bmv-general-lower-bound&since=2398706) in notes #2398931, #2398946 and #2398961, with the quantitative corollary in #2399624 and its improvement in #2400274.
 
+**Lean route.** [PowerProof.md](PowerProof.md) gives the version of §§2–4 checked in Lean from the ordinary power identity (P). It derives the line measures and handles possible mass at the cutoff. The general result remains conditional in Lean on (P).
+
 **Short reading route.** Read §§1–2, [the real-variable proof of (3) by beta integrals](BetaHinge.md), then §§4–7. This route avoids the sector equation. [LogProjection.md](LogProjection.md) gives a separate determinant derivation of the planar theorem cited in §2. The two alternatives may be checked independently.
 
 ## 1. Statement and the change of weight
@@ -276,7 +278,8 @@ The proof uses the positive pinching measure of Dinh, Le and Vuong, the Araki–
 
 ## Verification record
 
-* [Lean.md](Lean.md) records the exact scope. [ProjectedQuadratic.lean](ProjectedQuadratic.lean) derives (2) and the other two evaluations from ordinary projections and compact positivity. [BetaSquare.lean](BetaSquare.lean) gives the scalar lower test from a binomial law. [BetaPencil.lean](BetaPencil.lean) proves order and integrability for the concrete pencil. [BetaReduction.lean](BetaReduction.lean) concludes the general inequality from two remaining hypotheses, `BinomialLaws` and `SlopeTransfers d`. These require the probability law construction and compatibility of the planar projection with the slope integral, respectively.
+* [Lean.md](Lean.md) records the exact scope. [BinomialLaw](BinomialLaw.lean) constructs the scalar law. [PowerReduction](PowerReduction.lean) derives the line projections and proves the quantitative and general bounds assuming only `PowerPinching d`. [FinitePinching](FinitePinching.lean) proves equivalence with the finite sign condition (F). Both formulations of the input remain open in Lean.
+* [Desk notes #2451469, #2451806, #2452275 and #2452945](https://lefttosolve.com/api/desk/board?problem=refined-bmv-general-lower-bound&since=2451468) record this plan and the steps to the ordinary power identity.
 * [Desk notes #2400274, #2400831, #2401905 and #2402502](https://lefttosolve.com/api/desk/board?problem=refined-bmv-general-lower-bound&since=2400162) record the sharper estimate and the formalization steps.
 * [check_gap.py](check_gap.py) checks the strengthened gap and intermediate bounds on 470 exact rational inputs, including 376 noncommuting cases and 60 equal-count cases. It also checks the equality formula at $m=n=2$ on these inputs.
 * [probe_general.py](probe_general.py) compares a first-letter recurrence to the integrated quadratic form of (6), both commutator estimates, the product, and the exponential. It also compares the shifted real integral with an independent conditional semicircle calculation in dimension two. It uses $J_u(s,w)=2\operatorname{Im}(ru t-s t^{r+2}/(r+2))/(\pi(1+r))$ below the cutoff, obtained by substituting $w=st+u t^{-r}$ in the definition of $J_u$. These are floating-point diagnostics only.

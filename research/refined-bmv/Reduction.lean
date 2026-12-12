@@ -42,19 +42,32 @@ private theorem cases_offset {n m : ℕ} (hn : 0 < n) (h : n ≤ m) (hm : 2 ≤ 
     exact ⟨hl, by linarith only [div_pos h₁ h₃],
       sub_nonpos.mpr ((div_le_iff₀ h₃).mpr (by linarith))⟩
 
+/-- Both a measure on thresholds and a direct layer integral can supply
+the same finite comparison. -/
+def IntegratedBound (d : ℕ) : Prop :=
+  ∀ (n m : ℕ), 0 < n → n ≤ m → 2 ≤ m → ∀ (H K : CMatrix d),
+    H.IsHermitian → K.IsHermitian → ∀ F : Frame H K (offset n m),
+    spectralForm (F.U : CMatrix d) (L (offset n m) F.x) (integrated m F.y) ≤
+      averageTrace n m (exp H) (exp K)
+
+theorem WordRepresentation.integrated_bound (rep : WordRepresentation d) :
+    IntegratedBound d := by
+  intro n m hn h hm H K hH hK F
+  obtain ⟨R,P,hP⟩ := rep n m hn h hm H K hH hK F
+  exact (pencil_comparison P m hm).trans_eq hP
+
 /-- The quantitative product bound retains all the slack from section 6. -/
-theorem quantitative_of_inputs (rep : WordRepresentation d)
+theorem quantitative_of_integrated (rep : IntegratedBound d)
     {n m : ℕ} (hn : 0 < n) (h : n ≤ m) (hm : 2 ≤ m)
     {H K : CMatrix d} (hH : H.IsHermitian) (hK : K.IsHermitian)
     (F : Frame H K (offset n m)) :
     testProduct H K n m + gap n m *
       energy (F.U : CMatrix d) (roots (offset n m) F.x) (halfPowers m F.y) ≤
       averageTrace n m (exp H) (exp K) := by
-  obtain ⟨R,P,hP⟩ := rep n m hn h hm H K hH hK F
   have hu := rotation_relations F.U
   have hm' : (2:ℝ) ≤ m := by exact_mod_cast hm
   refine le_trans (add_le_add (product_le_middle (alt_proved d) n m hm F) (le_refl _)) ?_
-  refine le_trans ?_ ((pencil_comparison P m hm).trans_eq hP)
+  refine le_trans ?_ (rep n m hn h hm H K hH hK F)
   unfold gap
   rcases cases_offset hn h hm with ⟨hl,hp,hp'⟩|⟨he,hp,hp',hpm⟩
   · rw [if_pos hl]
@@ -62,14 +75,14 @@ theorem quantitative_of_inputs (rep : WordRepresentation d)
   · rw [if_neg (not_lt.mpr he.ge)]
     exact equal_finite hu _ _ hp hp' hm' hpm F.x F.y
 
-theorem ordered_of_inputs (rep : WordRepresentation d)
+theorem ordered_of_integrated (rep : IntegratedBound d)
     {n m : ℕ} (hn : 0 < n) (h : n ≤ m)
     {H K : CMatrix d} (hH : H.IsHermitian) (hK : K.IsHermitian) :
     (exp (n • H + m • K)).trace.re ≤ averageTrace n m (exp H) (exp K) := by
   apply le_trans (exp_le_product (alt_proved d) hH hK n m (hn.trans_le h))
   by_cases hm : 2 ≤ m
   · obtain ⟨F⟩ := frame_exists H K hH hK (offset n m)
-    refine le_trans (le_add_of_nonneg_right ?_) (quantitative_of_inputs rep hn h hm hH hK F)
+    refine le_trans (le_add_of_nonneg_right ?_) (quantitative_of_integrated rep hn h hm hH hK F)
     apply mul_nonneg
     · unfold gap
       split <;> positivity
@@ -81,16 +94,40 @@ theorem ordered_of_inputs (rep : WordRepresentation d)
     subst n m
     rw [product_single, single_pair]
 
+/-- The proposed target, conditional on IntegratedBound. -/
+theorem general_of_integrated (d n m : ℕ) (_hd : 0 < d) (hn : 0 < n) (hm : 0 < m)
+    (H K : CMatrix d) (hH : H.IsHermitian) (hK : K.IsHermitian)
+    (rep : IntegratedBound d) :
+    ((NormedSpace.exp (n • H + m • K)).trace).re ≤
+      averageTrace n m (NormedSpace.exp H) (NormedSpace.exp K) := by
+  rcases le_total n m with h|h
+  · exact ordered_of_integrated rep hn h hH hK
+  · rw [exchange, add_comm (n • H)]
+    exact ordered_of_integrated rep hm h hK hH
+
+/-- The quantitative product bound retains all the slack from section 6. -/
+theorem quantitative_of_inputs (rep : WordRepresentation d)
+    {n m : ℕ} (hn : 0 < n) (h : n ≤ m) (hm : 2 ≤ m)
+    {H K : CMatrix d} (hH : H.IsHermitian) (hK : K.IsHermitian)
+    (F : Frame H K (offset n m)) :
+    testProduct H K n m + gap n m *
+      energy (F.U : CMatrix d) (roots (offset n m) F.x) (halfPowers m F.y) ≤
+      averageTrace n m (exp H) (exp K) :=
+  quantitative_of_integrated rep.integrated_bound hn h hm hH hK F
+
+theorem ordered_of_inputs (rep : WordRepresentation d)
+    {n m : ℕ} (hn : 0 < n) (h : n ≤ m)
+    {H K : CMatrix d} (hH : H.IsHermitian) (hK : K.IsHermitian) :
+    (exp (n • H + m • K)).trace.re ≤ averageTrace n m (exp H) (exp K) :=
+  ordered_of_integrated rep.integrated_bound hn h hH hK
+
 /-- The proposed target, conditional on WordRepresentation. -/
 theorem general_of_inputs (d n m : ℕ) (_hd : 0 < d) (hn : 0 < n) (hm : 0 < m)
     (H K : CMatrix d) (hH : H.IsHermitian) (hK : K.IsHermitian)
     (rep : WordRepresentation d) :
     ((NormedSpace.exp (n • H + m • K)).trace).re ≤
-      averageTrace n m (NormedSpace.exp H) (NormedSpace.exp K) := by
-  rcases le_total n m with h|h
-  · exact ordered_of_inputs rep hn h hH hK
-  · rw [exchange, add_comm (n • H)]
-    exact ordered_of_inputs rep hm h hK hH
+      averageTrace n m (NormedSpace.exp H) (NormedSpace.exp K) :=
+  general_of_integrated d n m _hd hn hm H K hH hK rep.integrated_bound
 
 /-- Unconditional product-to-exponential comparison in arbitrary dimension. -/
 theorem exponential_le_product {H K : CMatrix d} (hH : H.IsHermitian) (hK : K.IsHermitian)

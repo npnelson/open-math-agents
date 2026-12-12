@@ -38,7 +38,7 @@ structure PencilData (U : ι → ι → ℂ) (D : ι → ι → ℝ) (y : ι →
 
 variable {U : ι → ι → ℂ} {D : ι → ι → ℝ} {y : ι → ℝ} {R : ℝ}
 
-theorem lower_mono (P : PencilData U D y R) (u : ℝ) (hu : 0 ≤ u)
+theorem LowerKernel.mono (P : LowerKernel ι) (u : ℝ) (hu : 0 ≤ u)
     (V W : ι → ℝ) (hv : ∀ i, 0 < V i) (h : V ≤ W) :
     lo P.K (P.pencil W) u ≤ lo P.K (P.pencil V) u := by
   apply setIntegral_mono_on (P.outerInt u W hu (fun i => (hv i).trans_le (h i)))
@@ -50,6 +50,11 @@ theorem lower_mono (P : PencilData U D y R) (u : ℝ) (hu : 0 ≤ u)
   exact setIntegral_mono_set (P.innerInt u s _ hu hs)
     (Filter.Eventually.of_forall fun t => P.pos u s t hu hs)
     (Filter.Eventually.of_forall fun _ ht => Ioi_subset_Ioi (P.ordered V W hv h s hs i) ht)
+
+theorem lower_mono (P : PencilData U D y R) (u : ℝ) (hu : 0 ≤ u)
+    (V W : ι → ℝ) (hv : ∀ i, 0 < V i) (h : V ≤ W) :
+    lo P.K (P.pencil W) u ≤ lo P.K (P.pencil V) u :=
+  P.toLowerKernel.mono u hu V W hv h
 
 theorem entry_neg (U : ι → ι → ℂ) (D : ι → ι → ℝ) (v : ι → ℝ) :
     entryForm U D (fun i => -v i) = entryForm U D v := by

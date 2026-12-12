@@ -30,7 +30,7 @@ theorem threshold_measurable (p : ℝ) : Measurable (threshold p) := by
   unfold threshold factor
   fun_prop
 
-private theorem change_weight (n m : ℕ) (hm : 2 ≤ m) (z : ℝ × ℝ) (hz : 0 < z.1) :
+theorem change_weight (n m : ℕ) (hm : 2 ≤ m) (z : ℝ × ℝ) (hz : 0 < z.1) :
     threshold (offset n m) z ^ (m-2) =
       z.1^n * z.2^(m-2) / factor (offset n m) z.1 := by
   have h₂ : 2 ≤ (m:ℝ) := by exact_mod_cast hm

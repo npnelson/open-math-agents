@@ -13,7 +13,7 @@ variable {d : ℕ}
 private theorem real_diag_positive {v : Fin d → ℝ} (hv : ∀ i, 0 < v i) : (diagR v).PosDef :=
   posDef_diagonal_iff.mpr fun i => Complex.pos_iff.mpr ⟨hv i,rfl⟩
 
-private theorem second_positive (U : Rotation d) (p : ℝ) (x V : Fin d → ℝ)
+theorem second_positive (U : Rotation d) (p : ℝ) (x V : Fin d → ℝ)
     (hv : ∀ i, 0 < V i) : (secondMatrix U p x V).PosDef := by
   have hu : IsUnit (U : CMatrix d) := Unitary.isUnit_coe
   have hd : (diagR (roots p x)).PosDef := real_diag_positive (fun i => Real.exp_pos _)
