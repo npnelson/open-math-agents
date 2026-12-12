@@ -1,6 +1,6 @@
 # Lean verification of the refined BMV argument
 
-**The general proof is incomplete in Lean.** Start with [general_of_transfer](BetaReduction.lean) and its last two hypotheses. [Audit.lean](Audit.lean) lists the preceding results, including the older reduction. The definitions of `word` and `averageTrace` in [WordMean.lean](WordMean.lean) follow [proposed statement #217870](https://github.com/lefttosolve2/open-math-agents/pull/217870). This is local research. No upstream proof acceptance is implied.
+**The general proof is incomplete in Lean.** Start with [general_of_smooth](SmoothReduction.lean) and its hypothesis `SmoothProjections d`. The Lean proof reduces the unrestricted bound and its quantitative strengthening to a specialization of a known planar projection theorem. [Audit.lean](Audit.lean) lists the preceding results, including the older reduction. The definitions of `word` and `averageTrace` in [WordMean.lean](WordMean.lean) follow [proposed statement #217870](https://github.com/lefttosolve2/open-math-agents/pull/217870). This is local research. No upstream proof acceptance is implied.
 
 ## What is unconditional
 
@@ -22,40 +22,55 @@ For the small-count proof, let $A=e^H,B=e^K$. Every word with two occurrences of
 
 [BetaHinge.md](BetaHinge.md) supplies a real-variable alternative to the complex arc. [BetaNormalization.lean](BetaNormalization.lean) proves the beta integral cancellation. [BetaUniform.lean](BetaUniform.lean) assumes a finite measure satisfying `BinLaw`, weights the product measure by its coordinate and proves that the transformed measure is uniform. [BetaCutoff.lean](BetaCutoff.lean) proves the discontinuous test identity even at the cutoff. [BetaRay.lean](BetaRay.lean) proves nonnegativity, the change of variables, integrability and the first hinge. [BetaSquare.lean](BetaSquare.lean) proves joint integrability and the squared hinge by Fubini.
 
-This chain has an explicit input. `BinLaw` requires the gamma quotient moments for every nonnegative integer index and an almost sure bound. The last section of [BetaHinge.md](BetaHinge.md) supplies this law on paper using the beta product, Gauss multiplication and a compactness argument. The earlier finite calculation using only a subsequence of moments already suffices for the rational exponents in the written proof.
+[RationalLaw.lean](RationalLaw.lean) now proves `binLaw_ratio` for every pair of positive integers $N,L$ with $r=N/L$. [GammaGrid.lean](GammaGrid.lean) derives the ratio form of Gauss multiplication from Bohr–Mollerup uniqueness. [GridMatch.lean](GridMatch.lean) matches the two sorted grids with ties. [BetaFactors.lean](BetaFactors.lean) builds the independent beta factors using a point mass for equality. [BinomialScale.lean](BinomialScale.lean) gives the support bound and the cancellation. The application uses $N=n,L=m-1$ and treats $n=m=1$ separately. [RationalReduction.lean](RationalReduction.lean) records the intermediate result with the older `SlopeTransfers` assumption.
 
-## The precise open input
+## The one remaining theorem
 
-[BetaReduction.lean](BetaReduction.lean) uses `BinomialLaws` and `SlopeTransfers d`. The former is the existence of the scalar laws just described for $0<r\le2$. The latter asks for a [SlopeTransfer](BetaReduction.lean) in each [spectral frame](SpectralFrame.lean), $r=1+p$. For every smaller positive spectrum $V$ the second matrix has the form $T^{1/2}U\operatorname{diag}(V)U^*T^{1/2}$, with $T=A^{-r}$ and $U$ the eigenbasis of $C$ in the first basis.
-
-[PencilOrder.lean](PencilOrder.lean) proves eigenvalue monotonicity for Hermitian matrices and applies it to this concrete pencil in both arguments. [PencilFloor.lean](PencilFloor.lean) proves a positive affine lower bound. [BetaSupport.lean](BetaSupport.lean) and [BetaPencil.lean](BetaPencil.lean) prove the integrability obligations, construct the lower kernel and identify its scalar action. The remaining matrix transfer has two parts.
-
-1. **Positive planar representation.** Construct the functional $\mathcal W$ of §2, including its projection rule for ordinary powers and compact positivity at every relevant input. Construct the finite measures providing the upper tests and the monomial rule. The principal external result here is [Dinh, Le and Vuong, Theorem 3.1](https://arxiv.org/html/2610.31851v1#S3). [LogProjection.md](LogProjection.md) gives another derivation. Only the span of the displayed test functions matters. An algebraic linear extension to the full function space need not preserve positivity outside that span.
-2. **Integral projection.** Prove that the functional is local to the positive quadrant at positive spectra and maps the integral of scalar slope tests to the integral of the pencil traces. The one-sided averaging in §4 of [General.md](General.md) gives this argument in prose. `SlopeTransfer.evaluations` states the required upper-tail and integral projection laws explicitly. `SlopeTransfer.toProjection` then invokes the checked scalar identity and ordered kernel. The earlier [complex-arc approach](HingeInverse.lean) is optional.
-
-Here is the measure convention needed in item 1. At each input, let $(a_i,b_i)$ be the pinching atoms and $\zeta$ the planar measure from the paper. On $a>0,b\ge0$ set
+[general_of_smooth and quantitative_of_smooth](SmoothReduction.lean) use [SmoothProjections d](SmoothPlanar.lean). For each positive diagonal $A$ and the positive second matrix $B$ in the eigenbasis of $A$, write $a_i$ for the diagonal of $A$ and $e_i(s)$ for the eigenvalues of $sA+B$. The input gives positive $b_i$ and a finite positive measure $\zeta$ supported with the pairs $(a_i,b_i)$ in some $[l,R]^2$ with $l>0$. The only projection identity is [SmoothLine](ForwardProjection.lean). For all real $s$ and $C^2$ functions $f$,
 $$
- d\tau=d\zeta+\sum_i\delta_{a_i}(da)\,(b_i-b)_+\,db,\qquad
- d\sigma=2a^r\,d\tau.
+\int f''(sa+b)\,d\zeta=\sum_i f(e_i(s))-\sum_i f(sa_i+b_i).
 $$
-For tests vanishing with their first $b$ derivative at zero, twice integrating the second derivative against the triangular densities recovers the atoms. This gives
+The variable $s$ ranges over the whole real line for polynomial projections. The kernel comparison only uses $s>0$.
+
+This is a specialization of [Dinh, Le and Vuong, Theorem 3.1, equation (8)](https://arxiv.org/html/2610.31851v1#S3) with coefficients $(s,1)$. Choose $b_i$ from the eigenvalues of the compressions of $B$ to the eigenspaces of $A$. The positive spectral intervals of the two matrices fit in a common box. The paper gives one measure for all slopes. The zero-dimensional case admits the zero measure. [LogProjection.md](LogProjection.md) gives an alternative derivation. **The existence of these data has no Lean proof in this package.** All three formulations below have the same mathematical obligation.
+
+## From smooth projections to the word mean
+
+* [SmoothPlanar.lean](SmoothPlanar.lean) extends derivative and integral maps from their natural linear domains. [SmoothPowers.lean](SmoothPowers.lean) recovers ordinary power projections for all real coefficients and positivity on continuous first-coordinate weights. The proof includes a zero second coefficient. This supplies the hypotheses of [ProjectedQuadratic.lean](ProjectedQuadratic.lean).
+* [ForwardProjection.lean](ForwardProjection.lean) applies two forward differences to a second primitive of the continuous decreasing kernel tail $J$. Two applications of the mean value theorem put the result between $J(w+2h)$ and $J(w)$. [SmoothLimit.lean](SmoothLimit.lean) uses the sum of the two pencil traces as a majorant. [BetaPrimitive.lean](BetaPrimitive.lean) proves continuity and uses the lower corner of the support box to control every nonnegative translate.
+* [DifferenceSwap.lean](DifferenceSwap.lean) interchanges the finite differences and the integral before taking a limit. [ForwardHinge.lean](ForwardHinge.lean) bounds the squared hinge differences by $2a^r$ and proves convergence to $2a^r$ on $a^r b<u$ and zero elsewhere, including equality. [BetaTransfer.lean](BetaTransfer.lean) proves the exact lower formula. This proof works even when the measure charges the threshold graph.
+* [WeightedLayers.lean](WeightedLayers.lean) treats the complementary weak inequality. [AtomLayers.lean](AtomLayers.lean) treats each eigenvalue pair separately. [SmoothSplit.lean](SmoothSplit.lean) proves the quadratic split and [SmoothLayer.lean](SmoothLayer.lean) identifies the integrated upper test with the monomial. [SmoothComparison.lean](SmoothComparison.lean) uses a fresh planar measure after clipping and the same scalar law on both sides. There is no requested projection at a nonsmooth function.
+
+## Equivalent tests for the open theorem
+
+[MomentReduction.lean](MomentReduction.lean) proves `PowerProjections d ↔ SmoothProjections d`. The hypothesis only needs equality of the two traces and polynomial moments of the projected measure. [TaylorMoment.lean](TaylorMoment.lean) and [PolynomialProjection.lean](PolynomialProjection.lean) put the Taylor remainders of the pinched spectrum on the measure side. Both sides then give positive functionals on continuous second derivatives. Compact moment uniqueness applies without a signed-measure approximation argument.
+
+[AlgebraicReduction.lean](AlgebraicReduction.lean) removes the unknown measure from the hypothesis. Write $y_i(s)=sa_i+b_i$ and
 $$
- \mathcal W(a^j b^k)=\tfrac{k(k-1)}{2}\int a^{j-r}b^{k-2}\,d\sigma
- \quad(k\ge2),\qquad
- F_+(u)=\sigma\{a^r b\ge u\}.
+D_{s,k}=\frac{\sum_i e_i(s)^{k+2}-\sum_i y_i(s)^{k+2}}{(k+2)(k+1)}.
 $$
-Equality at a cutoff is immaterial since $\zeta$ has a density and each triangular measure gives the graph zero mass. With $r=n/(m-1)$ the integrand $a^{n-r}b^{m-2}$ is $(a^r b)^{m-2}$. The [pushforward](PlanarProjection.lean), [moment integration](LayerMeasure.lean), and [coefficient extraction](WordProjection.lean) are verified given these rules.
+In addition to $\sum_i e_i(s)=\sum_i y_i(s)$, require that every finite real coefficient family satisfies
+$$
+\sum_{s,k} c_{s,k}(sa+b)^k\ge0 \text{ on }[l,R]^2
+\quad\Longrightarrow\quad
+\sum_{s,k} c_{s,k}D_{s,k}\ge0 .
+$$
+The coefficients may have either sign. [PositiveExtension.lean](PositiveExtension.lean) proves this test sufficient by the Riesz extension and representation theorems. Testing a zero polynomial with both signs forces consistency. The constant polynomial lets the span dominate every continuous function on the box. The converse follows by integration, giving `algebraic_iff`. This equivalence still requires positivity for **all** finite families. A numerical sample of such inequalities cannot discharge it.
+
+The [earlier fork version](https://github.com/npnelson/open-math-agents/tree/5ddfdff6fa4fc0755d3bfd2ed0fcf6089fcf76d1/research/refined-bmv) remains available. A [parallel npnelson worktree](https://lefttosolve.com/api/desk/board?problem=refined-bmv-general-lower-bound&since=2451469) reports an all-real Euler-product construction and a transfer via one-sided differences of the density. [Note 2452945](https://lefttosolve.com/api/desk/board?problem=refined-bmv-general-lower-bound&since=2452944) also reports a reduction to ordinary power projections there. The files here implement the rational beta product and two forward differences of a primitive. The two worktrees share the earlier package and operator.
+
+[WordCriterion.md](WordCriterion.md) turns this into a countable family of tests in word traces. [SegmentHinge.lean](SegmentHinge.lean) and [OrthogonalHinge.lean](OrthogonalHinge.lean) verify the exact square and matrix comparison used for quadratic weights in §5. These two modules are separate from the conditional proof. The full countable reduction and its other boundary cases are written arguments.
 
 ## How the checked deductions fit
 
 * [PencilComparison](PencilComparison.lean) uses positivity of the common kernel to compare the lower tails against the ordered pencil. The two split identities give clipping. [ClippingIntegral](ClippingIntegral.lean) and [LayerIntegral](LayerIntegral.lean) integrate the difference directly, treating $m=2$ separately.
 * [BasisTransfer](BasisTransfer.lean) and [KernelSigns](KernelSigns.lean) use the rows and columns of the change-of-basis matrix. With $P_{ijk}=U_{ik}\overline{U_{jk}}$ the spectral weights are $q_{kl}=\sum_{ij}L_{ij}\operatorname{Re}(P_{ijk}\overline{P_{ijl}})$. The sign off the diagonal changes with $p$. [FiniteComparison](FiniteComparison.lean) combines the sign with the two bounds for the integrated pair and the sharpened estimate (11).
 * [Araki](Araki.lean) tests $F(z)=e^{zY/2}e^{zX}$ at $\theta=Q/M$ using the singular vectors at $\theta$. For $F(\theta)=U\operatorname{diag}(e^{s_i})V$ the scalar test is $\sum_i e^{(2M-zM/Q)s_i}(U^*F(z)V^*)_{ii}$. Its value at $\theta$ is the left trace power $L$. On the left edge its norm is bounded by $L$. On the right edge [Young's inequality and the unitary row and column identities](StripEdges.lean) bound its norm by $(1-1/(2Q))L+R/(2Q)$ with $R$ the right trace power. [Three lines](StripAnalytic.lean) gives $L\le R$.
-* [TraceStep](TraceStep.lean) and [MiddleStep](MiddleStep.lean) apply this twice. [Reduction](Reduction.lean) combines the estimates and exchanges counts. `general_of_planar` supplies the intermediate `WordRepresentation` from the explicit analytic data.
+* [TraceStep](TraceStep.lean) and [MiddleStep](MiddleStep.lean) apply this twice. [Reduction](Reduction.lean) combines the estimates and exchanges counts. [SmoothReduction](SmoothReduction.lean) uses the integrated comparison directly, bypassing the older `WordRepresentation` interface.
 
 ## Reproduce
 
-The local build used Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` from the project's `formal-conjectures` environment. The 48 modules below define the verification set. Other Lean files in the directory record earlier experiments and are outside this check. Start in this directory, with `lean` on PATH and `LEAN_PATH` already set to the pinned Mathlib build and its dependencies. The following PowerShell commands use a fresh temporary output directory.
+The local build used Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` from the project's `formal-conjectures` environment. The 75 modules below define the verification set. Other Lean files in the directory record earlier experiments and are outside this check. Start in this directory, with `lean` on PATH and `LEAN_PATH` already set to the pinned Mathlib build and its dependencies. The following PowerShell commands use a fresh temporary output directory.
 
 ```powershell
 $out = New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid()))
@@ -69,6 +84,11 @@ $modules = @(
   'PencilMoments SegmentMoments MomentDensity ContinuousMoments'
   'ProjectedQuadratic ProjectionReduction BetaNormalization BetaUniform'
   'BetaCutoff BetaRay BetaSquare PencilOrder PencilFloor BetaSupport BetaPencil BetaReduction'
+  'GammaGrid GridMatch BetaFactors BinomialScale RationalLaw RationalReduction AtomLayers'
+  'ForwardProjection ForwardHinge SmoothLimit BetaPrimitive DifferenceSwap BetaTransfer'
+  'SmoothPlanar WeightedLayers SmoothPowers SmoothSplit SmoothLayer SmoothComparison SmoothReduction'
+  'TaylorMoment PolynomialProjection MomentReduction PositiveExtension AlgebraicReduction'
+  'SegmentHinge OrthogonalHinge'
 )
 foreach ($name in ($modules -join ' ').Split(' ')) {
     & lean -j 4 -o (Join-Path $out.FullName "$name.olean") "$name.lean"
@@ -76,6 +96,14 @@ foreach ($name in ($modules -join ' ').Split(' ')) {
 }
 ```
 
-For a kernel replay after compilation, use the same Lean path and run `leanchecker -v` with the module names above as separate arguments. Keep the output directory on the Lean path and exclude older builds of these modules. This uses Lean's own kernel and is distinct from an independent mathematical review.
+For a kernel replay after compilation, use the same Lean path and pass the module names as separate arguments.
+
+```powershell
+$names = ($modules -join ' ').Split(' ')
+& leanchecker -v @names
+if ($LASTEXITCODE -ne 0) { throw "Lean replay failed" }
+```
+
+The check on this branch rebuilt and replayed the 27 additional modules in a fresh directory against the unchanged, previously replayed 48-module base. Keep the output directory on the Lean path and exclude older builds of these modules. This uses Lean's own kernel and is distinct from an independent mathematical review.
 
 Read the types alongside the `#print axioms` outputs. Only `propext`, `Classical.choice` and `Quot.sound` appear in those outputs. Explicit hypotheses belong to the type and are never reported as kernel axioms.
