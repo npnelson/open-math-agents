@@ -1,0 +1,57 @@
+Local verification of the refined BMV lower bound
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Problem 40 source blob 4501a5b97dd41477808a7eb8b17d665dada7e5da
+
+Lean output by module
+
+=== RefinedBMVStandalone.lean ===
+'RefinedBMVShift.all_word_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefinedBMVShift.quantitative_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.Physics.refined_bmv_general_lower_bound.main (d n m : ℕ) (hd : 0 < d) (hn : 0 < n) (hm : 0 < m) (H K : CMatrix d)
+  (hH : Matrix.IsHermitian H) (hK : Matrix.IsHermitian K) :
+  (Matrix.trace (NormedSpace.exp (n • H + m • K))).re ≤ averageTrace n m (NormedSpace.exp H) (NormedSpace.exp K)
+'OMA.Physics.refined_bmv_general_lower_bound.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== ProposedStatementAudit.lean ===
+ProposedStatementAudit.main (d n m : ℕ) (hd : 0 < d) (hn : 0 < n) (hm : 0 < m) (H K : CMatrix d)
+  (hH : Matrix.IsHermitian H) (hK : Matrix.IsHermitian K) :
+  (Matrix.trace (NormedSpace.exp (n • H + m • K))).re ≤ averageTrace n m (NormedSpace.exp H) (NormedSpace.exp K)
+'ProposedStatementAudit.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== RefinedBMVEquality.lean ===
+'RefinedBMVShift.frame_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefinedBMVShift.one_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefinedBMVShift.ordered_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefinedBMVShift.ordered_product_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RefinedBMVShift.lower_eq_iff {d : ℕ} {H K : CMatrix d} {n m : ℕ} (hn : 0 < n) (hm : 0 < m) (hH : IsHermitian H)
+  (hK : IsHermitian K) : averageTrace n m (exp H) (exp K) = (trace (exp (n • H + m • K))).re ↔ Commute H K
+'RefinedBMVShift.lower_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefinedBMVShift.strict_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== ProblemFortyCore.lean ===
+'RefinedBMVShift.bool_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefinedBMVShift.positive_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== ProblemForty.lean ===
+OpenQuantumProblem40.refined_bmv.parts.lower (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ) :
+  A.PosDef →
+    B.PosDef →
+      ∀ (n m : ℕ), (cfc Real.exp (↑n • cfc Real.log A + ↑m • cfc Real.log B)).trace.re ≤ (wordTraceAverage A B n m).re
+'OpenQuantumProblem40.refined_bmv.parts.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== GoogleAudit.lean ===
+OpenQuantumProblem40.lower_verified (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ) :
+  A.PosDef →
+    B.PosDef →
+      ∀ (n m : ℕ), (cfc Real.exp (↑n • cfc Real.log A + ↑m • cfc Real.log B)).trace.re ≤ (wordTraceAverage A B n m).re
+'OpenQuantumProblem40.lower_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+(fun {P} x x_1 => True) lower_verified refined_bmv.parts.lower : Prop
+
+Kernel replay with leanchecker -v, both invocations returned exit code 0
+replaying RefinedBMVEquality
+replaying ProposedStatementAudit
+replaying RefinedBMVStandalone
+replaying GoogleAudit
+replaying ProblemForty
+replaying ProblemFortyCore

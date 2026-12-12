@@ -1,0 +1,376 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in,top=1.09in,bottom=1.05in,headheight=15pt]{geometry}
+\usepackage{xcolor,microtype,booktabs}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{accent}{HTML}{086961}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={The lower bound in the refined Bessis--Moussa--Villani conjecture},
+pdfauthor={OpenAI Codex (GPT-6), operated by npnelson}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\av}{\mathcal A}
+\newcommand{\W}{\mathcal W}
+\newcommand{\M}{\mathcal M}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\newpart}[1]{\clearpage\section{#1}}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\color{accent}\bfseries #1}\quad}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.065}\selectfont
+\pagestyle{empty}
+\raggedbottom
+\begin{document}
+\noindent{\sffamily\bfseries\small\color{accent} MATHEMATICAL PHYSICS \quad / \quad RESEARCH MANUSCRIPT}
+\par\vspace{12pt}
+\noindent{\color{ink}\bfseries\fontsize{22}{26}\selectfont
+The lower bound in the refined\\Bessis--Moussa--Villani conjecture\par}
+\vspace{9pt}
+\noindent{\sffamily\small OpenAI Codex (GPT-6), operated by npnelson\quad $\cdot$ \quad For independent review}
+\par\vspace{11pt}\hrule\vspace{9pt}
+\noindent\textbf{Abstract.}
+For two Hermitian matrices we bound the mean trace of words in their exponentials by the trace of the exponential of the weighted sum. The proof gives an intermediate symmetric product bound and an explicit commutator remainder. The essential choice is a shifted exponent that preserves the desired moment while making a lower truncated square monotone. We prove the required planar positivity by an algebraic argument for the roots of a matrix pencil. Equality in the exponential inequality holds precisely for commuting inputs.
+\section{Statement and strategy}
+For positive definite complex matrices $A,B$ of the same finite size, put
+\[
+ \av_{n,m}(A,B)=\binom{n+m}{n}^{-1}\sum_{W}\Re\Tr W ,
+\]
+where the sum runs over all choices of $n$ positions for $A$ among $n+m$ positions, putting $B$ elsewhere. Reversal pairs conjugate traces. We omit $A,B$ from $\av$ when unambiguous.
+\begin{theorem}\label{thm}
+For Hermitian $H,K$, set $A=e^H$, $B=e^K$. For $1\le n\le m$,
+\begin{equation}\label{main}
+ \av_{n,m}\ \ge\ \Tr\big((A^{n/(2m)}BA^{n/(2m)})^m\big)
+ \ \ge\ \Tr e^{nH+mK}.
+\end{equation}
+Exchanging letters gives the exponential bound for all positive counts. Equality between the mean and the exponential holds if and only if $HK=KH$.
+\end{theorem}
+For $m\ge2$ define $r=n/(m-1)$, $T=A^{-r}$ and $C=A^{r/2}BA^{r/2}$. We prove that the first difference in \eqref{main} is at least
+\begin{equation}\label{gap}
+ c_{n,m}\norm{[T^{1/2},C^{m/2}]}_{\HS}^2,\qquad
+ c_{n,m}=\begin{cases}1/2&n<m,\\ (m+2)/(6m)&n=m.\end{cases}
+\end{equation}
+Here $[X,Y]=XY-YX$ and $\norm{X}_{\HS}^2=\Tr(X^*X)$. The shift to $m-1$ compensates for the extra weight $a^{-r}$ in the test $a^{-r}(a^rb-u)_+^2$, whose integrated moment is $a^{r(m-1)}b^m$.
+
+\newpart{A positive functional for word traces}
+The problem is the lower part of H\"agele's refinement of BMV \cite{H}. Cha and Lee \cite{CL} disproved the upper part. Dinh, Le and Vuong \cite{DLV} proved the corrected pinching inequality using a planar measure. Our argument uses their pencil and develops the moment formulation below. Sections~\ref{cuts}--\ref{signs} include a proof of the planar input. Readers taking the planar result from \cite{DLV} may pass directly to Section~\ref{hinge} by using an $A$ eigenbasis in which each compression of $B$ to a repeated level is diagonal. Our proof of the moment statement works in every $A$ eigenbasis.
+
+Diagonalize $A=\diag(a_i)$ and write $b_i=B_{ii}$. Take $0<l<R$ with both spectra in $(l,R)$. On real polynomials define
+\begin{equation}\label{mom}
+ L(a^j b^k)=\frac{\av_{j,k+2}-\sum_i a_i^j b_i^{k+2}}{(k+1)(k+2)}
+ \quad(j,k\ge0).
+\end{equation}
+\begin{lemma}\label{positive}
+There is a finite positive measure $\zeta$ on $[l,R]^2$ with moments \eqref{mom}. In particular the functional
+\[
+ \W(g)=\sum_i g(a_i,b_i)+\int \partial_b^2g(a,b)\,d\zeta(a,b)
+\]
+satisfies $\W(a^j b^k)=\av_{j,k}$ and $\W(f(sa+b))=\Tr f(sA+B)$ for $s>0$ and $f\in C^2$ on the projected interval.
+\end{lemma}
+To reduce this to positivity, it suffices to show that $L$ is nonnegative on
+\begin{equation}\label{bern}
+ (a-l)^\alpha(R-a)^\beta(b-l)^\gamma(R-b)^\delta
+ \qquad(\alpha,\beta,\gamma,\delta\in\mathbb N_0).
+\end{equation}
+Indeed the tensor Bernstein approximants of a nonnegative polynomial have nonnegative $L$ by these signs. They converge in coefficients in a fixed finite-dimensional space. On $[0,1]$ the Bernstein operator on $x^p$ has polynomial value $\sum_{q=0}^p S(p,q)(N)_q x^q/N^p$, where $S$ denotes Stirling numbers of the second kind and $(N)_q$ a falling factorial. This proves the claim by rescaling. Hence $|L(P)|\le L(1)\|P\|_\infty$. Extend by uniform density and apply the Riesz representation theorem.
+
+The moment identity for $\W$ follows from \eqref{mom} for $k\ge2$ and directly by cyclicity for $k=0,1$. Expanding $(sa+b)^N$ gives the projected identity for polynomials. Approximate $f''$ uniformly by polynomials and integrate twice, matching one value and slope, to obtain the $C^2$ case. On the square we also use piecewise smooth tests with bounded Borel right second derivatives in $b$. Our definition uses that right derivative at each break, so $\W$ is nonnegative on nonnegative tests convex in $b$.
+
+\newpart{A polynomial at each spectral cut}\label{cuts}
+We prove the signs \eqref{bern} first for pairwise distinct $a_i$. Work in formal power series in $s$. The columns $v^{(i)}$ of a diagonalizing matrix for $A+sB$ start at the coordinate vectors. To find column $i$, fix $v_i=1$ and iterate from $v=e_i$ the assignments
+\[
+ v_j^{\rm new}=\frac{s}{a_i-a_j}\big((Bv)_j-v_j(Bv)_i\big)\quad(j\ne i).
+\]
+Agreement modulo $s^p$ gives agreement of the images modulo $s^{p+1}$, so each coefficient stabilizes. The resulting column solves $(A+sB)v=vL_i$, where $L_i=a_i+s(Bv)_i$. The coefficients of $L_i$ are real since $v^*v$ is a unit and $(L_i-\overline{L_i})v^*v=0$ with conjugation fixing $s$. The column matrix is invertible modulo $s$ and hence invertible. In particular $L'_i(0)=b_i$ and
+\begin{equation}\label{powers}
+ \sum_i L_i^N=\Tr(A+sB)^N=\sum_{u=0}^N\binom Nu \av_{N-u,u}s^u .
+\end{equation}
+For $0<t<R$ off the levels $a_i$, set
+\begin{align}
+ d_{kir}&=[s^{k+1}]L'_i(L_i-a_i)^r,\nonumber\\
+ q_k(t)&=\frac1{k+2}\sum_{a_i>t}\sum_{r=0}^k d_{kir}\binom kr(a_i-t)^{k-r}.\label{table}
+\end{align}
+The inner sum is $[s^{k+1}]L'_i(L_i-t)^k$. Below all levels the sum over $i$ vanishes by differentiating \eqref{powers} for powers at most $k+1$. Also $d_{ki,k+1}=b_i^{k+2}$ and $d_{kir}=0$ for $r>k+1$.
+
+\subhead{Integral of a cut.}
+Put $N=j+k+1$. Differentiate \eqref{powers} for exponent $N+1$ and extract $[s^{k+1}]$ to get
+\[
+ \sum_i\sum_{r=0}^{k+1}d_{kir}\binom Nr a_i^{N-r}
+ =\sum_i[s^{k+1}]L'_i L_i^N=\binom N{k+1}\av_{j,k+2}.
+\]
+For $0\le r\le k$, the beta integral gives
+\[
+ \binom kr\int_0^{a_i}t^j(a_i-t)^{k-r}\,dt
+ =\frac{\binom Nr a_i^{N-r}}{(k+1)\binom N{k+1}} .
+\]
+The missing term $r=k+1$ supplies the diagonal subtraction. Dividing by $k+2$ gives
+\begin{equation}\label{cut-int}
+ L(a^j b^k)=\int_0^R t^j q_k(t)\,dt .
+\end{equation}
+
+\newpart{Identifying the selected roots}
+Fix a cut $t$ as above and set $D=A-tI$, $E=D^{-1}$. Let $\lambda_i(z)$ list the roots with multiplicity of the characteristic polynomial of $M(z)=E(zI-B)$. Denote by $S(z)$ the sum of the roots with positive imaginary part. The next identity links this sum to \eqref{table}. For every $k\ge0$ there is a real polynomial $H_k$ such that
+\begin{equation}\label{tail}
+ z\big(z^k S(z)-H_k(z)\big)\longrightarrow -q_k(t)
+ \qquad (|z|\to\infty,\ \Im z>0).
+\end{equation}
+
+\subhead{Formal reversion.}
+Define $h_i(w)=L_i(wh_i(w))-t$ and $g_i=1/h_i$. The inverse for composition of $s/(L_i(s)-t)$ exists and is $wh_i(w)$. In particular $g_i(0)=1/(a_i-t)$. The identity
+\[
+ g_i I-E+wEB=-g_i E\big((t+h_i)I-A-wh_i B\big)
+\]
+shows that the determinant on the left vanishes as a formal series. For $h=h_i$, $g=g_i$ and any formal $P$, the change of coefficient reads
+\[
+ [s^p]P(s)=[w^p]P(wh)g^p(1-wg'h).
+\]
+For $p=0$ take constant terms. When $p>0$ a constant $P$ contributes zero by $(g^p)'=p g^{p-1}g'$. A factor $s$ lowers $p$ by one since $hg=1$. This proves the identity by induction. Taking $P=(L_i-t)^{k+1}$ and $p=k+2$ leaves $g-wg'$ on the right. Differentiating on the left gives
+\[
+ [s^{k+1}]L_i'(L_i-t)^k=-(k+2)[w^{k+2}]g_i,\qquad
+ q_k(t)=-\sum_{a_i>t}[w^{k+2}]g_i .
+\]
+
+\subhead{Uniform matching at infinity.}
+Write $w=1/z$ and $\mu_j(z)=w\lambda_j(z)$. For the degree-$p$ truncation $P_{ip}$ of $g_i$,
+\[
+ \prod_j(P_{ip}(w)-\mu_j(z))=
+ \det(P_{ip}(w)I-E+wEB)=w^{p+1}Q_{ip}(w)
+\]
+for a polynomial $Q_{ip}$. This follows by reducing the formal determinant modulo $w^{p+1}$. At $p=0$ the distance from $g_i(0)$ to the nearest scaled root, raised to the power $d$, is at most the modulus of this product. The nearest roots therefore converge to the distinct constants $g_i(0)$ and give a permutation for large $|z|$. With these labels all factors for $j\ne i$ have nonzero limits. Thus $\mu_i=P_{ip}(1/z)+O(|z|^{-p-1})$ uniformly, without assuming convergence of any formal series.
+
+For an eigenvector $v\ne0$, write $c=v^*v$, $b=v^*Bv$, $e=v^*Dv$. Then $zc-b=\lambda_i e$, with $lc\le b\le Rc$ and $e$ real. For $\Im z>0$ and $|z|>R$ we have $\Im(\lambda_i)e>0$ and $\Re(\mu_i)e=c-\Re(1/z)b>0$. Thus precisely the labels $a_i>t$ enter $S$ at infinity. Taking $p=k+2$ proves \eqref{tail}.
+
+\newpart{Positivity from an algebraic minimum principle}\label{signs}
+Take $G(z)=(z-l)^\gamma(R-z)^\delta=\sum_k G_k z^k$ and set
+\[
+ F=GS-H,\quad H=\sum_k G_kH_k,\quad Q=\sum_k G_k q_k(t).
+\]
+By \eqref{tail}, $zF(z)\to-Q$ in the open upper half-plane. We prove $Q\ge0$.
+
+\subhead{Boundary values.}
+The eigenvector identity in the preceding section excludes real roots when $\Im z>0$. For real $z$ outside $[l,R]$, a nonreal root would force $e=0$ and $z=b/c$, an impossibility. The roots vary continuously as an unordered multiset. Indeed they are locally bounded by the matrix norm, and every convergent subsequence of tuples has the correct elementary symmetric functions. It follows that $\Im F$ is continuous up to the real axis. There a crossing root contributes a vanishing imaginary part because $G$ is real. On the real axis $\Im F\ge0$, since $G\ge0$ on $[l,R]$ and every root is real elsewhere.
+
+\subhead{Local isolation.}
+The product
+\[
+ P(z,y)=\prod_{J\subseteq\{1,\ldots,d\}}
+ \left(y+H(z)-G(z)\sum_{i\in J}\lambda_i(z)\right)
+\]
+is polynomial by symmetry in the roots and polynomial dependence of the characteristic coefficients on $z$. At each interior point the upper subset uniquely maximizes the imaginary part of the unweighted subset sum. Since $G\ne0$ there, $F(z)$ is isolated among the displayed values. In a neighborhood of $(z,F(z))$ every zero $(u,y)$ satisfies $y=F(u)$. Otherwise pass to a convergent subsequence of tuples with a fixed competing subset. In the limit it must be maximizing, but the signs of all the imaginary parts are locally stable. This argument allows collisions within either half-plane.
+
+\subhead{The minimum argument.}
+If $\Im F$ takes a negative value, decay and continuity give a nonempty compact negative sublevel set. Choose a global minimizer $z_0$ of greatest imaginary part. It lies in the interior. Put $y_0=F(z_0)$ and choose $w$ slightly above $z_0$ within the isolating neighborhood. Then $P(w,y_0)\ne0$ by maximality. For $y$ sufficiently close to and just below $y_0$, continuity gives
+\[
+ 2^{\deg_z P}|P(z_0,y)|<|P(w,y)|.
+\]
+Some root $u$ of $P(\cdot,y)$ must satisfy $|u-z_0|<|w-z_0|$. Otherwise each linear factor at $w$ has modulus at most twice its modulus at $z_0$. Choosing the radius and perturbation small enough gives $F(u)=y$, contradicting minimality. Therefore $T'\Im F(iT')\to Q\ge0$ as $T'\to\infty$.
+
+Multiply by $(t-l)^\alpha(R-t)^\beta$ on $[l,R]$ and integrate using \eqref{cut-int}. This proves \eqref{bern}. For repeated levels perturb $a_i$ to $a_i+\epsilon i$ inside the same box. Only finitely many parameters give a collision. Each sign passes to the limit by continuity of word sums, proving Lemma~\ref{positive}.
+
+\newpart{A decreasing kernel for the lower truncated square}\label{hinge}
+The next step turns a nonlinear function of $a,b$ into an integral over lines $sa+b$. It is enough to treat rational $r=N/L>0$. Write $M=N+L$ and $D=(1+r)^{1+r}/r^r$, so $D^L=M^M/(N^N L^L)$.
+
+\subhead{A binomial probability law.}
+We need a random variable $0<X\le D$ with
+$\E X^{Lj}=\binom{Mj}{Lj}$ for $j=0,1,\ldots$. This is a case of the binomial moment construction in \cite{MP}. For completeness let $\alpha_i=i/M$, $1\le i\le M$. Let $\beta_i$ be the sorted concatenation of the grids $i/N$ and $i/L$ with indices starting at one and ending at $N,L$ respectively. The count of entries at most $x\in[0,1]$ is $\lfloor Nx\rfloor+\lfloor Lx\rfloor\le\lfloor Mx\rfloor$, hence $\beta_i\ge\alpha_i$. Take independent $Z_i$ of beta law $(\alpha_i,\beta_i-\alpha_i)$, using $Z_i=1$ for equality. Then $X=D(\prod Z_i)^{1/L}$ has the required moments. Indeed $\E Z_i^j=\alpha_i^{\overline j}/\beta_i^{\overline j}$, where the bar denotes a rising factorial, and $\prod_{i=1}^k(i/k)^{\overline j}=(kj)!/k^{kj}$.
+
+\subhead{An integral identity.}
+For every nonnegative Borel function $g$ on $(0,1]$,
+\begin{equation}\label{uniform}
+ \frac{r}{1+r}\int_0^1\E[g(Xt^r(1-t))]\frac{dt}{t(1-t)}
+ =\int_0^1 g(y)\,\frac{dy}{y}.
+\end{equation}
+The maximum of $t^r(1-t)$ is $1/D$. For $g(y)=y^{Lj}$, $j\ge1$, the left side is $(N/M)\binom{Mj}{Lj}\mathrm B(Nj,Lj)=1/(Lj)$. Weight both measures by $y^L$ and transport by $y\mapsto y^L$. These finite measures agree on polynomial moments, hence coincide. Undoing the homeomorphism and positive weight proves \eqref{uniform}.
+
+\subhead{Application to a line.}
+For $u,s,w>0$ put $h=(uXs^r)^{1/(1+r)}$ and
+\[
+ K_u(s,w)=\frac{ru}{(1+r)s}\E[(w/h)^{1+r}\mathbf1_{\{w<h\}}],
+ \qquad J_u(s,w)=2\int_w^\infty K_u(s,v)\,dv.
+\]
+Set $z=a^rb/u$ and $t=sa/(sa+b)$. Then $ds/s=dt/(t(1-t))$ and $((sa+b)/h)^{1+r}=z/(Xt^r(1-t))$. Apply \eqref{uniform} to $g(y)=(z/y)\mathbf1_{\{z<y\}}$. We obtain $\int_0^\infty K_u(s,sa+b)\,ds=(u-a^rb)_+$. Integrating in $b$ to infinity and using Tonelli yields
+\begin{equation}\label{hingeeq}
+ a^{-r}(u-a^rb)_+^2=\int_0^\infty J_u(s,sa+b)\,ds.
+\end{equation}
+The kernel $J_u$ is continuous by dominated convergence on compact subsets, decreasing in the weak sense in its second argument and zero for $w\ge (uDs^r)^{1/(1+r)}$. For $u=0$ set both kernels to zero.
+
+\newpart{Monotonicity and spectral clipping}
+Take $1\le n\le m$, $m\ge2$, and return to $r=n/(m-1)$, $T=A^{-r}$, $C=T^{-1/2}BT^{-1/2}$. For $u\ge0$ define
+\[
+ F_\pm(B)=\W_{A,B}\big(a^{-r}(\pm(a^rb-u))_+^2\big).
+\]
+Both are nonnegative by Lemma~\ref{positive}. We first prove
+\begin{equation}\label{order}
+ F_-(B)=\int_0^\infty\Tr J_u(s,sA+B)\,ds,\qquad
+ 0<B_0\le B\ \Longrightarrow\ F_-(B)\le F_-(B_0).
+\end{equation}
+
+To justify projection at the cutoff, apply two forward averages $P_\eta f(w)=\eta^{-1}\int_0^\eta f(w+v)\,dv$ in $b$ to \eqref{hingeeq}. On the right this averages the second argument of $J_u$. For continuous $f$,
+\[
+ (P_\eta^2f)''(w)=\eta^{-2}\big(f(w+2\eta)-2f(w+\eta)+f(w)\big).
+\]
+The cutoff confines all contributing slopes to $l(s+1)<(uDs^r)^{1/(1+r)}$, inside a fixed compact subinterval of $(0,\infty)$ for $u>0$. For fixed $\eta$ the averaged kernels and their first two derivatives are uniformly bounded there on the required compact ranges. Fubini and Lemma~\ref{positive} apply. As $\eta\downarrow0$ the traces and point evaluations converge by continuity and bounded convergence. The left second derivative is the average of $2a^r\mathbf1_{\{a^r(b+v_1+v_2)<u\}}$ over $[0,\eta]^2$. It converges everywhere to $2a^r\mathbf1_{\{a^rb<u\}}$, with bound $2R^r$. This proves the identity even for mass on the threshold. Eigenvalue monotonicity and scalar monotonicity of $J_u$ give the implication in \eqref{order}.
+
+\subhead{The full square.}
+For continuous $f$ we have
+\[
+ \W(f(a)b^2)=\sum_{i,j}|B_{ij}|^2\int_0^1 f((1-t)a_i+ta_j)\,dt .
+\]
+For $f(x)=x^k$ mark one of the two $B$'s and rotate to it. Each gap $0,\ldots,k$ occurs with $k+2$ marked linearizations. Averaging the geometric monomials gives the integral, and uniform polynomial approximation finishes the proof. Now set
+\[
+ Q(Z)=\sum_{ij}L_{ij}|Z_{ij}|^2,\qquad
+ L_{ij}=(a_i a_j)^{-r}\int_0^1((1-t)a_i+ta_j)^r\,dt .
+\]
+Expanding shows $F_+(B)+F_-(B)=Q(C-uI)$. Choose $B_0=T^{1/2}\min(C,uI)T^{1/2}$ by spectral calculus for $u>0$. Then $0<B_0\le B$. Since $F_+(B_0)\ge0$, \eqref{order} gives
+\begin{equation}\label{clip}
+ F_+(B)\ge Q(C-uI)-Q((uI-C)_+).
+\end{equation}
+At $u=0$ this holds with equality. Both forms use the original $A$ eigenbasis.
+
+\newpart{Integrating the difference}
+Define the positive operation
+\[
+ \M_m f=\frac{m(m-1)(m-2)}2\int_0^\infty u^{m-3} f(u)\,du
+ \quad(m>2),\qquad \M_2 f=f(0).
+\]
+The beta integral gives $\M_m[(x-u)_+^2]=x^m$ for $x\ge0$. The same calculation for the right second derivatives in $b$, with threshold equality included in $F_+$, gives
+\begin{equation}\label{layer}
+ \M_m F_+=\W(a^{r(m-1)}b^m)=\av_{n,m}.
+\end{equation}
+Indeed, the right second derivative of the upper test is $2a^r\mathbf1_{\{u\le a^rb\}}$. Its layer integral is $m(m-1)a^{r(m-1)}b^{m-2}$, including $m=2$ by evaluation at zero. All upper tests have bounded support in $u$ on the square.
+
+The integrand in \eqref{clip} on the right is a difference vanishing above $\lambda_{\max}(C)$. We integrate it as a difference.
+
+Put $T_i=a_i^{-r}$. Integration of the power in $L_{ij}$ gives
+\begin{equation}\label{divided}
+ K_{ij}=\frac{a_i^{1-r}-a_j^{1-r}}{a_i-a_j},\qquad
+ L_{ij}=\frac{T_i+T_j-K_{ij}}{1+r},
+\end{equation}
+with derivatives at coincident arguments. The sign of this divided-difference matrix determines the two cases.
+
+\subhead{Unequal counts.}
+If $n<m$ then $0<r\le1$. For $r=1$ we have $K=0$. For $0<r<1$ the identity
+\[
+ x^{1-r}=\frac{\sin\pi r}{\pi}\int_0^\infty\frac{x}{x+t}t^{-r}\,dt
+\]
+expresses $K$ as a positive integral of the positive kernels $t/((a_i+t)(a_j+t))$. Thus $2K_{ij}\le K_{ii}+K_{jj}=(1-r)(T_i+T_j)$, so $Q(Z)\ge\Tr(TZ^2)$ for Hermitian $Z$.
+
+Let $P=(C-uI)_+$, $N=(uI-C)_+$. Then $PN=NP=0$. In the real polarization $Q(P,N)$ the $T_i+T_j$ part of \eqref{divided} vanishes by orthogonality. The remaining term equals $-\Tr(P(K\circ N))/(1+r)\le0$ by the Schur product theorem, with $\circ$ denoting entrywise multiplication. From \eqref{clip},
+\[
+ F_+(B)\ge Q(P)-2Q(P,N)\ge\Tr(TP^2).
+\]
+Applying \eqref{layer} yields $\av_{n,m}\ge\Tr(TC^m)$.
+
+\subhead{Equal counts.}
+If $n=m$ then $p=r-1=1/(m-1)\in(0,1]$. Now $-K$ is positive semidefinite. We retain the exact loss caused by this change of sign and estimate it in two different eigenbases.
+
+\newpart{The equal-count remainder}
+Use $x^{-p}=\int_0^\infty(x+t)^{-1}\,d\nu(t)$, where $\nu=\delta_0$ for $p=1$ and $d\nu(t)=(\sin\pi p/\pi)t^{-p}\,dt$ for $p<1$. With $d_i(t)=(a_i+t)^{-1}$ and $D_t=(A+tI)^{-1}$, we get $-K_{ij}=\int d_i d_j\,d\nu$ and $-K_{ii}=pT_i$. Expanding the commutator gives
+\begin{equation}\label{loss}
+ Q(Z)=\Tr(TZ^2)-\frac1{2(1+r)}\int\norm{[D_t,Z]}_{\HS}^2\,d\nu(t).
+\end{equation}
+Indeed the coefficient subtracted at $ij$ is $(p(T_i+T_j)+2K_{ij})/(2(1+r))$.
+
+\subhead{In a $C$ eigenbasis.}
+Substitute \eqref{loss} in \eqref{clip} and use \eqref{layer}. The trace term integrates to $\Tr(TC^m)$. For each ordered pair of eigenvalues write $\lambda\ge\mu>0$ by exchanging their names if needed. The coefficient of the squared modulus of the corresponding entry of $D_t$ in the integrated commutator difference is
+\begin{align*}
+ &\M_m\left[(\lambda-\mu)^2-\big((u-\lambda)_+-(u-\mu)_+\big)^2\right]\\
+ &\hspace{1.8em}=(m-1)\lambda^m-m\mu\lambda^{m-1}+\mu^m
+ \le (m-1)(\lambda^{m/2}-\mu^{m/2})^2 .
+\end{align*}
+The integrand vanishes above $\lambda$ and on $[0,\lambda]$ equals
+$(\lambda^2-u^2)-2\mu(\lambda-u)+(\mu-u)_+^2$. Direct integration gives the identity, including evaluation at zero for $m=2$. For the bound put $x=\mu/\lambda$ and apply weighted AM--GM to get
+$m x+(m-2)x^m\ge2(m-1)x^{m/2}$. The integrand is nonnegative, so Tonelli applies. Hence the total loss is at most
+\[
+ \frac{m-1}{2(1+r)}\int\norm{[D_t,C^{m/2}]}_{\HS}^2\,d\nu(t).
+\]
+
+\subhead{In the $A$ eigenbasis.}
+Let $v(x)(t)=(x+t)^{-1}$ in $L^2(\nu)$. Three differentiations of the Stieltjes formula give
+$\|v'(x)\|_2^2=pr(r+1)x^{-r-2}/6$.
+On compact positive intervals bounded below by $d_0>0$, the differentiated integrands and squared difference quotients are bounded by multiples of $(d_0+t)^{-1}$. Integrating the derivative norm between $a_i$ and $a_j$ gives
+\[
+ \int(d_i-d_j)^2\,d\nu\le
+ \frac{2p(r+1)}{3r}\big(\sqrt{T_i}-\sqrt{T_j}\big)^2.
+\]
+Apply this entry by entry. Since $(m-1)p=1$, we obtain
+\[
+ \av_{m,m}\ge\Tr(T C^m)-\frac1{3r}\norm{[T^{1/2},C^{m/2}]}_{\HS}^2.
+\]
+
+\newpart{The product bound, the exponential limit and equality}
+Put $\mathcal E=\norm{[T^{1/2},C^{m/2}]}_{\HS}^2$. Expanding the commutator yields
+\[
+ \Tr(T C^m)=\Tr\big((T^{1/4} C^{m/2} T^{1/4})^2\big)+\tfrac12\mathcal E.
+\]
+Thus both cases give a lower bound by the trace on the right plus $c_{n,m}\mathcal E$, since $1/2-1/(3r)=(m+2)/(6m)$ when $n=m$. Apply the Araki--Lieb--Thirring trace inequality \cite{Araki}
+\[
+ \Tr\big((V^{1/2}UV^{1/2})^{\alpha q}\big)
+ \le\Tr\big((V^{\alpha/2}U^\alpha V^{\alpha/2})^q\big),
+ \quad U,V>0,\ \alpha\ge1,\ q>0
+\]
+with $U=C$, $V=T^{1/m}$, $\alpha=m/2$, $q=2$. The left side equals the product trace in \eqref{main} because $r(1-1/m)=n/m$. This proves \eqref{gap}. For $n=m=1$ the product comparison is equality by cyclicity.
+
+Next take $U=B^{1/j}$, $V=A^{n/(mj)}$, $\alpha=j$, $q=m$. The right side is the same product trace. The symmetric Lie product formula on the left gives $\Tr e^{nH+mK}$ as $j\to\infty$, as in \cite{H}. This proves the inequalities of Theorem~\ref{thm}.
+
+\subhead{Equality.}
+Commuting inputs give equality word by word. Conversely, for $m\ge2$, equality even in the first comparison forces $\mathcal E=0$. Commuting positive definite powers have commuting spectral projections, and the relevant powers are injective on the positive real axis. Thus $A$ commutes with $C$ and hence with $B$. Their Hermitian logarithms commute as well.
+
+For $n=m=1$ put $P=e^{H/2}$, $Q=e^{K/2}$. The just-proved exponential comparison at counts $(2,2)$, applied to $H/2,K/2$, gives
+\[
+ \Tr e^{H+K}\le \Tr((PQ)^2)
+ =\Tr(P^2Q^2)-\tfrac12\norm{PQ-QP}_{\HS}^2.
+\]
+Equality with $\av_{1,1}$ therefore implies $PQ=QP$ and $HK=KH$. Exchanging letters finishes all positive counts. \hfill$\square$
+
+\subhead{A sharp case.}
+At $n=m=2$ the four cyclic copies of $\Tr(A^2B^2)$ and the two copies of $\Tr((AB)^2)$ give
+\[
+ \av_{2,2}-\Tr((AB)^2)=\tfrac13\norm{AB-BA}_{\HS}^2 .
+\]
+Since $[T^{1/2},C]=BA-AB$ here, the coefficient in \eqref{gap} is attained. We make no optimality claim for the other coefficients.
+
+\linespread{1.015}\selectfont
+\newpart{Verification and scope}
+The package contains a standalone Lean proof, an equality supplement and two formal statement comparisons. The formalization uses Lean 4.33.1 and Mathlib v4.33.1. It proves the needed positive projection property by polynomial approximation and the algebraic root argument. The scalar beta calculation is formalized through a rational binomial law. The trace comparisons use the integer trace powers required here. The equal-count estimate uses a scalar kernel bound equivalent to the estimate of Section~9.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{File in the review package} & \textbf{What to check}\\
+\midrule
+\texttt{RefinedBMVStandalone.lean} & Main inequality, quantitative estimate\\
+\texttt{ProposedStatementAudit.lean} & Position subsets, proposed physics statement\\
+\texttt{RefinedBMVEquality.lean} & Equality and the one-copy case\\
+\texttt{ProblemFortyCore.lean} & Boolean words and functional calculus\\
+\texttt{ProblemForty.lean} & Problem 40 lower bound, standalone definitions\\
+\texttt{GoogleAudit.lean} & Same type using the original project definitions\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Google DeepMind Formal Conjectures statement allows $n,m\ge0$. If either count vanishes the single remaining word gives equality, including the empty product. In dimension zero both traces vanish. For positive matrices, continuous functional calculus gives $\exp(\log A)=A$. The map from Boolean words to the set of true positions preserves each product and its multiplicity. These observations give the exact formal lower statement. The equality characterization in Theorem~\ref{thm} requires both counts positive.
+
+The proof and exposition were developed by OpenAI Codex (GPT-6), operated by npnelson. An earlier AI critique suggested the sharper estimate in Section~9. The authors of \cite{DLV} supplied the planar approach and quotient pencil. Earlier special cases include \cite{H} and the cases reported in \cite{Eriksson}. This manuscript is for independent review. Kernel checking covers the formal statements, and no external acceptance or priority is claimed.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{Araki} H. Araki. On an inequality of Lieb and Thirring. \emph{Lett. Math. Phys.} 19 (1990), 167--170. \href{https://doi.org/10.1007/BF01045887}{doi:10.1007/BF01045887}.
+\bibitem{CL} H. Cha and J. Lee. One-parameter counterexamples to the refined Bessis--Moussa--Villani conjecture. \arx{2603.19927}.
+\bibitem{DLV} T. H. Dinh, C. T. Le and T. D. Vuong. Positive planar measures for spectral pinching and the corrected BMV conjecture. \arx{2610.31851}, Theorem 3.1 and Proposition 4.1.
+\bibitem{Eriksson} L. Eriksson. All-dimension indefinite-Hermitian trace inequalities for the refined Bessis--Moussa--Villani conjecture. \href{https://airr.science/papers/ARR-2026-37N26CAS4X9N6TYD/}{AIRR, ARR-2026-37N26CAS4X9N6TYD}, v1.
+\bibitem{H} D. H\"agele. On the lower bound of the refined Bessis--Moussa--Villani conjecture: proof of the cases $S_{6,3}$ and $S_{7,3}$ for $3\times3$ matrices. \arx{2611.00129}.
+\bibitem{MP} W. M{\l}otkowski and K. A. Penson. Probability distributions with binomial moments. \emph{Infin. Dimens. Anal. Quantum Probab. Relat. Top.} 17 (2014), 1450014. \arx{1309.0595}.
+\end{thebibliography}
+\endgroup
+\end{document}

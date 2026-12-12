@@ -90,7 +90,7 @@ The mixed and grid reductions are sufficient conditions. The equivalences above 
 
 ## Quick standalone check
 
-The review ZIP includes three generated files alongside the modular sources. The standalone proof contains exactly the 135 modules needed by the entry point, including the entry point itself. It collects the Mathlib imports, puts each source in a separate section and omits intermediate reporting commands. It compiles with only the pinned Mathlib environment and dependencies on the Lean path. Its SHA-256 is `3e1e5f7ac0dc496f17d254eabfb6c3f4280aba1fea09be4dbeb8913ffb334c70`.
+The [current ZIP](RefinedBMV-OQP40.zip) contains six Lean sources, including the three used here. Run these commands from the extracted folder or from [review/](review/README.md). That guide includes the additional checks for Google's Problem 40. The full modular sources are kept here in the parent directory. The standalone proof contains exactly the 135 modules needed by the entry point, including the entry point itself. It collects the Mathlib imports, puts each source in a separate section and omits intermediate reporting commands. It compiles with only the pinned Mathlib environment and dependencies on the Lean path. Its SHA-256 is `3e1e5f7ac0dc496f17d254eabfb6c3f4280aba1fea09be4dbeb8913ffb334c70`.
 
 In a fresh extraction, with Lean 4.33.1 on PATH and LEAN_PATH set for Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` and its dependencies, run these PowerShell commands from the source directory.
 
