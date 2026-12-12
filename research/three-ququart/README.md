@@ -88,7 +88,7 @@ python -B direct.py
 
 ## Lean proof
 
-[Ququart24.lean](Ququart24.lean) is a self-contained Lean source file with Mathlib imports. Its definitions and theorem statement reproduce [the proposal in PR #218101](https://github.com/lefttosolve2/open-math-agents/pull/218101). The theorem proves existence, including unextendibility against an arbitrary joint vector at each cut. The lower bound is the separate counting argument above.
+[Ququart24.lean](Ququart24.lean) is a self-contained Lean source file with Mathlib imports. Its definitions and theorem statement reproduce [the proposal in PR #218101](https://github.com/lefttosolve2/open-math-agents/pull/218101). The theorem proves existence, including unextendibility against an arbitrary joint vector at each cut. [Minimum.lean](Minimum.lean) imports that module, formalizes the counting bound above for arbitrary finite size and proves `exact_minimum`, saying that 24 is the least attainable cardinality.
 
 The formal proof uses a different exhaustive test from the two scripts. A hypothetical extension makes at least one of two linear equations vanish at every label. The checker branches on which first-side equation with nonzero leading residue vanishes first. Earlier eligible rows must vanish on the partner side. It eliminates a coordinate on the first side in the pivot branch. It also checks the case in which none of the eligible first-side equations vanish. In that case the forced partner equations have full rank. This gives a contradiction on every branch.
 
@@ -98,10 +98,13 @@ For reproduction, use Lean 4.33.1 with the project's [formal-conjectures snapsho
 
 ~~~sh
 lean -o Ququart24.olean Ququart24.lean
-LEAN_PATH=".:$LEAN_PATH" leanchecker -v Ququart24
+export LEAN_PATH=".:$LEAN_PATH"
+leanchecker -v Ququart24
+lean -o Minimum.olean Minimum.lean
+leanchecker -v Minimum
 ~~~
 
-The Lean source prints the axiom dependencies of the theorem before closing the namespace. The expected dependencies are `propext`, `Classical.choice` and `Quot.sound`. The built-in Lean checker replays declarations using Lean's kernel. It does not constitute a separate referee's review. The desk construction is [note #2432339](https://lefttosolve.com/api/desk/board?problem=three-ququart-genuinely-unextendible-product-basis&since=2432338).
+Both files compiled and passed separate module replays with the versions above. Each prints the axiom dependencies of its theorem. The dependencies are `propext`, `Classical.choice` and `Quot.sound`. The built-in Lean checker replays declarations using Lean's kernel. It does not constitute a separate referee's review. The desk construction is [note #2432339](https://lefttosolve.com/api/desk/board?problem=three-ququart-genuinely-unextendible-product-basis&since=2432338).
 
 ## Discovery and context
 
