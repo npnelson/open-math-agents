@@ -56,6 +56,8 @@ A singular nonzero Hermitian relation among the row blocks must be indefinite si
 
 Thus any PPT input with product-free kernel approached by positive states of Schmidt number three must have row-block span nine, or span eight with a **nonsingular** Hermitian relation. This does not exclude either remaining class. For balanced rows $(a,b),(b,c)$, equality says exactly that their three-by-three block coefficient covariance is block Toeplitz. The proof above does not require balanced coordinates. In this balanced case the interior conclusion also gives the uniform one-correction result of [LineBoundary, Section 5](LineBoundary.md). Indeed a nonzero supporting form for the line data cannot be nonnegative on all admissible terms, and finitely many negative rays suffice by compactness.
 
+[The nonsingular relation](InvertibleRelation.md) alone allows Schmidt number three, even at rank six with product-free kernel and row-block span eight. The example has indefinite partial transpose. Run `python -B verify_invertible_relation.py` for the exact obstruction.
+
 ## 5. An exact example at ranks $(6,6)$
 
 Take coefficient covariance $I_6$, with blocks $a,b,c\in\mathbb C^2$. Use rows
