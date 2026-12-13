@@ -132,6 +132,8 @@ For disjoint pairs allow $C_x,C_y$ of rank at most two with the same row annihil
 
 ## 5. Why the tested two rows cannot supply all the relations
 
+**Update.** [Phases, Section 5](Phases.md) gives an exact positive certificate matching the two individual row covariances here with just one vector outside the tested line. The same note gives correlation bounds for the ball test in Section 3.
+
 It is tempting to prove (1) using only vectors whose two tested rows are proportional, allowing zero rows. These are exactly the vectors with some row relation in the line spanned by $x,y$. This restriction fails even for the separate covariances, and even for the fixed budget of [ScalarCost, (10)](ScalarCost.md).
 
 ### State and separating form
