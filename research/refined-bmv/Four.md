@@ -14,9 +14,9 @@ The table gives the **largest uniform constant** $c$ for $W\ge S+cE$ on the indi
 | 1 | $3/2$ | All finite dimensions | Lean |
 | 2 | $6/5$ | All finite dimensions | Lean |
 | 3 | $1$ | All finite dimensions | Lean |
-| 4 | $6/7$ | Either matrix has at most three distinct eigenvalues | Written proof and exact polynomial checks in [EqualFour.md](EqualFour.md) |
+| 4 | $6/7$ | All finite dimensions | Lean, [unrestricted kernel proof](UnrestrictedFour.md) |
 
-The matching upper bound $c\le6/(n+3)$ already holds on positive definite two by two inputs by the [boundary test](Sharp.md#3-why-a-larger-constant-fails). The unrestricted sharp constant at $(4,4)$ remains open here. This question concerns the size of the correction to the ordered product. The [original exponential lower bound](README.md) holds for all counts.
+The matching upper bound $c\le6/(n+3)$ already holds on positive definite two by two inputs by the [boundary test](Sharp.md#3-why-a-larger-constant-fails). The [unrestricted case](UnrestrictedFour.md) strengthens the [earlier three-level result](EqualFour.md) with two additional commutator squares. This question concerns the size of the correction to the ordered product. The [original exponential lower bound](README.md) holds for all counts.
 
 ## One trace controls the commutator
 
@@ -110,7 +110,7 @@ By homogeneity this is the sum of the two contributions when $a>b\ge c$. When $a
 
 ## Reproduce the Lean check
 
-The [review archive](RefinedBMV-Four.zip) contains the standalone source `RefinedBMVFour.lean`, all seven new modules, and verification logs. Use Lean **4.33.1** with Mathlib **0df444a360eaa60ab8c11dca51a86af692955474** and its compiled dependencies on `LEAN_PATH`. In the extracted directory run
+For all four counts use the [complete review archive](RefinedBMV-EqualFour.zip) and [its instructions](UnrestrictedFour.md#5-verification). The earlier [archive for $n<4$](RefinedBMV-Four.zip) contains the standalone source `RefinedBMVFour.lean`, all seven new modules, and verification logs. Use Lean **4.33.1** with Mathlib **0df444a360eaa60ab8c11dca51a86af692955474** and its compiled dependencies on `LEAN_PATH`. In the extracted directory run
 
 ```bash
 export LEAN_PATH="$PWD:$LEAN_PATH"

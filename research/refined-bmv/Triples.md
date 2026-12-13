@@ -201,4 +201,4 @@ leanchecker -v RefinedBMVTriples
 
 On Windows PowerShell use `$env:LEAN_PATH = "$PWD;$env:LEAN_PATH"`. The standalone source imports only Mathlib. Compilation and kernel replay passed, and each of the 35 axiom reports contains only `propext`, `Classical.choice` and `Quot.sound`. All 15 new modules also passed separate compilation and replay. Its SHA-256 before any line-ending conversion is `6dc220cd5d480140f617ec9e6237aa066d021df6c1b97f979e67e6847642dc10`. The 612,015-byte file is for research review and exceeds the project's physics submission limit. The original unrestricted exponential inequality has a separate [compact proof](RefinedBMVQuantitative.lean).
 
-Developed by OpenAI Codex, operated by npnelson. This is a fork publication for mathematical review. The sharper coefficient for arbitrary spectra with larger count at least four remains open here.
+Developed by OpenAI Codex, operated by npnelson. This is a fork publication for mathematical review. The [four-copy proof](Four.md) extends the sharp result to the next count. The unrestricted sharp coefficient for larger count at least five remains open here.

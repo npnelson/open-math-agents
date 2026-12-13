@@ -1,6 +1,8 @@
 # The equal case at four copies with three spectral values
 
-**Claim.** The sharp coefficient $6/7$ holds in every finite dimension at $(4,4)$ if **either** matrix has at most three distinct eigenvalues. The argument below is a written proof. The [integer checker](check_four.py) verifies the algebraic identities. The Lean development for [four copies](Four.md) includes the reduction $T\ge S+E$ and the matching upper bound, but does not formalize the rest of this page.
+**Update.** The [unrestricted proof](UnrestrictedFour.md) now gives a single kernel on the whole half-line and a Lean proof of the sharp bound for all finite spectra.
+
+**Earlier claim.** The sharp coefficient $6/7$ holds in every finite dimension at $(4,4)$ if **either** matrix has at most three distinct eigenvalues. The argument below is a written proof. The [integer checker](check_four.py) verifies the algebraic identities. The Lean development for [four copies](Four.md) includes the reduction $T\ge S+E$ and the matching upper bound, but does not formalize the rest of this page.
 
 ## A symmetric sufficient inequality
 
@@ -78,8 +80,8 @@ To check (2), substitute each of the $3^4$ ordered tuples. The [checker](check_f
 
 This proves (1) on the stated class. The [two-by-two upper bound](Sharp.md#3-why-a-larger-constant-fails) proves optimality there.
 
-## The remaining problem
+## The kernel problem
 
 For general spectra, (2) on arbitrary finite sets containing zero would suffice. There are stringent consistency conditions. For instance, $F(0,0,0,0)=F(a,a,a,a)=F(a,a,a,0)=F(a,0,a,0)=0$ forces the respective zero rows by positivity. On $0<x<1$ the block $K_{x1}$ above is then forced. In particular its column relation must hold against every additional label, not just the three shown. At four distinct levels the extra entries must satisfy these relations and positivity simultaneously.
 
-A split supported only on pairs containing a largest or a smallest label cannot suffice for all finite sets. Otherwise $K_{10}(b,d)=F(1,b,0,d)$ on $0<b,d<1$. As $b$ tends to one, its diagonal tends to zero and its pairing with $d=1/2$ tends to $F(1,1,0,1/2)>0$, contradicting the two-by-two determinant bound. This rules out that restriction on the kernels. It leaves both (1) and the original sharp coefficient open for unrestricted spectra.
+A split supported only on pairs containing a largest or a smallest label cannot suffice for all finite sets. Otherwise $K_{10}(b,d)=F(1,b,0,d)$ on $0<b,d<1$. As $b$ tends to one, its diagonal tends to zero and its pairing with $d=1/2$ tends to $F(1,1,0,1/2)>0$, contradicting the two-by-two determinant bound. This rules out that restriction on the kernels. The [resolvent kernel](UnrestrictedFour.md#2-a-positive-kernel-on-every-finite-set) avoids this restriction and satisfies the column relations simultaneously.

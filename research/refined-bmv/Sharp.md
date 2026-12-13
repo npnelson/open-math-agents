@@ -6,7 +6,7 @@ $$
 \boxed{c_*=\frac{m(m-1)}{2(n+m-1)}}.
 $$
 
-The same constant is optimal in the class of all finite dimensions with at most two distinct eigenvalues of the first matrix. Multiplicities are arbitrary and the second matrix is unrestricted. The upper bound on the best coefficient in all dimensions follows already from two by two inputs. The [three-letter proof](Triples.md) now gives the exact coefficient for arbitrary spectra at $m=3$. The larger counts $m\ge4$ remain open here.
+The same constant is optimal in the class of all finite dimensions with at most two distinct eigenvalues of the first matrix. Multiplicities are arbitrary and the second matrix is unrestricted. The upper bound on the best coefficient in all dimensions follows already from two by two inputs. The [three-letter proof](Triples.md) now gives the exact coefficient for arbitrary spectra at $m=3$. The [four-copy proof](Four.md) gives the exact coefficient for $m=4$ as well. The larger counts $m\ge5$ remain open here.
 
 ## Which gap is being measured?
 
