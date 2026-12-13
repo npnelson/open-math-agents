@@ -125,6 +125,8 @@ For $r>6$ the rank of $K$ is $k>2$ but the same total Chern class formula holds.
 
 ## 5. An equivalent test with a fixed budget and compact parameters
 
+**Update.** [Two row covariances](RowCovariances.md) reduces the rank-six question further to a four-vector inequality with a different pivot and two row costs. Section 5 there rules out restricting the row relations to a prescribed tested pair even for the orthogonal budget below.
+
 At ordinary rank six one may instead vary only a row $x$ and an orthogonal two-plane projection $Q$ on the coefficient space $\mathbb C^6$. The exact criterion for Schmidt number at most two becomes
 $$
  \boxed{\qquad
