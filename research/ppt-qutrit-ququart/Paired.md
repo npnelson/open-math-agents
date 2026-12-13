@@ -1,6 +1,6 @@
 # Two conditional vectors and a test on the remainder
 
-We study positive operators on $\mathbb C^3\otimes\mathbb C^4$. The goal is a decomposition into projectors of Schmidt rank at most two. The [quotient result](Quotient.md) discards one direction and loses some correlations. Here the two selected vectors and the remainder sum **exactly** to the original state. The unresolved step is a positivity condition on the remainder.
+We study positive operators on $\mathbb C^3\otimes\mathbb C^4$. The goal is a decomposition into projectors of Schmidt rank at most two. The [quotient result](Quotient.md) discards one direction and loses some correlations. Here the two selected vectors and the remainder sum **exactly** to the original state. The sufficient condition is positivity of the partial transpose on the projected remainder.
 
 **Results for review.**
 
@@ -9,7 +9,7 @@ We study positive operators on $\mathbb C^3\otimes\mathbb C^4$. The goal is a de
 - The check succeeds on open neighborhoods of three earlier examples. In one, the **specific two-row projection used is entangled before subtraction**. Thus this procedure can succeed on a projection that fails the direct separability test.
 - Pairs making the correction singular always exist. On a particular separable state, every such pair fails. The unrestricted choice succeeds on that same state.
 
-We have not proved that a passing pair exists for every PPT state. These are conditional vectors of the original state, a different use of two vectors from the [kernel exclusion problem](TwoRelations.md).
+**Update.** [Boundary](Boundary.md) exhibits a separable input on which every pair fails. These are conditional vectors of the original state, a different use of two vectors from the [kernel exclusion problem](TwoRelations.md).
 
 ## 1. Keeping all the correlations
 
@@ -81,7 +81,7 @@ The correction need not be positive. For a compact expression use the standard P
 $$
  G=A+2(Z\otimes I_2)^*(P^*P-I_6)(Z\otimes I_2).
 $$
-Indeed $[\sigma_i,\sigma_j]=2(\sigma_i\sigma_j-\delta_{ij}I)$. The middle matrix $2(P^*P-I_6)$ has eigenvalues $4,4,-2,-2,-2,-2$ since $PP^*=3I_2$. The outstanding sufficient problem is to choose a pair for which $A$ compensates the negative part in (4). If all $M_j$ commute with all $M_k^*$ the correction vanishes, but that property cannot be assumed.
+Indeed $[\sigma_i,\sigma_j]=2(\sigma_i\sigma_j-\delta_{ij}I)$. The middle matrix $2(P^*P-I_6)$ has eigenvalues $4,4,-2,-2,-2,-2$ since $PP^*=3I_2$. For a particular input the sufficient problem is to choose a pair for which $A$ compensates the negative part in (4). If all $M_j$ commute with all $M_k^*$ the correction vanishes, but that property cannot be assumed.
 
 
 ### A singular correction can always be arranged
@@ -179,4 +179,4 @@ The last two terms use partial conjugation of product vectors. Yet the interval 
 
 With assertions enabled, Python, NumPy, SymPy and python-flint, run `python -B verify_pair.py` in this directory. Keep `pair_data.py`, `mixed_data.py` and `verify_mixed.py` alongside it. The centers came from numerical root searches and local optimization. A semidefinite optimization suggested the witness, which was rounded with strict slack. No numerical optimizer is used by the verifier. For checks on the input states themselves see the earlier notes linked in the table.
 
-The calculations certify examples, Chern polynomial coefficients and block identities. The topological existence argument, classification of singular choices and neighborhood extension are written proofs for independent review. No Lean verification or priority claim is made. The sign of (4) for a suitably chosen pair on an arbitrary PPT input remains open. Failure of this sufficient procedure would not by itself give a state of Schmidt number three.
+The calculations certify examples, Chern polynomial coefficients and block identities. The topological existence argument, classification of singular choices and neighborhood extension are written proofs for independent review. No Lean verification or priority claim is made. The [later example](Boundary.md) proves that (4) can fail for all pairs on one input. This failure does not imply Schmidt number three.
