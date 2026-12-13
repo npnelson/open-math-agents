@@ -2,7 +2,7 @@
 
 The [whole-row test](RowPencil.md) suffices if one can use only the first four coefficient directions to resolve their identity, and the orthogonal directions separately. This restriction can fail. We give an exact alternative for an individual state, including all ranks relevant to the $3\otimes4$ PPT problem.
 
-**Result.** At ordinary rank six, for a suitable fixed row and a generic assigned four-vector in that row, every Schmidt-rank-at-most-two lift in the range is obtained by solving **one homogeneous cubic or a lower-degree equation** followed by linear solves. There are one, two or three solutions counting roots with multiplicity. After taking the closure, this parametrizes all required rays. At rank $r>6$ the same holds with $r-6$ additional free complex coordinates. Section 3 gives the exact inequality for a Schmidt-number bound. It does not establish that PPT implies the inequality.
+**Result.** At ordinary rank six, for a suitable fixed row and a generic assigned four-vector in that row, every Schmidt-rank-at-most-two lift in the range is obtained by solving **one homogeneous cubic or a lower-degree equation** followed by linear solves. There are one, two or three solutions counting roots with multiplicity. After taking the closure, this parametrizes all required rays. At rank $r>6$ the same holds with $r-6$ additional free complex coordinates. Section 3 gives the exact inequality for a Schmidt-number bound. The [new cost bounds](ScalarCost.md) prove the singular extension of (4) and reduce ordinary rank six to a scalar cost with variable row. The full PPT implication is open.
 
 ## 1. Choosing a row and two coefficients
 
