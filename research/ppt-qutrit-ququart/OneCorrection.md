@@ -11,6 +11,8 @@ We study [equation (15) in Phases](Phases.md) for a rank-six $3\otimes4$ operato
 
 The general one-correction question remains open. In particular these results do not prove the unrestricted rank-six Schmidt number bound.
 
+**Follow-up.** [LineBoundary](LineBoundary.md) treats all costs in one neighborhood. [TwoCorrections](TwoCorrections.md) and [ThreeRays](ThreeRays.md) determine how many corrections guarantee a positive fraction of the best saving.
+
 ## 1. Values and pivot conventions
 
 Use the coefficient covariance $I_6$. In $(a,b,c)$ coordinates let the diagonal covariances be $A,B,D$ respectively. Thus $B\succ0$, and the normalized pivot $e=B^{-1/2}b$ has identity covariance. This is unitarily equivalent to the orthogonal pivot of [RowCovariances, Section 2](RowCovariances.md) since it has orthonormal rows with the same common kernel.
