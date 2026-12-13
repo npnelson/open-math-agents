@@ -199,6 +199,8 @@ Consequently for **every** test (3) at this pair we may take at most four vector
 
 ### A test for a single correction in general
 
+**Update.** [OneCorrection](OneCorrection.md) gives a local result at the budget crossing and quantitative bounds for this test. The [gap example](CorrectionGap.md) separates the best savings from one and two corrections.
+
 There is an exact criterion for when one extra vector suffices **for a given cost**. Assume the best line cost exceeds one, since otherwise no correction is needed. Use the orthonormal pivot on $E$ as in RowCovariances and the regular lifts $L_z$ there. Let
 $$
  \mathcal S=\{J=J^*:\operatorname{tr}J=1,\quad
